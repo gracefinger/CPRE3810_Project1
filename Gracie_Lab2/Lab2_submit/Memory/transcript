@@ -1,0 +1,675 @@
+# //  Questa Sim-64
+# //  Version 2024.2 linux_x86_64 May 20 2024
+# //
+# // Unpublished work. Copyright 2024 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Modified modelsim.ini
+# Modified modelsim.ini
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:19:45 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 13:19:45 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:19:45 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_dmem
+# -- Compiling architecture behavior of tb_dmem
+# End time: 13:19:45 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vsim work.tb_dmem -voptargs=+acc
+# vsim work.tb_dmem -voptargs="+acc" 
+# Start time: 13:19:55 on Feb 17,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_dmem(behavior)#1
+# Loading work.mem(rtl)#1
+add wave -position insertpoint  \
+sim:/tb_dmem/dmem/clk \
+sim:/tb_dmem/dmem/addr \
+sim:/tb_dmem/dmem/data \
+sim:/tb_dmem/dmem/we \
+sim:/tb_dmem/dmem/q
+add wave -position insertpoint  \
+sim:/tb_dmem/dmem/ram(9) \
+sim:/tb_dmem/dmem/ram(8) \
+sim:/tb_dmem/dmem/ram(7) \
+sim:/tb_dmem/dmem/ram(6) \
+sim:/tb_dmem/dmem/ram(5) \
+sim:/tb_dmem/dmem/ram(4) \
+sim:/tb_dmem/dmem/ram(3) \
+sim:/tb_dmem/dmem/ram(2) \
+sim:/tb_dmem/dmem/ram(1) \
+sim:/tb_dmem/dmem/ram(0)
+add wave -position insertpoint  \
+sim:/tb_dmem/dmem/ram(265) \
+sim:/tb_dmem/dmem/ram(264) \
+sim:/tb_dmem/dmem/ram(263) \
+sim:/tb_dmem/dmem/ram(262) \
+sim:/tb_dmem/dmem/ram(261) \
+sim:/tb_dmem/dmem/ram(260) \
+sim:/tb_dmem/dmem/ram(259) \
+sim:/tb_dmem/dmem/ram(258) \
+sim:/tb_dmem/dmem/ram(257) \
+sim:/tb_dmem/dmem/ram(256)
+mem load -infile dmem.hex -format hex /tb_dmem/dmem/ram
+run 50
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_dmem/dmem
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+run 100
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_dmem/dmem
+# ** Error: failed read addr 0000000000
+#    Time: 20 ns  Iteration: 0  Instance: /tb_dmem
+# ** Error: failed write addr 0100000000
+#    Time: 40 ns  Iteration: 0  Instance: /tb_dmem
+# ** Error: failed read addr 0000000001
+#    Time: 60 ns  Iteration: 0  Instance: /tb_dmem
+# ** Error: failed write addr 0100000001
+#    Time: 80 ns  Iteration: 0  Instance: /tb_dmem
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+mem load -infile dmem.hex -format hex /tb_dmem/dmem/ram
+run 100
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_dmem/dmem
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:25:55 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 13:25:55 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:25:55 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_dmem
+# -- Compiling architecture behavior of tb_dmem
+# ** Error: /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd(85): Illegal expanded name prefix ("dmem" is not label of block, process, generate, or (for) loop statement).
+# ** Error (suppressible): /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd(85): (vcom-1195) Cannot find expanded name "dmem.ram".
+# ** Error: /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd(85): Unknown expanded name.
+# ** Error: /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd(85): Type error resolving infix expression "=" as type std.STANDARD.BOOLEAN.
+# ** Note: /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd(118): VHDL Compiler exiting
+# End time: 13:25:55 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 4, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:26:56 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_dmem
+# -- Compiling architecture behavior of tb_dmem
+# End time: 13:26:56 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:26:56 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 13:26:56 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_dmem(behavior)#1
+# Loading work.mem(rtl)#1
+mem load -infile dmem.hex -format hex /tb_dmem/dmem/ram
+run 100
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_dmem/dmem
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:29:46 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_dmem
+# -- Compiling architecture behavior of tb_dmem
+# ** Error: /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd(110): (vcom-1136) Unknown identifier "ram".
+# ** Error: /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd(110): (vcom-1590) Bad expression in right operand of infix expression 'and'.
+# ** Error: /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd(110): Type error resolving infix expression "and" as type std.STANDARD.BOOLEAN.
+# ** Note: /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd(118): VHDL Compiler exiting
+# End time: 13:29:46 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:38:09 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 13:38:09 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:38:09 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_dmem
+# -- Compiling architecture behavior of tb_dmem
+# End time: 13:38:09 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_dmem(behavior)#1
+# Loading work.mem(rtl)#1
+mem load -infile dmem.hex -format hex /tb_dmem/dmem/ram
+run 500
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_dmem/dmem
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:45:25 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 13:45:25 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 13:45:25 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Memory/tb_dmem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_dmem
+# -- Compiling architecture behavior of tb_dmem
+# End time: 13:45:25 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_dmem(behavior)#1
+# Loading work.mem(rtl)#1
+mem load -infile dmem.hex -format hex /tb_dmem/dmem/ram
+run 650
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_dmem/dmem
+quit -sim
+# End time: 14:49:05 on Feb 17,2025, Elapsed time: 1:29:10
+# Errors: 0, Warnings: 2
+cd /home/gfinger/cpre3810/Lab2/Extenders
+# reading /usr/local/mentor/questasim/linux_x86_64/../modelsim.ini
+vlib work
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:49:18 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(29): Illegal concurrent statement.
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(30): Cannot drive signal 'ext_imm' of mode IN.
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(37): Cannot drive signal 'ext_imm' of mode IN.
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(39): Cannot drive signal 'ext_imm' of mode IN.
+# ** Note: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(44): VHDL Compiler exiting
+# End time: 14:49:18 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 4, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:49:18 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# ** Error (suppressible): /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(15): (vcom-1491) Empty source files.
+# End time: 14:49:18 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:49:36 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(29): Illegal concurrent statement.
+# ** Note: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(44): VHDL Compiler exiting
+# End time: 14:49:36 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:49:36 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# ** Error (suppressible): /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(15): (vcom-1491) Empty source files.
+# End time: 14:49:36 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:50:18 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 14:50:18 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:50:18 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# ** Error (suppressible): /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(15): (vcom-1491) Empty source files.
+# End time: 14:50:18 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:50:25 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 14:50:25 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:50:26 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 14:50:26 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:50:29 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# ** Error (suppressible): /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(15): (vcom-1491) Empty source files.
+# End time: 14:50:29 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:58:25 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 14:58:25 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 14:58:25 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity tb_extender_16t32
+# -- Compiling architecture behavior of tb_extender_16t32
+# End time: 14:58:25 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:04:23 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 15:04:23 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:04:23 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity tb_extender_16t32
+# -- Compiling architecture behavior of tb_extender_16t32
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(62): near "s_imm": (vcom-1576) expecting ';'.
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(68): near "s_imm": (vcom-1576) expecting ';'.
+# ** Warning: /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(71): (vcom-1083) Implicit array operator "=" always returns FALSE (left length 32 is not equal to right length 28).
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(74): near "s_imm": (vcom-1576) expecting ';'.
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(80): near "wait": (vcom-1576) expecting ';'.
+# ** Note: /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(83): VHDL Compiler exiting
+# End time: 15:04:23 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 4, Warnings: 1
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:04:57 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 15:04:57 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:04:57 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity tb_extender_16t32
+# -- Compiling architecture behavior of tb_extender_16t32
+# ** Warning: /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd(71): (vcom-1083) Implicit array operator "=" always returns FALSE (left length 32 is not equal to right length 28).
+# End time: 15:04:57 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 1
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:05:26 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 15:05:26 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:05:26 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity tb_extender_16t32
+# -- Compiling architecture behavior of tb_extender_16t32
+# End time: 15:05:26 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:05:30 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity tb_extender_16t32
+# -- Compiling architecture behavior of tb_extender_16t32
+# End time: 15:05:30 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:05:32 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 15:05:32 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vsim -voptargs=+acc work.tb_extender_16t32
+# vsim -voptargs="+acc" work.tb_extender_16t32 
+# Start time: 15:05:42 on Feb 17,2025
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_extender_16t32(behavior)#1
+# Loading work.extender_16t32(mixed)#1
+add wave -position insertpoint  \
+sim:/tb_extender_16t32/CLK \
+sim:/tb_extender_16t32/s_imm \
+sim:/tb_extender_16t32/s_ctrl \
+sim:/tb_extender_16t32/s_ext_imm
+run 100
+# ** Error: failed zero extend leading 0
+#    Time: 20 ns  Iteration: 0  Instance: /tb_extender_16t32
+# ** Error: failed sign extend 0
+#    Time: 40 ns  Iteration: 0  Instance: /tb_extender_16t32
+# ** Error: failed zero extend leading 1
+#    Time: 60 ns  Iteration: 0  Instance: /tb_extender_16t32
+# ** Error: failed sign extend 1
+#    Time: 80 ns  Iteration: 0  Instance: /tb_extender_16t32
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:09:46 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 15:09:46 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:09:48 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity tb_extender_16t32
+# -- Compiling architecture behavior of tb_extender_16t32
+# End time: 15:09:48 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_extender_16t32(behavior)#1
+# Loading work.extender_16t32(mixed)#1
+run 100
+# ** Error: failed zero extend leading 0
+#    Time: 20 ns  Iteration: 0  Instance: /tb_extender_16t32
+# ** Error: failed sign extend 0
+#    Time: 40 ns  Iteration: 0  Instance: /tb_extender_16t32
+# ** Error: failed zero extend leading 1
+#    Time: 60 ns  Iteration: 0  Instance: /tb_extender_16t32
+# ** Error: failed sign extend 1
+#    Time: 80 ns  Iteration: 0  Instance: /tb_extender_16t32
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:37:27 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity tb_extender_16t32
+# -- Compiling architecture behavior of tb_extender_16t32
+# End time: 15:37:27 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:37:30 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(38): Ambiguous type in infix expression; ieee.std_logic_1164.STD_ULOGIC_VECTOR or ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(39): Enumeration literal '1' is not of type (error).
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(40): Enumeration literal '0' is not of type (error).
+# ** Note: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(45): VHDL Compiler exiting
+# End time: 15:37:30 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:38:21 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(38): Ambiguous type in infix expression; ieee.std_logic_1164.STD_ULOGIC_VECTOR or ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(39): near "'": syntax error
+# ** Note: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(44): VHDL Compiler exiting
+# End time: 15:38:21 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 2, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:38:30 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(38): Ambiguous type in infix expression; ieee.std_logic_1164.STD_ULOGIC_VECTOR or ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Note: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(44): VHDL Compiler exiting
+# End time: 15:38:30 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:40:12 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# ** Error: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(39): String literal found where non-array type ieee.std_logic_1164.STD_ULOGIC was expected.
+# ** Note: /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd(44): VHDL Compiler exiting
+# End time: 15:40:12 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:40:26 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 15:40:26 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:40:27 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 15:40:27 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:40:33 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 15:40:33 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:40:33 on Feb 17,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/Extenders/tb_extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity tb_extender_16t32
+# -- Compiling architecture behavior of tb_extender_16t32
+# End time: 15:40:33 on Feb 17,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_extender_16t32(behavior)#1
+# Loading work.extender_16t32(mixed)#1
+run 100
+# End time: 15:55:54 on Feb 17,2025, Elapsed time: 0:50:12
+# Errors: 0, Warnings: 1

@@ -1,0 +1,676 @@
+# //  Questa Sim-64
+# //  Version 2024.2 linux_x86_64 May 20 2024
+# //
+# // Unpublished work. Copyright 2024 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+vsim work.tb_mysecondmipsdatapath -voptargs=+acc
+# vsim work.tb_mysecondmipsdatapath -voptargs="+acc" 
+# Start time: 19:48:04 on Feb 18,2025
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.mux_bus
+# Loading work.tb_mysecondmipsdatapath(behavior)#1
+# Loading work.mysecondmipsdatapath(mixed)#1
+# Loading work.regfile(structural)#1
+# Loading work.decoder5t32(dataflow)#1
+# Loading work.reg_n(mixed)#1
+# Loading work.dffg(mixed)#1
+# Loading work.mux32t1_32(dataflow)#1
+# Loading work.extender_16t32(mixed)#1
+# Loading work.alu(structure)#1
+# Loading work.mux2t1_n(structural)#1
+# Loading work.mux2t1(structure)#1
+# Loading work.invg(dataflow)#1
+# Loading work.andg2(dataflow)#1
+# Loading work.org2(dataflow)#1
+# Loading work.ones_comp(structural)#1
+# Loading work.ripple_carry_adder(structure)#1
+# Loading work.structural_full_adder(structure)#1
+# Loading work.xorg2(dataflow)#1
+# Loading work.mem(rtl)#1
+add wave -position insertpoint  \
+sim:/tb_mysecondmipsdatapath/CLK \
+sim:/tb_mysecondmipsdatapath/RST \
+sim:/tb_mysecondmipsdatapath/s_rd \
+sim:/tb_mysecondmipsdatapath/s_rs \
+sim:/tb_mysecondmipsdatapath/s_rt \
+sim:/tb_mysecondmipsdatapath/s_w_reg \
+sim:/tb_mysecondmipsdatapath/s_imm \
+sim:/tb_mysecondmipsdatapath/s_nAdd_Sub \
+sim:/tb_mysecondmipsdatapath/s_ALUSrc \
+sim:/tb_mysecondmipsdatapath/s_MemtoReg \
+sim:/tb_mysecondmipsdatapath/s_MemWrite \
+sim:/tb_mysecondmipsdatapath/s_ext_ctrl
+add wave -position insertpoint  \
+sim:/tb_mysecondmipsdatapath/DUT/reg/s_out_bus
+# Modified modelsim.ini
+# Modified modelsim.ini
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 19:49:59 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package mux_bus
+# -- Compiling entity tb_MySecondMIPSDatapath
+# -- Compiling architecture behavior of tb_MySecondMIPSDatapath
+# ** Error: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): (vcom-1590) Bad expression in left operand of infix expression '/'.
+# ** Error: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): (vcom-1136) Unknown identifier "reg".
+# ** Error: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): (vcom-1590) Bad expression in left operand of infix expression '/'.
+# ** Error: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): (vcom-1136) Unknown identifier "s_out_bus".
+# ** Error: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): (vcom-1590) Bad expression in left operand of infix expression '='.
+# ** Error: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): Type error resolving infix expression "=" as type std.STANDARD.BOOLEAN.
+# ** Note: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(206): VHDL Compiler exiting
+# End time: 19:49:59 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 6, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 19:50:25 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package mux_bus
+# -- Compiling entity tb_MySecondMIPSDatapath
+# -- Compiling architecture behavior of tb_MySecondMIPSDatapath
+# ** Error: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): Illegal expanded name prefix ("DUT" is not label of block, process, generate, or (for) loop statement).
+# ** Error (suppressible): /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): (vcom-1195) Cannot find expanded name "DUT.reg".
+# ** Error: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): Unknown expanded name.
+# ** Error: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(101): Type error resolving infix expression "=" as type std.STANDARD.BOOLEAN.
+# ** Note: /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd(206): VHDL Compiler exiting
+# End time: 19:50:25 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 4, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:51:58 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package mux_bus
+# -- Compiling entity tb_MySecondMIPSDatapath
+# -- Compiling architecture behavior of tb_MySecondMIPSDatapath
+# End time: 20:51:58 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ALU.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture structure of ALU
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/andg2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/andg2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity andg2
+# -- Compiling architecture dataflow of andg2
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/decoder5t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/decoder5t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity decoder5t32
+# -- Compiling architecture dataflow of decoder5t32
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/dffg.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/dffg.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity dffg
+# -- Compiling architecture mixed of dffg
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/invg.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/invg.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity invg
+# -- Compiling architecture dataflow of invg
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity mux2t1_N
+# -- Compiling architecture structural of mux2t1_N
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux32t1_32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux32t1_32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package mux_bus
+# -- Compiling entity mux32t1_32
+# -- Compiling architecture dataflow of mux32t1_32
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux_bus.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux_bus.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling package mux_bus
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/MySecondMIPSDatapath.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/MySecondMIPSDatapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package mux_bus
+# -- Compiling entity MySecondMIPSDatapath
+# -- Compiling architecture mixed of MySecondMIPSDatapath
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ones_comp.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ones_comp.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity ones_comp
+# -- Compiling architecture structural of ones_comp
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/org2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/org2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity org2
+# -- Compiling architecture dataflow of org2
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/reg_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/reg_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity reg_N
+# -- Compiling architecture mixed of reg_N
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:04 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mux2t1
+# -- Compiling architecture structure of mux2t1
+# End time: 20:52:04 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/regFile.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:05 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/regFile.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package mux_bus
+# -- Compiling entity regFile
+# -- Compiling architecture structural of regFile
+# End time: 20:52:05 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ripple_carry_adder.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:05 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ripple_carry_adder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ripple_carry_adder
+# -- Compiling architecture structure of ripple_carry_adder
+# End time: 20:52:05 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/structural_full_adder.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:05 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/structural_full_adder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity structural_full_adder
+# -- Compiling architecture structure of structural_full_adder
+# End time: 20:52:05 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:05 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package mux_bus
+# -- Compiling entity tb_MySecondMIPSDatapath
+# -- Compiling architecture behavior of tb_MySecondMIPSDatapath
+# End time: 20:52:05 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ALU.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:06 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture structure of ALU
+# End time: 20:52:06 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/andg2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:06 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/andg2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity andg2
+# -- Compiling architecture dataflow of andg2
+# End time: 20:52:06 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/decoder5t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:06 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/decoder5t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity decoder5t32
+# -- Compiling architecture dataflow of decoder5t32
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/dffg.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/dffg.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity dffg
+# -- Compiling architecture mixed of dffg
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/extender_16t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/extender_16t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extender_16t32
+# -- Compiling architecture mixed of extender_16t32
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/invg.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/invg.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity invg
+# -- Compiling architecture dataflow of invg
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity mux2t1_N
+# -- Compiling architecture structural of mux2t1_N
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux32t1_32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux32t1_32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package mux_bus
+# -- Compiling entity mux32t1_32
+# -- Compiling architecture dataflow of mux32t1_32
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux_bus.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux_bus.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling package mux_bus
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/MySecondMIPSDatapath.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/MySecondMIPSDatapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package mux_bus
+# -- Compiling entity MySecondMIPSDatapath
+# -- Compiling architecture mixed of MySecondMIPSDatapath
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ones_comp.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ones_comp.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity ones_comp
+# -- Compiling architecture structural of ones_comp
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/org2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/org2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity org2
+# -- Compiling architecture dataflow of org2
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/reg_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/reg_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity reg_N
+# -- Compiling architecture mixed of reg_N
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mux2t1
+# -- Compiling architecture structure of mux2t1
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/regFile.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/regFile.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package mux_bus
+# -- Compiling entity regFile
+# -- Compiling architecture structural of regFile
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ripple_carry_adder.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ripple_carry_adder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ripple_carry_adder
+# -- Compiling architecture structure of ripple_carry_adder
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/structural_full_adder.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/structural_full_adder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity structural_full_adder
+# -- Compiling architecture structure of structural_full_adder
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package mux_bus
+# -- Compiling entity tb_MySecondMIPSDatapath
+# -- Compiling architecture behavior of tb_MySecondMIPSDatapath
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/xorg2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 20:52:07 on Feb 18,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/xorg2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity xorg2
+# -- Compiling architecture dataflow of xorg2
+# End time: 20:52:07 on Feb 18,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+restart -f
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.mux_bus
+# Loading work.tb_mysecondmipsdatapath(behavior)#1
+# Loading work.mysecondmipsdatapath(mixed)#1
+# Loading work.regfile(structural)#1
+# Loading work.decoder5t32(dataflow)#1
+# Loading work.reg_n(mixed)#1
+# Loading work.dffg(mixed)#1
+# Loading work.mux32t1_32(dataflow)#1
+# Loading work.extender_16t32(mixed)#1
+# Loading work.alu(structure)#1
+# Loading work.mux2t1_n(structural)#1
+# Loading work.mux2t1(structure)#1
+# Loading work.invg(dataflow)#1
+# Loading work.andg2(dataflow)#1
+# Loading work.org2(dataflow)#1
+# Loading work.ones_comp(structural)#1
+# Loading work.ripple_carry_adder(structure)#1
+# Loading work.structural_full_adder(structure)#1
+# Loading work.xorg2(dataflow)#1
+# Loading work.mem(rtl)#1
+add wave -position insertpoint  \
+sim:/tb_mysecondmipsdatapath/DUT/reg/s_out_bus(1) \
+sim:/tb_mysecondmipsdatapath/DUT/reg/s_out_bus(2) \
+sim:/tb_mysecondmipsdatapath/DUT/reg/s_out_bus(25) \
+sim:/tb_mysecondmipsdatapath/DUT/reg/s_out_bus(26) \
+sim:/tb_mysecondmipsdatapath/DUT/reg/s_out_bus(27)
+add wave -position insertpoint  \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(9) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(8) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(7) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(6) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(5) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(4) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(3) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(2) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(1) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(0)
+add wave -position insertpoint  \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(265) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(264) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(263) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(262) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(261) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(260) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(259) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(258) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(257) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(256)
+mem load -infile dmem.hex -format hex /tb_mysecondmipsdatapath/DUT/dmem/ram
+run 700
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath/DUT/dmem
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath/DUT/reg/mux2
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath/DUT/reg/mux1
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 9  Instance: /tb_mysecondmipsdatapath/DUT/dmem
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 10  Instance: /tb_mysecondmipsdatapath/DUT/dmem
+# ** Note: Expect $25 to hold 0x00000000
+#    Time: 20 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $26 to hold 0x00000100
+#    Time: 40 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $1 to hold 0xFFFFFFFF
+#    Time: 60 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $2 to hold 0x00000002
+#    Time: 80 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $1 to hold 0x00000001
+#    Time: 100 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect mem location 0x00000100 to hold 0x00000001
+#    Time: 120 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $2 to hold 0xFFFFFFFD
+#    Time: 140 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $1 to hold 0xFFFFFFFE
+#    Time: 160 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect mem location 0x00000101 to hold 0xFFFFFFFE
+#    Time: 180 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $2 to hold 0x00000004
+#    Time: 200 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $1 to hold 0x00000002
+#    Time: 220 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect mem location 0x00000102 to hold 0x00000002
+#    Time: 240 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $2 to hold 0x00000005
+#    Time: 260 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $1 to hold 0x00000007
+#    Time: 280 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect mem location 0x00000103 to hold 0x00000007
+#    Time: 300 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $2 to hold 0x00000006
+#    Time: 320 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $1 to hold 0x0000000D
+#    Time: 340 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect mem location 0x00000104 to hold 0x0000000D
+#    Time: 360 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $2 to hold 0xFFFFFFF9
+#    Time: 380 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $1 to hold 0x00000006
+#    Time: 400 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect $27 to hold 0x00000140
+#    Time: 420 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+# ** Note: Expect mem location 0x0000013F to hold 0x00000006
+#    Time: 440 ns  Iteration: 0  Instance: /tb_mysecondmipsdatapath
+add wave -position insertpoint  \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(320) \
+sim:/tb_mysecondmipsdatapath/DUT/dmem/ram(319)
+# End time: 21:27:23 on Feb 18,2025, Elapsed time: 1:39:19
+# Errors: 0, Warnings: 6

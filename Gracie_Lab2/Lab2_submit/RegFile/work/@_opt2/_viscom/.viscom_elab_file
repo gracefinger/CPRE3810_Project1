@@ -1,0 +1,1 @@
+/usr/local/mentor/questasim/linux_x86_64/VisualizerRls/bin/viscom -nolock -quiet -jmem_size 7422240 work.tb_decoder5t32(behavior) -quiet -auto_acc_if_foreign -work work +acc -allow_unnamed -o _opt2 -id 2-7486e228385d-67ae2dd3-ae78c-39d3 +__design_bin_path+/home/gfinger/cpre3810/Lab2/RegFile +__betafsm

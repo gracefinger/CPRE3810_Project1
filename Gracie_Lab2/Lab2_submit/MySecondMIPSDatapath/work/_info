@@ -1,0 +1,864 @@
+m255
+K4
+z2
+Z0 !s12c _opt
+Z1 !s99 nomlopt
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+!s11e vcom 2024.2 2024.05, May 20 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z2 d/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath
+T_opt
+!s110 1739933531
+VH:BkPR<azm3816GYH69852
+04 23 8 work tb_mysecondmipsdatapath behavior 1
+=2-6805ca47c761-67b5475b-b4159-b9b8
+R1
+!s12f OEM100
+!s12b OEM100
+!s124 OEM100
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work +acc
+tCvgOpt 0
+n@_opt
+OL;O;2024.2;79
+Ealu
+Z3 w1739899788
+Z4 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z5 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z6 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 135
+R2
+Z7 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ALU.vhd
+Z8 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ALU.vhd
+l0
+Z9 L21 1
+V]YS>:`ZoJ:1C7dRl;FPDA0
+!s100 5T8e0^H1>FzO3U0bR=@a_3
+Z10 OL;C;2024.2;79
+33
+Z11 !s110 1739933526
+!i10b 1
+Z12 !s108 1739933526.000000
+Z13 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ALU.vhd|
+Z14 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ALU.vhd|
+!i113 0
+Z15 o-work work
+Z16 tExplicit 1 NoCoverage 1 CvgOpt 0
+Astructure
+R4
+R5
+R6
+DEx4 work 3 alu 0 22 ]YS>:`ZoJ:1C7dRl;FPDA0
+!i122 135
+l72
+L33 73
+VK4VkmIjHS^dV7X3EeEiNi3
+!s100 mHR5Tzfc?YDafgoo?56Ei0
+R10
+33
+R11
+!i10b 1
+R12
+R13
+R14
+!i113 0
+R15
+R16
+Eandg2
+R3
+R5
+R6
+!i122 136
+R2
+Z17 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/andg2.vhd
+Z18 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/andg2.vhd
+l0
+Z19 L23 1
+VzJ2OoPJ=<ja2?Y;OcjQk;3
+!s100 YT?bGzEmcFo:DlnoC^B4_0
+R10
+33
+R11
+!i10b 1
+R12
+Z20 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/andg2.vhd|
+Z21 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/andg2.vhd|
+!i113 0
+R15
+R16
+Adataflow
+R5
+R6
+DEx4 work 5 andg2 0 22 zJ2OoPJ=<ja2?Y;OcjQk;3
+!i122 136
+l32
+Z22 L31 6
+V3oa1[>iDZj;2zVo:oz1>e2
+!s100 I`@Z@UBObS]<7m8bPgKUS1
+R10
+33
+R11
+!i10b 1
+R12
+R20
+R21
+!i113 0
+R15
+R16
+Edecoder5t32
+R3
+R5
+R6
+!i122 137
+R2
+Z23 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/decoder5t32.vhd
+Z24 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/decoder5t32.vhd
+l0
+Z25 L19 1
+Vf^Gl9^PL=@iS9nG1aWQgb0
+!s100 C0PE^8B;=A`T?C<<c>60V0
+R10
+33
+Z26 !s110 1739933527
+!i10b 1
+R12
+Z27 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/decoder5t32.vhd|
+Z28 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/decoder5t32.vhd|
+!i113 0
+R15
+R16
+Adataflow
+R5
+R6
+DEx4 work 11 decoder5t32 0 22 f^Gl9^PL=@iS9nG1aWQgb0
+!i122 137
+l26
+L25 39
+VB@@@U[zYj]_GiC4XOO_i[0
+!s100 ?f1f::HKmEFRGI6iKSATT1
+R10
+33
+R26
+!i10b 1
+R12
+R27
+R28
+!i113 0
+R15
+R16
+Edffg
+R3
+R5
+R6
+!i122 138
+R2
+Z29 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/dffg.vhd
+Z30 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/dffg.vhd
+l0
+R19
+VH7[7fQclb0RF5ljXe<KKY0
+!s100 T4gcXQGMCgKJbn8XhBM;b0
+R10
+33
+R26
+!i10b 1
+Z31 !s108 1739933527.000000
+Z32 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/dffg.vhd|
+Z33 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/dffg.vhd|
+!i113 0
+R15
+R16
+Amixed
+R5
+R6
+DEx4 work 4 dffg 0 22 H7[7fQclb0RF5ljXe<KKY0
+!i122 138
+l37
+L33 29
+VM>A>L<U`E78`0<h>bR]Yh3
+!s100 iOdlTUid@@]UimFK_53^C1
+R10
+33
+R26
+!i10b 1
+R31
+R32
+R33
+!i113 0
+R15
+R16
+Eextender_16t32
+Z34 w1739899820
+R5
+R6
+!i122 139
+R2
+Z35 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/extender_16t32.vhd
+Z36 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/extender_16t32.vhd
+l0
+Z37 L20 1
+Vn<BM5=l99<P88M1Uz@hd83
+!s100 RNz>be678o>1CS`nUKJVV2
+R10
+33
+R26
+!i10b 1
+R31
+Z38 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/extender_16t32.vhd|
+Z39 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/extender_16t32.vhd|
+!i113 0
+R15
+R16
+Amixed
+R5
+R6
+DEx4 work 14 extender_16t32 0 22 n<BM5=l99<P88M1Uz@hd83
+!i122 139
+l32
+L26 19
+Vblj4^?zEWiGB2H6OQoL=A0
+!s100 T@g@mfLnRBDKGFT6Y<KLd3
+R10
+33
+R26
+!i10b 1
+R31
+R38
+R39
+!i113 0
+R15
+R16
+Einvg
+R3
+R5
+R6
+!i122 140
+R2
+Z40 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/invg.vhd
+Z41 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/invg.vhd
+l0
+R19
+VzJhOLc0g_4RfSF]IXa;:73
+!s100 _XK?_^5z0Rm1<k12?;5R?2
+R10
+33
+R26
+!i10b 1
+R31
+Z42 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/invg.vhd|
+Z43 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/invg.vhd|
+!i113 0
+R15
+R16
+Adataflow
+R5
+R6
+DEx4 work 4 invg 0 22 zJhOLc0g_4RfSF]IXa;:73
+!i122 140
+l31
+L30 6
+VT@AA60h>IXVJ?D^`RRiZk1
+!s100 bk7I76o8e1LURdoZEQb8H0
+R10
+33
+R26
+!i10b 1
+R31
+R42
+R43
+!i113 0
+R15
+R16
+Emem
+Z44 w1739899811
+R4
+R5
+R6
+!i122 141
+R2
+Z45 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mem.vhd
+Z46 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mem.vhd
+l0
+L8 1
+VFe=a?EHlU03hoe49;G68:2
+!s100 7[hDmkRVN5;9iob_eMb3]3
+R10
+33
+R26
+!i10b 1
+R31
+Z47 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mem.vhd|
+Z48 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mem.vhd|
+!i113 0
+R15
+R16
+Artl
+R4
+R5
+R6
+DEx4 work 3 mem 0 22 Fe=a?EHlU03hoe49;G68:2
+!i122 141
+l37
+L27 24
+VcdMDH_i8fEBbejOT7K`iC2
+!s100 OI8_3><BhDkT3l3n8`OXd3
+R10
+33
+R26
+!i10b 1
+R31
+R47
+R48
+!i113 0
+R15
+R16
+Emux2t1
+R3
+R4
+R5
+R6
+!i122 149
+R2
+Z49 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1.vhd
+Z50 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1.vhd
+l0
+R19
+VMGdYlo3KHIlOBzPiA11?g1
+!s100 zT=e<N5oPndcjIQzlN0aU3
+R10
+33
+R26
+!i10b 1
+R31
+Z51 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1.vhd|
+Z52 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1.vhd|
+!i113 0
+R15
+R16
+Astructure
+R4
+R5
+R6
+DEx4 work 6 mux2t1 0 22 MGdYlo3KHIlOBzPiA11?g1
+!i122 149
+l62
+L33 52
+VindhnN=^M7ii3MdT^7zAV1
+!s100 >W4^:n12BfQ0Y]ND7enPR1
+R10
+33
+R26
+!i10b 1
+R31
+R51
+R52
+!i113 0
+R15
+R16
+Emux2t1_n
+R3
+R5
+R6
+!i122 142
+R2
+Z53 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1_N.vhd
+Z54 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1_N.vhd
+l0
+R9
+VDk6W_YlM7aaW[_dI]K4K>1
+!s100 BKZeKCAB2i6lge3>7TA3d3
+R10
+33
+R26
+!i10b 1
+R31
+Z55 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1_N.vhd|
+Z56 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux2t1_N.vhd|
+!i113 0
+R15
+R16
+Astructural
+R5
+R6
+DEx4 work 8 mux2t1_n 0 22 Dk6W_YlM7aaW[_dI]K4K>1
+!i122 142
+l39
+L30 21
+VS;7^3=hDiT7zH78Vm1Xhk1
+!s100 W>5MMWO2LBg`K8[P>h>Ye1
+R10
+33
+R26
+!i10b 1
+R31
+R55
+R56
+!i113 0
+R15
+R16
+Emux32t1_32
+R3
+Z57 DPx4 work 7 mux_bus 0 22 8R38fH5Oib[Mm?`Ug3HYO2
+R4
+R5
+R6
+!i122 143
+R2
+Z58 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux32t1_32.vhd
+Z59 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux32t1_32.vhd
+l0
+R19
+VmPHZ>BRW^b34c17HBW]@R0
+!s100 HThA[n^ha=]hN]cOOIO[S3
+R10
+33
+R26
+!i10b 1
+R31
+Z60 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux32t1_32.vhd|
+Z61 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux32t1_32.vhd|
+!i113 0
+R15
+R16
+Adataflow
+R57
+R4
+R5
+R6
+DEx4 work 10 mux32t1_32 0 22 mPHZ>BRW^b34c17HBW]@R0
+!i122 143
+l30
+L29 6
+V9@9K@zlT?<<oI[FVjYDBd0
+!s100 Okf?2[^1nS3[zZjYjSK[53
+R10
+33
+R26
+!i10b 1
+R31
+R60
+R61
+!i113 0
+R15
+R16
+Pmux_bus
+R5
+R6
+!i122 144
+R3
+R2
+8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux_bus.vhd
+F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux_bus.vhd
+l0
+L4 3
+V8R38fH5Oib[Mm?`Ug3HYO2
+!s100 KgcG5FOc9AG65GEUJ71Cf0
+R10
+33
+R26
+!i10b 1
+R31
+!s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux_bus.vhd|
+!s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/mux_bus.vhd|
+!i113 0
+R15
+R16
+Emysecondmipsdatapath
+Z62 w1739906261
+R57
+R5
+R6
+!i122 145
+R2
+Z63 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/MySecondMIPSDatapath.vhd
+Z64 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/MySecondMIPSDatapath.vhd
+l0
+R9
+V9[PNUZ`?FE>jz`8?2?mLF3
+!s100 22X5Z<S2zAZ3iKbZShgnl1
+R10
+33
+R26
+!i10b 1
+R31
+Z65 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/MySecondMIPSDatapath.vhd|
+Z66 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/MySecondMIPSDatapath.vhd|
+!i113 0
+R15
+R16
+Amixed
+R57
+R5
+R6
+DEx4 work 20 mysecondmipsdatapath 0 22 9[PNUZ`?FE>jz`8?2?mLF3
+!i122 145
+l113
+L36 122
+V:AYNDE9X;ZmBZhGbJYfIL1
+!s100 <6<k3jN6oIX[YnD2lORYl2
+R10
+33
+R26
+!i10b 1
+R31
+R65
+R66
+!i113 0
+R15
+R16
+Eones_comp
+R3
+R5
+R6
+!i122 146
+R2
+Z67 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ones_comp.vhd
+Z68 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ones_comp.vhd
+l0
+R25
+VPQ3H^jaVJ?JIRBYBZUk<62
+!s100 [j_@?HF;ehe99JRm][2SK2
+R10
+33
+R26
+!i10b 1
+R31
+Z69 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ones_comp.vhd|
+Z70 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ones_comp.vhd|
+!i113 0
+R15
+R16
+Astructural
+R5
+R6
+DEx4 work 9 ones_comp 0 22 PQ3H^jaVJ?JIRBYBZUk<62
+!i122 146
+l32
+L25 17
+VKL_[OgXI5S]z7_KHC1S`G1
+!s100 ;U1Dl:PQ:_d2[PPMF`zE^3
+R10
+33
+R26
+!i10b 1
+R31
+R69
+R70
+!i113 0
+R15
+R16
+Eorg2
+R3
+R5
+R6
+!i122 147
+R2
+Z71 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/org2.vhd
+Z72 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/org2.vhd
+l0
+R19
+V0FzB9ATDX9TV=M:n@=VB83
+!s100 bGQ1F9eW^Q17OoL9h4g7z2
+R10
+33
+R26
+!i10b 1
+R31
+Z73 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/org2.vhd|
+Z74 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/org2.vhd|
+!i113 0
+R15
+R16
+Adataflow
+R5
+R6
+DEx4 work 4 org2 0 22 0FzB9ATDX9TV=M:n@=VB83
+!i122 147
+l32
+R22
+V0JC>N7cRXc=9bni@>dg7o3
+!s100 h5_AzR3TdRA0a_K=dQ>mI2
+R10
+33
+R26
+!i10b 1
+R31
+R73
+R74
+!i113 0
+R15
+R16
+Ereg_n
+R3
+R5
+R6
+!i122 148
+R2
+Z75 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/reg_N.vhd
+Z76 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/reg_N.vhd
+l0
+R37
+V?5RQYNXSgJR7Q20>N[9Hj1
+!s100 ;3]aF93QcG@ff7X8_e`eK1
+R10
+33
+R26
+!i10b 1
+R31
+Z77 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/reg_N.vhd|
+Z78 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/reg_N.vhd|
+!i113 0
+R15
+R16
+Amixed
+R5
+R6
+DEx4 work 5 reg_n 0 22 ?5RQYNXSgJR7Q20>N[9Hj1
+!i122 148
+l40
+L29 24
+VhP<jC9S^B]O@173ahVBZe3
+!s100 7QAjRERI<CPdTNCU>h1Fz1
+R10
+33
+R26
+!i10b 1
+R31
+R77
+R78
+!i113 0
+R15
+R16
+Eregfile
+R3
+R57
+R5
+R6
+!i122 150
+R2
+Z79 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/regFile.vhd
+Z80 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/regFile.vhd
+l0
+R37
+VDiTn5o91zccAcgjPW`hae3
+!s100 L:DAJNYf0POm<D;BPL5oM2
+R10
+33
+R26
+!i10b 1
+R31
+Z81 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/regFile.vhd|
+Z82 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/regFile.vhd|
+!i113 0
+R15
+R16
+Astructural
+R57
+R5
+R6
+DEx4 work 7 regfile 0 22 DiTn5o91zccAcgjPW`hae3
+!i122 150
+l64
+L32 71
+VL0zoMQ^<e3zU3QX_ONVeK3
+!s100 ZgeD92JF:@k[]hjnYn9jG2
+R10
+33
+R26
+!i10b 1
+R31
+R81
+R82
+!i113 0
+R15
+R16
+Eripple_carry_adder
+R3
+R4
+R5
+R6
+!i122 151
+R2
+Z83 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ripple_carry_adder.vhd
+Z84 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ripple_carry_adder.vhd
+l0
+R9
+Vo84K;`^S07;=JRS77iU5>3
+!s100 zjiD8Sgh2d^d9C;YQn3bN0
+R10
+33
+R26
+!i10b 1
+R31
+Z85 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ripple_carry_adder.vhd|
+Z86 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/ripple_carry_adder.vhd|
+!i113 0
+R15
+R16
+Astructure
+R4
+R5
+R6
+DEx4 work 18 ripple_carry_adder 0 22 o84K;`^S07;=JRS77iU5>3
+!i122 151
+l42
+L31 32
+V6[`oiY5>TgZ^k4Y?XAgUa0
+!s100 8F?<VF1=afh3:@A][Q2PS1
+R10
+33
+R26
+!i10b 1
+R31
+R85
+R86
+!i113 0
+R15
+R16
+Estructural_full_adder
+R3
+R4
+R5
+R6
+!i122 152
+R2
+Z87 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/structural_full_adder.vhd
+Z88 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/structural_full_adder.vhd
+l0
+R9
+VT_niz?DeGCI?WFMYJF^jn0
+!s100 K?__X=:HY`nTN6K64`in?0
+R10
+33
+R26
+!i10b 1
+R31
+Z89 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/structural_full_adder.vhd|
+Z90 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/structural_full_adder.vhd|
+!i113 0
+R15
+R16
+Astructure
+R4
+R5
+R6
+DEx4 work 21 structural_full_adder 0 22 T_niz?DeGCI?WFMYJF^jn0
+!i122 152
+l64
+L30 79
+VXQbRjLo9VMD3Yej;5m@cS0
+!s100 XaCEgI=PJ4[5oUo7oCfkD2
+R10
+33
+R26
+!i10b 1
+R31
+R89
+R90
+!i113 0
+R15
+R16
+Etb_mysecondmipsdatapath
+Z91 w1739933506
+R57
+R4
+R5
+R6
+!i122 153
+R2
+Z92 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd
+Z93 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd
+l0
+R9
+Ve?6:A2ib`iF5Q?0d[62[U2
+!s100 mIP>^QfAVa>KNNzD`D0^41
+R10
+33
+R26
+!i10b 1
+R31
+Z94 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd|
+Z95 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/tb_MySecondMIPSDatapath.vhd|
+!i113 0
+R15
+R16
+Abehavior
+R57
+R4
+R5
+R6
+DEx4 work 23 tb_mysecondmipsdatapath 0 22 e?6:A2ib`iF5Q?0d[62[U2
+!i122 153
+l58
+L26 375
+Vl@zFmdl8edQJaTOcki:AA3
+!s100 E17zfdQj;bgmQndk_S_0i2
+R10
+33
+R26
+!i10b 1
+R31
+R94
+R95
+!i113 0
+R15
+R16
+Exorg2
+R3
+R5
+R6
+!i122 154
+R2
+Z96 8/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/xorg2.vhd
+Z97 F/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/xorg2.vhd
+l0
+R19
+VV6C:miP5l_oAXXFV_WP4`3
+!s100 [hI[mXFH4_j16U;>U1Lfn2
+R10
+33
+R26
+!i10b 1
+R31
+Z98 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/xorg2.vhd|
+Z99 !s107 /home/gfinger/cpre3810/Lab2/MySecondMIPSDatapath/xorg2.vhd|
+!i113 0
+R15
+R16
+Adataflow
+R5
+R6
+DEx4 work 5 xorg2 0 22 V6C:miP5l_oAXXFV_WP4`3
+!i122 154
+l32
+R22
+V0<8Ik`hGa2ooIj9K`Y3Wc0
+!s100 Z6[FAPS4fBLB`F?OO<AY72
+R10
+33
+R26
+!i10b 1
+R31
+R98
+R99
+!i113 0
+R15
+R16

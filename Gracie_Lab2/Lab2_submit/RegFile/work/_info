@@ -1,0 +1,588 @@
+m255
+K4
+z2
+Z0 !s12c _opt1
+Z1 !s99 nomlopt
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+Z2 !s12c _opt2
+R1
+R2
+R1
+Z3 !s12c _opt
+R1
+R2
+R1
+R2
+R1
+R2
+R1
+R0
+R1
+R3
+R1
+!s11e vcom 2024.2 2024.05, May 20 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z4 d/home/gfinger/cpre3810/Lab2/RegFile
+T_opt
+!s110 1739465585
+V4a=PhdVXKGNY`LLjI8>hY1
+04 13 8 work tb_mux32t1_32 behavior 1
+=1-7486e228385d-67ae2371-bc435-33f8
+R1
+Z5 !s12f OEM100
+Z6 !s12b OEM100
+Z7 !s124 OEM100
+Z8 !s135 nogc
+Z9 o-quiet -auto_acc_if_foreign -work work +acc
+Z10 tCvgOpt 0
+n@_opt
+Z11 OL;O;2024.2;79
+R4
+T_opt1
+!s110 1739501862
+V]Go4Kl:=MCGgR=J6:[:g<0
+04 10 8 work tb_regfile behavior 1
+=15-0050569b4a9e-67aeb126-22dca-84b6
+R1
+R5
+R6
+R7
+R8
+R9
+R10
+n@_opt1
+R11
+T_opt2
+!s110 1739468243
+VlI8>0YVHFRRDzLXJhjT^Q3
+04 14 8 work tb_decoder5t32 behavior 1
+=2-7486e228385d-67ae2dd3-ae78c-39d3
+R1
+R5
+R6
+R7
+R8
+R9
+R10
+n@_opt2
+R11
+R4
+Edecoder5t32
+Z12 w1739468122
+Z13 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z14 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 170
+R4
+Z15 8/home/gfinger/cpre3810/Lab2/RegFile/decoder5t32.vhd
+Z16 F/home/gfinger/cpre3810/Lab2/RegFile/decoder5t32.vhd
+l0
+Z17 L19 1
+Vf^Gl9^PL=@iS9nG1aWQgb0
+!s100 C0PE^8B;=A`T?C<<c>60V0
+Z18 OL;C;2024.2;79
+33
+Z19 !s110 1739497736
+!i10b 1
+Z20 !s108 1739497736.000000
+Z21 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/decoder5t32.vhd|
+Z22 !s107 /home/gfinger/cpre3810/Lab2/RegFile/decoder5t32.vhd|
+!i113 0
+Z23 o-work work
+Z24 tExplicit 1 NoCoverage 1 CvgOpt 0
+Adataflow
+R13
+R14
+DEx4 work 11 decoder5t32 0 22 f^Gl9^PL=@iS9nG1aWQgb0
+!i122 170
+l26
+L25 39
+VB@@@U[zYj]_GiC4XOO_i[0
+!s100 ?f1f::HKmEFRGI6iKSATT1
+R18
+33
+R19
+!i10b 1
+R20
+R21
+R22
+!i113 0
+R23
+R24
+Edffg
+Z25 w1577987096
+R13
+R14
+!i122 171
+R4
+Z26 8/home/gfinger/cpre3810/Lab2/RegFile/dffg.vhd
+Z27 F/home/gfinger/cpre3810/Lab2/RegFile/dffg.vhd
+l0
+Z28 L23 1
+VH7[7fQclb0RF5ljXe<KKY0
+!s100 T4gcXQGMCgKJbn8XhBM;b0
+R18
+33
+R19
+!i10b 1
+R20
+Z29 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/dffg.vhd|
+Z30 !s107 /home/gfinger/cpre3810/Lab2/RegFile/dffg.vhd|
+!i113 0
+R23
+R24
+Amixed
+R13
+R14
+DEx4 work 4 dffg 0 22 H7[7fQclb0RF5ljXe<KKY0
+!i122 171
+l37
+L33 29
+VM>A>L<U`E78`0<h>bR]Yh3
+!s100 iOdlTUid@@]UimFK_53^C1
+R18
+33
+R19
+!i10b 1
+R20
+R29
+R30
+!i113 0
+R23
+R24
+Emux32t1
+Z31 w1739460918
+Z32 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+R13
+R14
+!i122 51
+R4
+Z33 8/home/gfinger/cpre3810/Lab2/RegFile/mux32t1.vhd
+Z34 F/home/gfinger/cpre3810/Lab2/RegFile/mux32t1.vhd
+l0
+L22 1
+VNzdQ7dmACknF0lZ;=9^F42
+!s100 `X6^M1jhLWioT;@PAC[3D0
+R18
+33
+Z35 !s110 1739460926
+!i10b 1
+Z36 !s108 1739460926.000000
+Z37 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/mux32t1.vhd|
+Z38 !s107 /home/gfinger/cpre3810/Lab2/RegFile/mux32t1.vhd|
+!i113 0
+R23
+R24
+Adataflow
+R32
+R13
+R14
+DEx4 work 7 mux32t1 0 22 NzdQ7dmACknF0lZ;=9^F42
+!i122 51
+l29
+L28 36
+VzASff4dl5m[_UPkC1?LFT3
+!s100 bJh76@Uke7QQ??EClk:fm3
+R18
+33
+R35
+!i10b 1
+R36
+R37
+R38
+!i113 0
+R23
+R24
+Emux32t1_32
+Z39 w1739465500
+Z40 DPx4 work 7 mux_bus 0 22 8R38fH5Oib[Mm?`Ug3HYO2
+R32
+R13
+R14
+!i122 172
+R4
+Z41 8/home/gfinger/cpre3810/Lab2/RegFile/mux32t1_32.vhd
+Z42 F/home/gfinger/cpre3810/Lab2/RegFile/mux32t1_32.vhd
+l0
+R28
+VmPHZ>BRW^b34c17HBW]@R0
+!s100 HThA[n^ha=]hN]cOOIO[S3
+R18
+33
+R19
+!i10b 1
+R20
+Z43 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/mux32t1_32.vhd|
+Z44 !s107 /home/gfinger/cpre3810/Lab2/RegFile/mux32t1_32.vhd|
+!i113 0
+R23
+R24
+Adataflow
+R40
+R32
+R13
+R14
+DEx4 work 10 mux32t1_32 0 22 mPHZ>BRW^b34c17HBW]@R0
+!i122 172
+l30
+L29 6
+V9@9K@zlT?<<oI[FVjYDBd0
+!s100 Okf?2[^1nS3[zZjYjSK[53
+R18
+33
+R19
+!i10b 1
+R20
+R43
+R44
+!i113 0
+R23
+R24
+Pmux_bus
+R13
+R14
+!i122 173
+w1739463255
+R4
+8/home/gfinger/cpre3810/Lab2/RegFile/mux_bus.vhd
+F/home/gfinger/cpre3810/Lab2/RegFile/mux_bus.vhd
+l0
+L4 3
+V8R38fH5Oib[Mm?`Ug3HYO2
+!s100 KgcG5FOc9AG65GEUJ71Cf0
+R18
+33
+R19
+!i10b 1
+R20
+!s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/mux_bus.vhd|
+!s107 /home/gfinger/cpre3810/Lab2/RegFile/mux_bus.vhd|
+!i113 0
+R23
+R24
+Ereg_n
+Z45 w1739470537
+R13
+R14
+!i122 174
+R4
+Z46 8/home/gfinger/cpre3810/Lab2/RegFile/reg_N.vhd
+Z47 F/home/gfinger/cpre3810/Lab2/RegFile/reg_N.vhd
+l0
+Z48 L20 1
+V?5RQYNXSgJR7Q20>N[9Hj1
+!s100 ;3]aF93QcG@ff7X8_e`eK1
+R18
+33
+R19
+!i10b 1
+R20
+Z49 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/reg_N.vhd|
+Z50 !s107 /home/gfinger/cpre3810/Lab2/RegFile/reg_N.vhd|
+!i113 0
+R23
+R24
+Amixed
+R13
+R14
+DEx4 work 5 reg_n 0 22 ?5RQYNXSgJR7Q20>N[9Hj1
+!i122 174
+l40
+L29 24
+VhP<jC9S^B]O@173ahVBZe3
+!s100 7QAjRERI<CPdTNCU>h1Fz1
+R18
+33
+R19
+!i10b 1
+R20
+R49
+R50
+!i113 0
+R23
+R24
+Eregfile
+Z51 w1739494435
+R40
+R13
+R14
+!i122 175
+R4
+Z52 8/home/gfinger/cpre3810/Lab2/RegFile/regFile.vhd
+Z53 F/home/gfinger/cpre3810/Lab2/RegFile/regFile.vhd
+l0
+R48
+VDiTn5o91zccAcgjPW`hae3
+!s100 L:DAJNYf0POm<D;BPL5oM2
+R18
+33
+R19
+!i10b 1
+R20
+Z54 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/regFile.vhd|
+Z55 !s107 /home/gfinger/cpre3810/Lab2/RegFile/regFile.vhd|
+!i113 0
+R23
+R24
+Astructural
+R40
+R13
+R14
+DEx4 work 7 regfile 0 22 DiTn5o91zccAcgjPW`hae3
+!i122 175
+l64
+L32 71
+VL0zoMQ^<e3zU3QX_ONVeK3
+!s100 ZgeD92JF:@k[]hjnYn9jG2
+R18
+33
+R19
+!i10b 1
+R20
+R54
+R55
+!i113 0
+R23
+R24
+Etb_decoder5t32
+Z56 w1739468225
+R13
+R14
+!i122 176
+R4
+Z57 8/home/gfinger/cpre3810/Lab2/RegFile/tb_decoder5t32.vhd
+Z58 F/home/gfinger/cpre3810/Lab2/RegFile/tb_decoder5t32.vhd
+l0
+R17
+VVd0L;:0[E6VHRWJM@FZU;0
+!s100 b=b6]enefh1Tz02Gig2_g2
+R18
+33
+R19
+!i10b 1
+R20
+Z59 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/tb_decoder5t32.vhd|
+Z60 !s107 /home/gfinger/cpre3810/Lab2/RegFile/tb_decoder5t32.vhd|
+!i113 0
+R23
+R24
+Abehavior
+R13
+R14
+DEx4 work 14 tb_decoder5t32 0 22 Vd0L;:0[E6VHRWJM@FZU;0
+!i122 176
+l41
+L24 92
+Vc5;h]8PjRY]ai37JhHE<82
+!s100 P7H7UE@RjDW_CJbIG6=OE1
+R18
+33
+R19
+!i10b 1
+R20
+R59
+R60
+!i113 0
+R23
+R24
+Etb_dffg
+Z61 w1580338086
+R13
+R14
+!i122 177
+R4
+Z62 8/home/gfinger/cpre3810/Lab2/RegFile/tb_dffg.vhd
+Z63 F/home/gfinger/cpre3810/Lab2/RegFile/tb_dffg.vhd
+l0
+R28
+VSSC^J]0Tbi4IKdJklGj172
+!s100 _@1Y`b4>C@@3dFKeCkFbz1
+R18
+33
+Z64 !s110 1739497737
+!i10b 1
+R20
+Z65 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/tb_dffg.vhd|
+Z66 !s107 /home/gfinger/cpre3810/Lab2/RegFile/tb_dffg.vhd|
+!i113 0
+R23
+R24
+Abehavior
+R13
+R14
+DEx4 work 7 tb_dffg 0 22 SSC^J]0Tbi4IKdJklGj172
+!i122 177
+l45
+L27 75
+VgbfUJeh5_oM:QXj3Z?[BG0
+!s100 McQ;1U@Ti8TCBh>42ldW82
+R18
+33
+R64
+!i10b 1
+R20
+R65
+R66
+!i113 0
+R23
+R24
+Etb_mux32t1_32
+Z67 w1739465266
+R40
+R13
+R14
+!i122 178
+R4
+Z68 8/home/gfinger/cpre3810/Lab2/RegFile/tb_mux32t1_32.vhd
+Z69 F/home/gfinger/cpre3810/Lab2/RegFile/tb_mux32t1_32.vhd
+l0
+R48
+V>DY_C3EDgQMYDNTBB2g`P0
+!s100 27Thz71A5AK9JTSKRBB`Q1
+R18
+33
+R64
+!i10b 1
+Z70 !s108 1739497737.000000
+Z71 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/tb_mux32t1_32.vhd|
+Z72 !s107 /home/gfinger/cpre3810/Lab2/RegFile/tb_mux32t1_32.vhd|
+!i113 0
+R23
+R24
+Abehavior
+R40
+R13
+R14
+DEx4 work 13 tb_mux32t1_32 0 22 >DY_C3EDgQMYDNTBB2g`P0
+!i122 178
+l43
+L25 65
+Vj93hRH]j1DHna1DZn?Q4O3
+!s100 lA5eH?`5]2m=z^VkE2nF11
+R18
+33
+R64
+!i10b 1
+R70
+R71
+R72
+!i113 0
+R23
+R24
+Etb_reg_n
+Z73 w1738863443
+R13
+R14
+!i122 179
+R4
+Z74 8/home/gfinger/cpre3810/Lab2/RegFile/tb_reg_N.vhd
+Z75 F/home/gfinger/cpre3810/Lab2/RegFile/tb_reg_N.vhd
+l0
+R48
+VUee^AZf1:9hZAIenV9MLK1
+!s100 JCPlGeQXHDFPV>JP:eACH2
+R18
+33
+R64
+!i10b 1
+R70
+Z76 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/tb_reg_N.vhd|
+Z77 !s107 /home/gfinger/cpre3810/Lab2/RegFile/tb_reg_N.vhd|
+!i113 0
+R23
+R24
+Abehavior
+R13
+R14
+DEx4 work 8 tb_reg_n 0 22 Uee^AZf1:9hZAIenV9MLK1
+!i122 179
+l44
+L25 87
+Vg`;=^GmnzZ_nacTec@_3X2
+!s100 =fRT>Bd90`OKAgz6Zz_[11
+R18
+33
+R64
+!i10b 1
+R70
+R76
+R77
+!i113 0
+R23
+R24
+Etb_regfile
+Z78 w1739501853
+R40
+R32
+R13
+R14
+!i122 193
+R4
+Z79 8/home/gfinger/cpre3810/Lab2/RegFile/tb_regFile.vhd
+Z80 F/home/gfinger/cpre3810/Lab2/RegFile/tb_regFile.vhd
+l0
+L21 1
+V_obM`Vb9EeHocJGcRggGS0
+!s100 FdDS1gedd4bRA`cOh:mY50
+R18
+33
+Z81 !s110 1739501857
+!i10b 1
+Z82 !s108 1739501857.000000
+Z83 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/Lab2/RegFile/tb_regFile.vhd|
+Z84 !s107 /home/gfinger/cpre3810/Lab2/RegFile/tb_regFile.vhd|
+!i113 0
+R23
+R24
+Abehavior
+R40
+R32
+R13
+R14
+DEx4 work 10 tb_regfile 0 22 _obM`Vb9EeHocJGcRggGS0
+!i122 193
+l52
+L26 113
+VgJNKf_;z>Q<R4?FXaO5P?0
+!s100 f7GA;b5G[FNEXS:j<T>_e3
+R18
+33
+R81
+!i10b 1
+R82
+R83
+R84
+!i113 0
+R23
+R24
