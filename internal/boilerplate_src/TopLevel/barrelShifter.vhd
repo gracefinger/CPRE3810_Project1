@@ -29,7 +29,7 @@ architecture Structural of BarrelShifter is
 
     signal output : STD_LOGIC_VECTOR(31 downto 0); --output vector
     
-    -- Declare multiplexers for each bit shift, gonna need 32 of these, 0 for left, 1 for right in Sel line
+    -- Declare multiplexers for each bit shift, gonna need 32 of these
     component Mux2to1 is
         Port ( 
                A : in  STD_LOGIC_VECTOR(31 downto 0);     --left shifted value
