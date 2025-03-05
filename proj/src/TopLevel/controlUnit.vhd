@@ -24,6 +24,7 @@ entity controlUnit is
          o_ALUSrc       : out std_logic;
          o_MemtoReg     : out std_logic;
          o_DMemWrite    : out std_logic;
+         o_DMemRead     : out std_logic;
          o_RegWrite     : out std_logic;
          o_RegDst       : out std_logic;
          o_Overflow     : out std_logic;
@@ -46,6 +47,7 @@ begin
                             o_ALUSrc        <= '0';    -- ALU source B should be from regFile
                             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
                             o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWrite      <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
                             o_Overflow      <= '1';    -- detects overflow
@@ -60,6 +62,7 @@ begin
                             o_ALUSrc        <= '0';    -- ALU source B should be from regFile
                             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
                             o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWrite      <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
                             o_Overflow      <= '0';    -- does not detect overflow
@@ -74,6 +77,7 @@ begin
                             o_ALUSrc        <= '0';    -- ALU source B should be from regFile
                             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
                             o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWrite      <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
                             o_Overflow      <= '0';    -- does not detect overflow
@@ -88,6 +92,7 @@ begin
                             o_ALUSrc        <= '0';    -- ALU source B should be from regFile
                             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
                             o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWrite      <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
                             o_Overflow      <= '0';    -- does not detect overflow
@@ -102,6 +107,7 @@ begin
                             o_ALUSrc        <= '0';    -- ALU source B should be from regFile
                             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
                             o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWrite      <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
                             o_Overflow      <= '0';    -- does not detect overflow
@@ -116,6 +122,7 @@ begin
                             o_ALUSrc        <= '0';    -- ALU source B should be from regFile
                             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
                             o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWrite      <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
                             o_Overflow      <= '0';    -- does not detect overflow
@@ -130,6 +137,7 @@ begin
                             o_ALUSrc        <= '0';    -- ALU source B should be from regFile
                             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
                             o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWrite      <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
                             o_Overflow      <= '0';    -- does not detect overflow
@@ -146,11 +154,13 @@ begin
                             -- when "000011"  => -- sra
 
                         end case;
+
             when "001000"  => -- addi
             o_ALUControl    <= "0100"; -- ALU should perform add operation
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
             o_DMemWrite     <= '0';    -- not writing to dmem
+            o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWrite      <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
             o_Overflow      <= '1';    -- detects overflow
@@ -165,6 +175,7 @@ begin
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
             o_DMemWrite     <= '0';    -- not writing to dmem
+            o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWrite      <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
             o_Overflow      <= '0';    -- does not detect overflow
@@ -179,6 +190,7 @@ begin
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
             o_DMemWrite     <= '0';    -- not writing to dmem
+            o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWrite      <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
             o_Overflow      <= '0';    -- does not detect overflow
@@ -193,6 +205,7 @@ begin
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
             o_DMemWrite     <= '0';    -- not writing to dmem
+            o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWrite      <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
             o_Overflow      <= '0';    -- does not detect overflow
@@ -207,6 +220,7 @@ begin
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
             o_DMemWrite     <= '0';    -- not writing to dmem
+            o_DMemRead      <= '1';    -- reading from dmem
             o_RegWrite      <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
             o_Overflow      <= '0';    -- does not detect overflow
@@ -221,6 +235,7 @@ begin
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
             o_DMemWrite     <= '0';    -- not writing to dmem
+            o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWrite      <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
             o_Overflow      <= '0';    -- does not detect overflow
@@ -235,6 +250,7 @@ begin
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
             o_DMemWrite     <= '0';    -- not writing to dmem
+            o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWrite      <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
             o_Overflow      <= '0';    -- does not detect overflow
@@ -249,6 +265,7 @@ begin
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
             o_DMemWrite     <= '0';    -- not writing to dmem
+            o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWrite      <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
             o_Overflow      <= '0';    -- does not detect overflow
@@ -263,6 +280,7 @@ begin
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port (default)
             o_DMemWrite     <= '1';    -- writing to dmem
+            o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWrite      <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
             o_Overflow      <= '0';    -- does not detect overflow
@@ -271,6 +289,8 @@ begin
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
             o_Branch        <= '0';    -- not a branch
+
+            
 
         end case;
 
