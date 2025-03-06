@@ -70,6 +70,94 @@ architecture structure of MIPS_Processor is
   -- TODO: You may add any additional signals or components your implementation 
   --       requires below this comment
 
+  component controlUnit is
+    port(i_opcode       : in std_logic_vector(5 downto 0);
+         i_funct        : in std_logic_vector(5 downto 0);
+         o_ALUControl   : out std_logic_vector(3 downto 0);
+         o_ALUSrc       : out std_logic;
+         o_MemtoReg     : out std_logic;
+         o_DMemWrite    : out std_logic;
+         o_DMemRead     : out std_logic;
+         o_RegWrite     : out std_logic;
+         o_RegDst       : out std_logic;
+         o_Overflow     : out std_logic;
+         o_ExtImm       : out std_logic;
+         o_JumpAndLink  : out std_logic;
+         o_Jump         : out std_logic;
+         o_JumpReg      : out std_logic;
+         o_Branch       : out std_logic;
+         o_Halt         : out std_logic);
+  end component;
+
+  component fetchLogic is
+    Port(
+         pc_input : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
+         --imem_input : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
+         --jump_input : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
+         --jumpR_input : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
+         --jumpAL_input : in STD_LOGIC;                     -- INPUT: Control signal, 1 means its a jump and link instruction
+         --branchEQ_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
+         --branchNE_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if not equal instruction
+         --ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
+         --pc_output : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
+         pc4_output : out STD_LOGIC_VECTOR (31 downto 0); -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+    );
+  end component;
+
+  component ALU is
+    generic(WIDTH : integer := 32);
+    port(A          : in std_logic_vector(WIDTH-1 downto 0);
+         B          : in std_logic_vector(WIDTH-1 downto 0);
+         nAdd_Sub   : in std_logic;
+         ALUSrc     : in std_logic;
+         imm        : in std_logic_vector(WIDTH-1 downto 0);
+         o_sum      : out std_logic_vector(WIDTH-1 downto 0);
+         o_carry    : out std_logic_vector(WIDTH-1 downto 0));
+  end component;
+
+  component reg_N is
+    port(i_w_en        : in std_logic;                        -- write enable input
+         i_reset       : in std_logic;                        -- reset input
+         i_clock       : in std_logic;                        -- clock signal
+         i_Data        : in std_logic_vector(31 downto 0);   -- data vector input
+         o_out         : out std_logic_vector(31 downto 0)); -- data vector output
+  end component;
+
+  component signExtender_N is
+    port(imm      : in std_logic_vector(15 downto 0);
+         ctrl     : in std_logic;
+         ext_imm  : out std_logic_vector(31 downto 0));
+  end component;
+
+  component regFile is
+    port(i_data : in std_logic_vector(31 downto 0);
+         rd     : in std_logic_vector(4 downto 0);
+         rs     : in std_logic_vector(4 downto 0);
+         rt     : in std_logic_vector(4 downto 0);
+         w_en   : in std_logic;
+         RST    : in std_logic;
+         CLK    : in std_logic;
+         out_1  : out std_logic_vector(31 downto 0);
+         out_2  : out std_logic_vector(31 downto 0));
+  end component;
+
+  -- SIGNALS
+  -- control
+  signal s_ALUControl     : std_logic_vector(3 downto 0);
+  signal s_ALUSrc         : std_logic;
+  signal s_MemtoReg       : std_logic; 
+  signal s_DMemWrite      : std_logic; 
+  signal s_DMemRead       : std_logic; 
+  signal s_RegWrite       : std_logic; 
+  signal s_RegDst         : std_logic; 
+  signal s_Overflow       : std_logic; 
+  signal s_ExtImm         : std_logic; 
+  signal s_JumpAndLink    : std_logic; 
+  signal s_Jump           : std_logic; 
+  signal s_JumpReg        : std_logic; 
+  signal s_Branch         : std_logic; 
+  --signal s_Halt           : std_logic; 
+
 begin
 
   -- TODO: This is required to be your final input to your instruction memory. This provides a feasible method to externally load the memory module which means that the synthesis tool must assume it knows nothing about the values stored in the instruction memory. If this is not included, much, if not all of the design is optimized out because the synthesis tool will believe the memory to be all zeros.
@@ -100,6 +188,34 @@ begin
   -- TODO: Ensure that s_Ovfl is connected to the overflow output of your ALU
 
   -- TODO: Implement the rest of your processor below this comment! 
+
+  Control: controlUnit
+  port map(i_opcode       => s_Inst(31 downto 26),
+           i_funct        => s_Inst(5 downto 0),
+           o_ALUControl   => s_ALUControl,  
+           o_ALUSrc       => s_ALUSrc,      
+           o_MemtoReg     => s_MemtoReg,    
+           o_DMemWrite    => s_DMemWrite,   
+           o_DMemRead     => s_DMemRead,    
+           o_RegWrite     => s_RegWrite,    
+           o_RegDst       => s_RegDst,      
+           o_Overflow     => s_Overflow,    
+           o_ExtImm       => s_ExtImm,      
+           o_JumpAndLink  => s_JumpAndLink, 
+           o_Jump         => s_Jump,        
+           o_JumpReg      => s_JumpReg,     
+           o_Branch       => s_Branch,      
+           o_Halt         => s_Halt);
+
+  Fetch: fetchLogic
+
+  ALU: ALU
+
+  PC: reg_N
+
+  Extender: signExtender_N
+
+  RegFile: regFile
 
 end structure;
 

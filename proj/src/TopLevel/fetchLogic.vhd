@@ -96,10 +96,10 @@ begin
 
     adder: ripple_carry_adder port map(
             i_A => pc_input;
-            i_B => "0x4";
+            i_B => "0x00000004";
             C_in => "0";
-            S_out => s_PCplus4;
-            C_out => pc4_output);
+            S_out => pc4_output;
+            C_out => s_adderCout);
     end structural;
 
     

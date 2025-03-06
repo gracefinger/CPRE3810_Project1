@@ -17,14 +17,14 @@
 library IEEE;
 use IEEE.std_logic_1164.all;
 
-entity extender_N is
-    generic(N : integer := 32);
+entity signExtender_N is
+    --generic(N : integer := 32);
     port(imm      : in std_logic_vector(15 downto 0);
          ctrl     : in std_logic;
          ext_imm  : out std_logic_vector(31 downto 0));
-end extender_16t32;
+end signExtender_N;
 
-architecture mixed of extender_16t32 is
+architecture mixed of signExtender_N is
 
 signal s_out    : std_logic_vector(31 downto 0);
 signal s_msb    : std_logic;
