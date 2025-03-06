@@ -31,8 +31,10 @@ entity controlUnit is
          o_ExtImm       : out std_logic;
          o_JumpAndLink  : out std_logic;
          o_Jump         : out std_logic;
-         o_Halt         : out std_logic;
-         o_Branch       : out std_logic);
+         o_JumpReg      : out std_logic;
+         o_BEQ          : out std_logic;
+         o_BNE          : out std_logic;
+         o_Halt         : out std_logic);
 end controlUnit;
 
 architecture behavioral of controlUnit is
@@ -54,8 +56,10 @@ begin
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
+                            o_JumpReg       <= '0';    -- not a jr
                             o_Halt          <= '0';    -- not halt
-                            o_Branch        <= '0';    -- not a branch
+                            o_BEQ           <= '0';    -- not a beq
+                            o_BNE           <= '0';    -- not a bne
 
                             when "100001"  =>  -- addu
                             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -69,8 +73,10 @@ begin
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
+                            o_JumpReg       <= '0';    -- not a jr
                             o_Halt          <= '0';    -- not halt
-                            o_Branch        <= '0';    -- not a branch
+                            o_BEQ           <= '0';    -- not a beq
+                            o_BNE           <= '0';    -- not a bne
 
                             when "100100"  => -- and
                             o_ALUControl    <= "0000"; -- ALU should perform AND operation
@@ -85,7 +91,7 @@ begin
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
                             o_Halt          <= '0';    -- not halt
-                            o_Branch        <= '0';    -- not a branch
+                            o_BEQ        <= '0';    -- not a branch
 
                             when "100111"  => -- nor
                             o_ALUControl    <= "0010"; -- ALU should perform NOR operation
@@ -100,7 +106,7 @@ begin
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
                             o_Halt          <= '0';    -- not halt
-                            o_Branch        <= '0';    -- not a branch
+                            o_BEQ        <= '0';    -- not a branch
 
                             when "100110"  => -- xor
                             o_ALUControl    <= "0011"; -- ALU should perform XOR operation
@@ -115,7 +121,7 @@ begin
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
                             o_Halt          <= '0';    -- not halt
-                            o_Branch        <= '0';    -- not a branch
+                            o_BEQ        <= '0';    -- not a branch
 
                             when "100101"  => -- or
                             o_ALUControl    <= "0001"; -- ALU should perform OR operation
@@ -130,7 +136,7 @@ begin
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
                             o_Halt          <= '0';    -- not halt
-                            o_Branch        <= '0';    -- not a branch
+                            o_BEQ        <= '0';    -- not a branch
 
                             when "101010"  => -- slt
                             o_ALUControl    <= "1001"; -- ALU should perform set on less than operation
@@ -145,7 +151,7 @@ begin
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
                             o_Halt          <= '0';    -- not halt
-                            o_Branch        <= '0';    -- not a branch
+                            o_BEQ        <= '0';    -- not a branch
 
                             -- when "000000"  => -- sll
 
@@ -166,7 +172,7 @@ begin
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
                             o_Halt          <= '0';    -- not halt
-                            o_Branch        <= '0';    -- not a branch
+                            o_BEQ        <= '0';    -- not a branch
 
                             when "100011"  => -- subu
                             o_ALUControl    <= "0101"; -- ALU should perform subtract operation
@@ -181,7 +187,7 @@ begin
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
                             o_Halt          <= '0';    -- not halt
-                            o_Branch        <= '0';    -- not a branch
+                            o_BEQ        <= '0';    -- not a branch
 
                         end case;
 
@@ -198,7 +204,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "001001"  => -- addiu
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -213,7 +219,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "001001"  => -- andi
             o_ALUControl    <= "0000"; -- ALU should perform AND operation
@@ -228,7 +234,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "001111"  => -- lui 
             o_ALUControl    <= "1100"; -- ALU should perform lui operation
@@ -243,7 +249,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "100011"  => -- lw 
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -258,7 +264,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "001110"  => -- xori 
             o_ALUControl    <= "0011"; -- ALU should perform XOR operation
@@ -273,7 +279,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "001101"  => -- ori 
             o_ALUControl    <= "0001"; -- ALU should perform OR operation
@@ -288,7 +294,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "001010"  => -- slti 
             o_ALUControl    <= "1001"; -- ALU should perform set on less than operation
@@ -303,7 +309,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "101011"  => -- sw 
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -318,7 +324,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "000100"  => -- beq 
             o_ALUControl    <= "1010"; -- ALU should perform beq operation
@@ -333,7 +339,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '1';    -- branch
+            o_BEQ        <= '1';    -- branch
 
             when "000101"  => -- bne 
             o_ALUControl    <= "1011"; -- ALU should perform beq operation
@@ -348,7 +354,7 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '1';    -- branch
+            o_BEQ        <= '1';    -- branch
 
             when "000010"  => -- jump 
             o_ALUControl    <= "1111"; -- default (do nothing)
@@ -363,22 +369,22 @@ begin
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '1';    -- jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
             when "000011"  => -- jal 
             o_ALUControl    <= "1111"; -- default (do nothing)
-            o_ALUSrc        <= '1';    -- ALU source B should be from immediate
+            o_ALUSrc        <= '1';    -- ALU source B should be from immediate (don't care)
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port (default)
             o_DMemWrite     <= '0';    -- not writing to dmem
             o_DMemRead      <= '0';    -- not reading from dmem
-            o_RegWrite      <= '0';    -- not writing to a register
+            o_RegWrite      <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
             o_Overflow      <= '0';    -- does not detect overflow
-            o_ExtImm        <= '1';    -- sign extended immediate
+            o_ExtImm        <= '0';    -- don't care (zero extended default)
             o_JumpAndLink   <= '1';    -- jal
-            o_Jump          <= '1';    -- jump
+            o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
-            o_Branch        <= '0';    -- not a branch
+            o_BEQ        <= '0';    -- not a branch
 
         end case;
 
