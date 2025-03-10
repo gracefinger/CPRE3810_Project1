@@ -100,7 +100,7 @@ architecture structure of MIPS_Processor is
          --branchNE_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if not equal instruction
          --ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
          --pc_output : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
-         pc4_output : out STD_LOGIC_VECTOR (31 downto 0); -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+         pc4_output : out STD_LOGIC_VECTOR (31 downto 0) -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
     );
   end component;
 
@@ -207,15 +207,15 @@ begin
            o_Branch       => s_Branch,      
            o_Halt         => s_Halt);
 
-  Fetch: fetchLogic
+  --Fetch: fetchLogic
 
-  ALU: ALU
+  --ALU: ALU
 
-  PC: reg_N
+  --PC: reg_N
 
-  Extender: signExtender_N
+  --Extender: signExtender_N
 
-  RegFile: regFile
+  --RegFile: regFile
 
 end structure;
 

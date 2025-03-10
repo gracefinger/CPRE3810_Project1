@@ -1,0 +1,614 @@
+# //  Questa Sim-64
+# //  Version 2024.2 linux_x86_64 May 20 2024
+# //
+# // Unpublished work. Copyright 2024 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+cd /home/gfinger/cpre3810/project1/proj
+vlib work
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:25:54 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_controlUnit
+# -- Compiling architecture behavior of tb_controlUnit
+# ** Error: /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd(103): near "s_i_funct": (vcom-1576) expecting ';'.
+# ** Note: /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd(169): VHDL Compiler exiting
+# End time: 10:25:55 on Mar 10,2025, Elapsed time: 0:00:01
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:13 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_controlUnit
+# -- Compiling architecture behavior of tb_controlUnit
+# End time: 10:26:13 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:37 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture structure of ALU
+# End time: 10:26:37 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:37 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity BarrelShifter
+# -- Compiling architecture Structural of BarrelShifter
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd(40): near "EOF": syntax error
+# End time: 10:26:37 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:37 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity controlUnit
+# -- Compiling architecture behavioral of controlUnit
+# End time: 10:26:37 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:37 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity fetch_Logic
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd(31): (vcom-1576) Invalid ';' before ')'.
+# ** Note: /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd(31): VHDL Compiler exiting
+# End time: 10:26:37 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:37 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 10:26:37 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:37 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Error: (vcom-11) Could not find work.mips_types.
+# ** Error (suppressible): /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd(21): (vcom-1195) Cannot find expanded name "work.MIPS_types".
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd(21): Unknown expanded name.
+# ** Note: /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd(23): VHDL Compiler exiting
+# End time: 10:26:37 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mux_bus.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:37 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mux_bus.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling package mux_bus
+# End time: 10:26:37 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:37 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity reg_N
+# -- Compiling architecture mixed of reg_N
+# End time: 10:26:37 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:37 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package mux_bus
+# -- Compiling entity regFile
+# -- Compiling architecture structural of regFile
+# End time: 10:26:38 on Mar 10,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:26:38 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity signExtender_N
+# -- Compiling architecture mixed of signExtender_N
+# End time: 10:26:38 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/MIPS_types.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:29:56 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/MIPS_types.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling package MIPS_types
+# -- Compiling package body MIPS_types
+# -- Loading package MIPS_types
+# End time: 10:29:57 on Mar 10,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:30:03 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture structure of ALU
+# End time: 10:30:03 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:30:03 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity BarrelShifter
+# -- Compiling architecture Structural of BarrelShifter
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd(40): near "EOF": syntax error
+# End time: 10:30:03 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:30:03 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity controlUnit
+# -- Compiling architecture behavioral of controlUnit
+# End time: 10:30:03 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:30:03 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity fetch_Logic
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd(31): (vcom-1576) Invalid ';' before ')'.
+# ** Note: /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd(31): VHDL Compiler exiting
+# End time: 10:30:03 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:30:03 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 10:30:04 on Mar 10,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:30:04 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd(104): (vcom-1576) Invalid ';' before ')'.
+# ** Note: /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd(105): VHDL Compiler exiting
+# End time: 10:30:04 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:30:04 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity reg_N
+# -- Compiling architecture mixed of reg_N
+# End time: 10:30:04 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:30:04 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package mux_bus
+# -- Compiling entity regFile
+# -- Compiling architecture structural of regFile
+# End time: 10:30:04 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:30:04 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity signExtender_N
+# -- Compiling architecture mixed of signExtender_N
+# End time: 10:30:04 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:06 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture structure of ALU
+# End time: 10:31:06 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:06 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity BarrelShifter
+# -- Compiling architecture Structural of BarrelShifter
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd(40): near "EOF": syntax error
+# End time: 10:31:06 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:06 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity controlUnit
+# -- Compiling architecture behavioral of controlUnit
+# End time: 10:31:06 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:06 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity fetch_Logic
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd(31): (vcom-1576) Invalid ';' before ')'.
+# ** Note: /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd(31): VHDL Compiler exiting
+# End time: 10:31:06 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:06 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 10:31:06 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:06 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd(212): near "ALU": (vcom-1576) expecting == or '+' or '-' or '&'.
+# End time: 10:31:06 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:06 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity reg_N
+# -- Compiling architecture mixed of reg_N
+# End time: 10:31:06 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:06 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package mux_bus
+# -- Compiling entity regFile
+# -- Compiling architecture structural of regFile
+# End time: 10:31:06 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:06 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity signExtender_N
+# -- Compiling architecture mixed of signExtender_N
+# End time: 10:31:06 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:33 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture structure of ALU
+# End time: 10:31:34 on Mar 10,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:34 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity BarrelShifter
+# -- Compiling architecture Structural of BarrelShifter
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/barrelShifter.vhd(40): near "EOF": syntax error
+# End time: 10:31:34 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:34 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity controlUnit
+# -- Compiling architecture behavioral of controlUnit
+# End time: 10:31:34 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:34 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity fetch_Logic
+# ** Error: /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd(31): (vcom-1576) Invalid ';' before ')'.
+# ** Note: /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd(31): VHDL Compiler exiting
+# End time: 10:31:34 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:34 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 10:31:34 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:34 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# End time: 10:31:34 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:34 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity reg_N
+# -- Compiling architecture mixed of reg_N
+# End time: 10:31:34 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:34 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package mux_bus
+# -- Compiling entity regFile
+# -- Compiling architecture structural of regFile
+# End time: 10:31:34 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:31:34 on Mar 10,2025
+# vcom -reportprogress 30 -work work /home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity signExtender_N
+# -- Compiling architecture mixed of signExtender_N
+# End time: 10:31:34 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vsim work.tb_controlunit -voptargs=+acc
+# vsim work.tb_controlunit -voptargs="+acc" 
+# Start time: 10:32:15 on Mar 10,2025
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_controlunit(behavior)#1
+# Loading work.controlunit(behavioral)#1
+add wave -position insertpoint  \
+sim:/tb_controlunit/CLK \
+sim:/tb_controlunit/s_i_opcode \
+sim:/tb_controlunit/s_i_funct \
+sim:/tb_controlunit/s_o_ALUControl \
+sim:/tb_controlunit/s_o_ALUSrc \
+sim:/tb_controlunit/s_o_MemtoReg \
+sim:/tb_controlunit/s_o_DMemWrite \
+sim:/tb_controlunit/s_o_DMemRead \
+sim:/tb_controlunit/s_o_RegWrite \
+sim:/tb_controlunit/s_o_RegDst \
+sim:/tb_controlunit/s_o_Overflow \
+sim:/tb_controlunit/s_o_ExtImm \
+sim:/tb_controlunit/s_o_JumpAndLink \
+sim:/tb_controlunit/s_o_Jump \
+sim:/tb_controlunit/s_o_JumpReg \
+sim:/tb_controlunit/s_o_Branch \
+sim:/tb_controlunit/s_o_Halt
+run 200
+# ** Error: incorrect add ALU Control
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add ALU Source
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add MemtoReg
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add DMemWrite
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add DMemRead
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add RegWrite
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add RegDst
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add Overflow
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add ExtImm
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add JumpAndLink
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add Jump
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add JumpReg
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add Halt
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+# ** Error: incorrect add Branch
+#    Time: 0 ns  Iteration: 0  Instance: /tb_controlunit
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:34:09 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_controlUnit
+# -- Compiling architecture behavior of tb_controlUnit
+# End time: 10:34:09 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Load canceled
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_controlunit(behavior)#1
+# Loading work.controlunit(behavioral)#1
+run 100
+# ** Error: incorrect add RegWrite
+#    Time: 20 ns  Iteration: 0  Instance: /tb_controlunit
+vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 10:35:53 on Mar 10,2025
+# vcom -reportprogress 300 -work work /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_controlUnit
+# -- Compiling architecture behavior of tb_controlUnit
+# End time: 10:35:53 on Mar 10,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_controlunit(behavior)#1
+# Loading work.controlunit(behavioral)#1
+run 100
