@@ -155,11 +155,53 @@ begin
                             o_Branch        <= '0';    -- not a Branch
                             o_JumpReg       <= '0';    -- not a jr
 
-                            -- when "000000"  => -- sll
+                            when "000000"  => -- sll
+                            o_ALUControl    <= "0110"; -- ALU should perform sll operation
+                            o_ALUSrc        <= '0';    -- ALU source B should be from regFile
+                            o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
+                            o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
+                            o_RegWrite      <= '1';    -- writing to a register
+                            o_RegDst        <= '1';    -- rd is our dest
+                            o_Overflow      <= '0';    -- does not detect overflow
+                            o_ExtImm        <= '0';    -- don't care (zero extended default)
+                            o_JumpAndLink   <= '0';    -- not a jal
+                            o_Jump          <= '0';    -- not a jump
+                            o_Halt          <= '0';    -- not halt
+                            o_Branch        <= '0';    -- not a Branch
+                            o_JumpReg       <= '0';    -- not a jr
 
-                            -- when "000010"  => -- srl
+                            when "000010"  => -- srl
+                            o_ALUControl    <= "0111"; -- ALU should perform srl operation
+                            o_ALUSrc        <= '0';    -- ALU source B should be from regFile
+                            o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
+                            o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
+                            o_RegWrite      <= '1';    -- writing to a register
+                            o_RegDst        <= '1';    -- rd is our dest
+                            o_Overflow      <= '0';    -- does not detect overflow
+                            o_ExtImm        <= '0';    -- don't care (zero extended default)
+                            o_JumpAndLink   <= '0';    -- not a jal
+                            o_Jump          <= '0';    -- not a jump
+                            o_Halt          <= '0';    -- not halt
+                            o_Branch        <= '0';    -- not a Branch
+                            o_JumpReg       <= '0';    -- not a jr
 
-                            -- when "000011"  => -- sra
+                            when "000011"  => -- sra
+                            o_ALUControl    <= "1000"; -- ALU should perform sra operation
+                            o_ALUSrc        <= '0';    -- ALU source B should be from regFile
+                            o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
+                            o_DMemWrite     <= '0';    -- not writing to dmem
+                            o_DMemRead      <= '0';    -- not reading from dmem
+                            o_RegWrite      <= '1';    -- writing to a register
+                            o_RegDst        <= '1';    -- rd is our dest
+                            o_Overflow      <= '0';    -- does not detect overflow
+                            o_ExtImm        <= '0';    -- don't care (zero extended default)
+                            o_JumpAndLink   <= '0';    -- not a jal
+                            o_Jump          <= '0';    -- not a jump
+                            o_Halt          <= '0';    -- not halt
+                            o_Branch        <= '0';    -- not a Branch
+                            o_JumpReg       <= '0';    -- not a jr
 
                             when "100010"  => -- sub
                             o_ALUControl    <= "0101"; -- ALU should perform subtract operation

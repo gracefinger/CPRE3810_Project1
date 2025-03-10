@@ -612,3 +612,5 @@ restart -f
 # Loading work.tb_controlunit(behavior)#1
 # Loading work.controlunit(behavioral)#1
 run 100
+# End time: 10:49:03 on Mar 10,2025, Elapsed time: 0:16:48
+# Errors: 0, Warnings: 1
