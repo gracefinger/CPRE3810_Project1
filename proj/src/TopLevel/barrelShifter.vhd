@@ -59,37 +59,61 @@ architecture Structural of BarrelShifter is
 
   begin
 
-    if input(31) == "1" then MSB1 <= "1";
-    else then MSB1 <= "0";
-
-    s_sra <= MSB1 and sraInput;
+    s_sra <= input(31) and sraInput; -- when MSB of input is 1, make sra using "1", else make sra using "0"
 
     --mux0, shift 0 bits for no-op
     s_muxD0 <= input_data;
     s_muxD1 <= input_data;
-    mux1_1: mux2t1_N port map(s_muxD0, s_muxD1, sllInput, s_muxOutput);
+    mux0_1: mux2t1_N port map(s_muxD0, s_muxD1, sllInput, s_muxOutput);
 
     s_muxD0 <= s_muxOutput;
     s_muxD1 <= input_data;
-    mux1_2: mux2t1_N port map(s_muxD0, s_muxD1, s_sra, output(0));
+    mux0_2: mux2t1_N port map(s_muxD0, s_muxD1, s_sra, output(0));
 
     --mux1, shift 1 bit
     s_muxD0 <= "0" & input(31 downto 1);                                 --srl
     s_muxD1 <= input(30 downto 0) & "0";                                 --sll
-    mux2_1: mux2t1_N port map(s_muxD0, s_muxD1, sllInput, s_muxOutput);
+    mux1_1: mux2t1_N port map(s_muxD0, s_muxD1, sllInput, s_muxOutput);
 
-    s_muxD0 <= s_muxOutput;                                              -- sra when 0 is MSB (same as srl)
+    s_muxD0 <= s_muxOutput;                                              --sra when 0 is MSB (same as srl)
     s_muxD1 <= "1" & input(31 downto 1);                                 --sra when 1 is MSB
-    mux2_2: mux2t1_N port map(s_muxD0, s_muxD1, s_sra, output(1));
+    mux1_2: mux2t1_N port map(s_muxD0, s_muxD1, s_sra, output(1));
 
     --mux2, shift 2 bits
     s_muxD0 <= "00" & input(31 downto 2);
     s_muxD1 <= input(29 downto 0) & "00";
+    mux2_1: mux2t1_N port map(s_muxD0, s_muxD1, sllInput, s_muxOutput);
+
+    s_muxD0 <= s_muxOutput;
+    s_muxD1 <= "11" & input(31 downto 2);
+    mux2_2: mux2t1_N port map(s_muxD0, s_muxD1, s_sra, output(2));
+
+    --mux3, shift 3 bits
+    s_muxD0 <= "000" & input(31 downto 3);
+    s_muxD1 <= input(28 downto 0) & "000";
     mux3_1: mux2t1_N port map(s_muxD0, s_muxD1, sllInput, s_muxOutput);
 
     s_muxD0 <= s_muxOutput;
-    s_muxD1 <= "1" & input(31 downto 2);
-    mux3_2: mux2t1_N port map(s_muxD0, s_muxD1, s_sra, output(2));
+    s_muxD1 <= "111" & input(31 downto 3);
+    mux3_2: mux2t1_N port map(s_muxD0, s_muxD1, s_sra, output(3));
+
+    --mux4, shift 4 bits
+    s_muxD0 <= "0000" & input(31 downto 4);
+    s_muxD1 <= input(27 downto 0) & "0000";
+    mux4_1: mux2t1_N port map(s_muxD0, s_muxD1, sllInput, s_muxOutput);
+
+    s_muxD0 <= s_muxOutput;
+    s_muxD1 <= "1111" & input(31 downto 4);
+    mux4_2: mux2t1_N port map(s_muxD0, s_muxD1, s_sra, output(4));
+
+    --mux5, shift 5 bits
+    s_muxD0 <= "00000" & input(31 downto 5);
+    s_muxD1 <= input(26 downto 0) & "00000";
+    mux5_1: mux2t1_N port map(s_muxD0, s_muxD1, sllInput, s_muxOutput);
+
+    s_muxD0 <= s_muxOutput;
+    s_muxD1 <= "11111" & input(31 downto 5);
+    mux5_2: mux2t1_N port map(s_muxD0, s_muxD1, s_sra, output(5));
 
 
     
