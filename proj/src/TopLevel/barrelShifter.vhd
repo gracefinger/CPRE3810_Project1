@@ -28,7 +28,7 @@ end BarrelShifter;
 
 architecture Structural of BarrelShifter is
 
-    signal s_output : STD_LOGIC_VECTOR(31 downto 0); --output vector
+    signal s_output : STD_LOGIC_VECTOR(31 downto 0) :=x"00000000"; --output vector
     signal s_muxD0 : STD_LOGIC_VECTOR(31 downto 0);
     signal s_muxD1 : STD_LOGIC_VECTOR(31 downto 0);
     signal output : t_bus_32x32;
