@@ -22,6 +22,9 @@ entity BarrelShifter is
     Port ( input_data : in  STD_LOGIC_VECTOR (31 downto 0);  -- 32-bit input
            shift_amount : in  STD_LOGIC_VECTOR (4 downto 0); -- 5-bit shift amount
            shift_dir : in  STD_LOGIC;                        -- 0 for left, 1 for right
+           sllInput : in STD_LOGIC;
+           srlInput : in STD_LOGIC;
+           sraInput : in STD_LOGIC;
            shifted_data : out  STD_LOGIC_VECTOR (31 downto 0)-- 32-bit output
          );
 end BarrelShifter;
