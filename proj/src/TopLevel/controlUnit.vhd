@@ -34,7 +34,8 @@ entity controlUnit is
          o_JumpReg      : out std_logic;
          o_Branch       : out std_logic;
          o_Halt         : out std_logic;
-         o_ShiftVar     : out std_logic);
+         o_ShiftVar     : out std_logic;
+         o_Shift        : out std_logic);
 end controlUnit;
 
 architecture behavioral of controlUnit is
