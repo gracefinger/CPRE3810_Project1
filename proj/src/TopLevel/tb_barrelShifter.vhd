@@ -9,24 +9,30 @@ architecture behavior of tb_barrelShifter is
     constant cCLK_PER  : time := gCLK_HPER * 2;
 
     component BarrelShifter is
-        port(input_data : in  STD_LOGIC_VECTOR (31 downto 0);
+        port(input : in  STD_LOGIC_VECTOR (31 downto 0);
              shift_amount : in  STD_LOGIC_VECTOR (4 downto 0);
-             shift_dir : in  STD_LOGIC;
-             shifted_data : out  STD_LOGIC_VECTOR (31 downto 0));
+             sllInput : in STD_LOGIC;
+             srlInput : in STD_LOGIC;
+             sraInput : in STD_LOGIC;
+             shifted_data : out  STD_LOGIC_VECTOR (31 downto 0) := x"00000000");
     end component;
 
     signal s_input      : std_logic_vector(31 downto 0);
     signal s_shamt      : std_logic_vector(4 downto 0);
-    signal s_dir        : std_logic;
+    signal s_sllIN        : std_logic;
+    signal s_srlIN        : std_logic;
+    signal s_sraIN        : std_logic;
     signal s_output     : std_logic_vector(31 downto 0);
     signal CLK          : std_logic := '0';
 
 begin
 
     barrelS: BarrelShifter
-    port MAP(input_data => s_input,
+    port MAP(input => s_input,
              shift_amount => s_shamt,
-             shift_dir => s_dir,
+             sllInput => s_sllIN,
+             srlInput => s_srlIN,
+             sraInput => s_sraIN,
              shifted_data => s_output);
 
     P_CLK: process
@@ -40,10 +46,14 @@ begin
     P_TB: process
     begin
 
+        s_output <= x"00000000";
+
         --Test 1
         s_input <= x"00000001";
         s_shamt <= "00001";
-        s_dir <= '0';
+        s_sllIN <= '0';
+        s_srlIN <= '0';
+        s_sraIN <= '0';
         wait for cCLK_PER;
         assert(s_output = x"00000002")
         report "Test 1 failed" severity error;
