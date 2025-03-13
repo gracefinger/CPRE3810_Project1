@@ -141,16 +141,24 @@ architecture structure of MIPS_Processor is
          out_2  : out std_logic_vector(31 downto 0));
   end component;
 
+  component mux2t1_N is
+    generic(N : integer := 32); -- Generic of type integer for input/output data width. Default value is 32.
+    port(i_S          : in std_logic;
+         i_D0         : in std_logic_vector(N-1 downto 0);
+         i_D1         : in std_logic_vector(N-1 downto 0);
+         o_O          : out std_logic_vector(N-1 downto 0));
+  end component;
+
   -- SIGNALS
   -- control
   signal s_ALUControl     : std_logic_vector(3 downto 0);
   signal s_ALUSrc         : std_logic;
   signal s_MemtoReg       : std_logic; 
-  signal s_DMemWrite      : std_logic; 
+  --signal s_DMemWrite      : std_logic; 
   signal s_DMemRead       : std_logic; 
-  signal s_RegWrite       : std_logic; 
+  --signal s_RegWrite       : std_logic; 
   signal s_RegDst         : std_logic; 
-  signal s_Overflow       : std_logic; 
+  --signal s_Overflow       : std_logic; 
   signal s_ExtImm         : std_logic; 
   signal s_JumpAndLink    : std_logic; 
   signal s_Jump           : std_logic; 
@@ -159,18 +167,24 @@ architecture structure of MIPS_Processor is
   --signal s_Halt           : std_logic; 
 
   -- PC out
-  signal s_PC             : std_logic_vector(31 downto 0);
+  signal s_PCOut          : std_logic_vector(31 downto 0);
 
   -- Fetch out
   signal s_FetchOut       : std_logic_vector(31 downto 0);
 
   -- Register File out
+  signal s_RegOut1        : std_logic_vector(31 downto 0);
+  signal s_RegOut2        : std_logic_vector(31 downto 0);
 
   -- Extender out
+  signal s_ExtenderOut    : std_logic_vector(31 downto 0);
 
   -- ALU out
+  signal s_ALUOut         : std_logic_vector(31 downto 0);
+  signal s_ALUCarry       : std_logic_vector(31 downto 0);
 
   -- DMem out
+  --signal s_DMemOut        : std_logic_vector(31 downto 0);
 
 begin
 
@@ -209,11 +223,11 @@ begin
            o_ALUControl   => s_ALUControl,  
            o_ALUSrc       => s_ALUSrc,      
            o_MemtoReg     => s_MemtoReg,    
-           o_DMemWrite    => s_DMemWrite,   
+           o_DMemWrite    => s_DMemWr,   
            o_DMemRead     => s_DMemRead,    
-           o_RegWrite     => s_RegWrite,    
+           o_RegWrite     => s_RegWr,    
            o_RegDst       => s_RegDst,      
-           o_Overflow     => s_Overflow,    
+           o_Overflow     => s_Ovfl,    
            o_ExtImm       => s_ExtImm,      
            o_JumpAndLink  => s_JumpAndLink, 
            o_Jump         => s_Jump,        
@@ -222,46 +236,49 @@ begin
            o_Halt         => s_Halt);
 
   Fetch: fetchLogic
-  port map(pc_input       =>  ,  -- INPUT: Output from current PC Register
-           pc4_output     =>  );-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+  port map(pc_input       =>  s_PCOut,  -- INPUT: Output from current PC Register
+           pc4_output     =>  s_FetchOut);-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
 
-  ALU: ALU
-  generic map (WIDTH => 32);
-  port map(A          => ,
-           B          => ,
-           nAdd_Sub   => '0', -- add for now
-           ALUSrc     => s_ALUSrc,
-           imm        => ,
-           o_sum      => ,
-           o_carry    => );
+  ALUnit: ALU
+  generic map (WIDTH => 32)
+  port map(A              => s_RegOut1,
+           B              => s_RegOut2,
+           nAdd_Sub       => '0', -- add for now
+           ALUSrc         => s_ALUSrc,
+           imm            => s_ExtenderOut,
+           o_sum          => s_RegWrData,
+           o_carry        => s_ALUCarry);
 
   PC: reg_N
-  port map(
-           );
+  port map(i_w_en         => '1',
+           i_reset        => '0',
+           i_clock        => iCLK,
+           i_Data         => s_FetchOut,
+           o_out          => s_PCOut);
 
   Extender: signExtender_N
-  port map(
-           );
+  port map(imm            => s_Inst(15 downto 0),
+           ctrl           => s_ExtImm,
+           ext_imm        => s_ExtenderOut);
 
-  RegFile: regFile
-  port map(rd    
-           rs    
-           rt    
-           w_en  
-           RST   
-           CLK   
-           out_1 
-           out_2 );
+  RegWriteMux: mux2t1_N
+  generic map(N => 32)
+    port map(i_S          => s_MemtoReg,
+             i_D0         => s_ALUOut,
+             i_D1         => s_DMemOut,
+             o_O          => s_RegWrData);
+              
 
-           port(i_data : in std_logic_vector(31 downto 0);
-         rd     : in std_logic_vector(4 downto 0);
-         rs     : in std_logic_vector(4 downto 0);
-         rt     : in std_logic_vector(4 downto 0);
-         w_en   : in std_logic;
-         RST    : in std_logic;
-         CLK    : in std_logic;
-         out_1  : out std_logic_vector(31 downto 0);
-         out_2  : out std_logic_vector(31 downto 0));
+  RegisterFile: regFile
+  port map(i_data         => s_RegWrData,
+           rd             => s_RegWrAddr,
+           rs             => s_Inst(25 downto 21),
+           rt             => s_Inst(20 downto 16),
+           w_en           => s_RegWr,
+           RST            => '0',
+           CLK            => iCLK,
+           out_1          => s_RegOut1,
+           out_2          => s_RegOut2);
 
 end structure;
 

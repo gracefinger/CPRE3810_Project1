@@ -27,7 +27,7 @@ entity fetch_Logic is
          --branchNE_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if not equal instruction
          --ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
          --pc_output : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
-         pc4_output : out STD_LOGIC_VECTOR (31 downto 0); -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+         pc4_output : out STD_LOGIC_VECTOR (31 downto 0) -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
     );
 end fetch_Logic;
 
@@ -95,10 +95,10 @@ begin
             o_F => s_branch);**/
 
     adder: ripple_carry_adder port map(
-            i_A => pc_input;
-            i_B => "0x00000004";
-            C_in => "0";
-            S_out => pc4_output;
+            i_A => pc_input,
+            i_B => x"00000004",
+            C_in => '0',
+            S_out => pc4_output,
             C_out => s_adderCout);
     end structural;
 
