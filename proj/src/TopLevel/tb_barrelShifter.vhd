@@ -55,8 +55,58 @@ begin
         s_srlIN <= '0';
         s_sraIN <= '0';
         wait for cCLK_PER;
-        assert(s_output = x"00000002")
+        assert(s_output = x"00000000")
         report "Test 1 failed" severity error;
+
+        --Test 2
+        s_input <= x"00000001";
+        s_shamt <= "00001";
+        s_sllIN <= '0';
+        s_srlIN <= '1';
+        s_sraIN <= '0';
+        wait for cCLK_PER;
+        assert(s_output = x"00000000")
+        report "Test 2 failed" severity error;
+
+        --Test 3
+        s_input <= x"00000001";
+        s_shamt <= "00001";
+        s_sllIN <= '1';
+        s_srlIN <= '0';
+        s_sraIN <= '0';
+        wait for cCLK_PER;
+        assert(s_output = x"00000002")
+        report "Test 3 failed" severity error;
+
+        --Test 4
+        s_input <= x"00000001";
+        s_shamt <= "00001";
+        s_sllIN <= '0';
+        s_srlIN <= '0';
+        s_sraIN <= '1';
+        wait for cCLK_PER;
+        assert(s_output = x"00000000")
+        report "Test 4 failed" severity error;
+
+        --Test 5
+        s_input <= x"00000001";
+        s_shamt <= "00010";
+        s_sllIN <= '1';
+        s_srlIN <= '0';
+        s_sraIN <= '0';
+        wait for cCLK_PER;
+        assert(s_output = x"00000003")
+        report "Test 5 failed" severity error;
+
+        --Test 6
+        s_input <= x"00000001";
+        s_shamt <= "00011";
+        s_sllIN <= '1';
+        s_srlIN <= '0';
+        s_sraIN <= '0';
+        wait for cCLK_PER;
+        assert(s_output = x"00000004")
+        report "Test 6 failed" severity error;
 
         wait;
   end process;
