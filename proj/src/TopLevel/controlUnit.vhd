@@ -33,9 +33,9 @@ entity controlUnit is
          o_Jump         : out std_logic;
          o_JumpReg      : out std_logic;
          o_Branch       : out std_logic;
-         o_Halt         : out std_logic;
-         o_ShiftVar     : out std_logic;
-         o_Shift        : out std_logic);
+         o_Halt         : out std_logic);
+         --o_ShiftVar     : out std_logic;
+         --o_Shift        : out std_logic);
 end controlUnit;
 
 architecture behavioral of controlUnit is
@@ -276,6 +276,22 @@ begin
                             o_JumpReg       <= '0'; 
                             
                         end case;
+
+            when "010100"  => -- halt
+            o_ALUControl    <= "1111"; 
+            o_ALUSrc        <= '0';    
+            o_MemtoReg      <= '0';    
+            o_DMemWrite     <= '0';    
+            o_DMemRead      <= '0';    
+            o_RegWrite      <= '0';    
+            o_RegDst        <= '0';    
+            o_Overflow      <= '0';    
+            o_ExtImm        <= '0';    
+            o_JumpAndLink   <= '0';    
+            o_Jump          <= '0';    
+            o_Halt          <= '1';    
+            o_Branch        <= '0';    
+            o_JumpReg       <= '0';    
 
             when "001000"  => -- addi
             o_ALUControl    <= "0100"; -- ALU should perform add operation

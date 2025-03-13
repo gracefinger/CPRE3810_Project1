@@ -158,6 +158,20 @@ architecture structure of MIPS_Processor is
   signal s_Branch         : std_logic; 
   --signal s_Halt           : std_logic; 
 
+  -- PC out
+  signal s_PC             : std_logic_vector(31 downto 0);
+
+  -- Fetch out
+  signal s_FetchOut       : std_logic_vector(31 downto 0);
+
+  -- Register File out
+
+  -- Extender out
+
+  -- ALU out
+
+  -- DMem out
+
 begin
 
   -- TODO: This is required to be your final input to your instruction memory. This provides a feasible method to externally load the memory module which means that the synthesis tool must assume it knows nothing about the values stored in the instruction memory. If this is not included, much, if not all of the design is optimized out because the synthesis tool will believe the memory to be all zeros.
@@ -207,15 +221,47 @@ begin
            o_Branch       => s_Branch,      
            o_Halt         => s_Halt);
 
-  --Fetch: fetchLogic
+  Fetch: fetchLogic
+  port map(pc_input       =>  ,  -- INPUT: Output from current PC Register
+           pc4_output     =>  );-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
 
-  --ALU: ALU
+  ALU: ALU
+  generic map (WIDTH => 32);
+  port map(A          => ,
+           B          => ,
+           nAdd_Sub   => '0', -- add for now
+           ALUSrc     => s_ALUSrc,
+           imm        => ,
+           o_sum      => ,
+           o_carry    => );
 
-  --PC: reg_N
+  PC: reg_N
+  port map(
+           );
 
-  --Extender: signExtender_N
+  Extender: signExtender_N
+  port map(
+           );
 
-  --RegFile: regFile
+  RegFile: regFile
+  port map(rd    
+           rs    
+           rt    
+           w_en  
+           RST   
+           CLK   
+           out_1 
+           out_2 );
+
+           port(i_data : in std_logic_vector(31 downto 0);
+         rd     : in std_logic_vector(4 downto 0);
+         rs     : in std_logic_vector(4 downto 0);
+         rt     : in std_logic_vector(4 downto 0);
+         w_en   : in std_logic;
+         RST    : in std_logic;
+         CLK    : in std_logic;
+         out_1  : out std_logic_vector(31 downto 0);
+         out_2  : out std_logic_vector(31 downto 0));
 
 end structure;
 
