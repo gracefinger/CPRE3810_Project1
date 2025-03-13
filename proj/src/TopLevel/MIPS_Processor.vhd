@@ -90,18 +90,18 @@ architecture structure of MIPS_Processor is
   end component;
 
   component fetchLogic is
-    Port(
-         pc_input : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
-         --imem_input : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
-         --jump_input : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
-         --jumpR_input : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
-         --jumpAL_input : in STD_LOGIC;                     -- INPUT: Control signal, 1 means its a jump and link instruction
-         --branchEQ_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
-         --branchNE_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if not equal instruction
-         --ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
-         --pc_output : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
-         pc4_output : out STD_LOGIC_VECTOR (31 downto 0) -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
-    );
+      Port(
+        pc_input        : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
+        imem_input      : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from Imem for current PC Register
+        rData_input     : in STD_LOGIC_VECTOR (31 downto 0);    -- INPUT: Output from register file from previous instruction
+        jump_input      : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a jump instruction
+        jumpR_input     : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a jump register instruction
+        jumpAL_input    : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a jump and link instruction
+        branchEQ_input  : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a branch if equal instruction
+        branchNE_input  : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a branch if not equal instruction
+        ALUZero_input   : in STD_LOGIC;                         -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
+        pc_output       : out STD_LOGIC_VECTOR (31 downto 0);   -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
+        pc4_output      : out STD_LOGIC_VECTOR (31 downto 0));  -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
   end component;
 
   component ALU is
@@ -158,7 +158,7 @@ architecture structure of MIPS_Processor is
   signal s_DMemRead       : std_logic; 
   --signal s_RegWrite       : std_logic; 
   signal s_RegDst         : std_logic; 
-  --signal s_Overflow       : std_logic; 
+  signal s_Overflow       : std_logic; 
   signal s_ExtImm         : std_logic; 
   signal s_JumpAndLink    : std_logic; 
   signal s_Jump           : std_logic; 
@@ -167,10 +167,11 @@ architecture structure of MIPS_Processor is
   --signal s_Halt           : std_logic; 
 
   -- PC out
-  signal s_PCOut          : std_logic_vector(31 downto 0);
+  --signal s_PCOut          : std_logic_vector(31 downto 0);
 
   -- Fetch out
-  signal s_FetchOut       : std_logic_vector(31 downto 0);
+  signal s_NextPC       : std_logic_vector(31 downto 0);
+  signal s_PC4Const     : std_logic_vector(31 downto 0);
 
   -- Register File out
   signal s_RegOut1        : std_logic_vector(31 downto 0);
@@ -193,6 +194,7 @@ begin
     s_IMemAddr <= s_NextInstAddr when '0',
       iInstAddr when others;
 
+  oALUOut     <=  s_ALUOut;
 
   IMem: mem
     generic map(ADDR_WIDTH => ADDR_WIDTH,
@@ -227,7 +229,7 @@ begin
            o_DMemRead     => s_DMemRead,    
            o_RegWrite     => s_RegWr,    
            o_RegDst       => s_RegDst,      
-           o_Overflow     => s_Ovfl,    
+           o_Overflow     => s_Overflow,    
            o_ExtImm       => s_ExtImm,      
            o_JumpAndLink  => s_JumpAndLink, 
            o_Jump         => s_Jump,        
@@ -236,8 +238,17 @@ begin
            o_Halt         => s_Halt);
 
   Fetch: fetchLogic
-  port map(pc_input       =>  s_PCOut,  -- INPUT: Output from current PC Register
-           pc4_output     =>  s_FetchOut);-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+  port map(pc_input       => s_NextInstAddr,   -- INPUT: Output from current PC Register
+           imem_input     => s_Inst,   -- INPUT: Output from Imem for current PC Register
+           rData_input    => s_RegOut1,   -- INPUT: Output from register file from previous instruction
+           jump_input     => s_Jump,   -- INPUT: Control signal, 1 means its a jump instruction
+           jumpR_input    => s_JumpReg,   -- INPUT: Control signal, 1 means its a jump register instruction
+           jumpAL_input   => s_JumpAndLink,   -- INPUT: Control signal, 1 means its a jump and link instruction
+           branchEQ_input => '0',   -- INPUT: Control signal, 1 means its a branch if equal instruction
+           branchNE_input => '0',   -- INPUT: Control signal, 1 means its a branch if not equal instruction
+           ALUZero_input  => '0',   -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
+           pc_output      => s_NextPC,   -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
+           pc4_output     => s_PC4Const); -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
 
   ALUnit: ALU
   generic map (WIDTH => 32)
@@ -246,28 +257,34 @@ begin
            nAdd_Sub       => '0', -- add for now
            ALUSrc         => s_ALUSrc,
            imm            => s_ExtenderOut,
-           o_sum          => s_RegWrData,
+           o_sum          => s_ALUOut,
            o_carry        => s_ALUCarry);
 
   PC: reg_N
   port map(i_w_en         => '1',
-           i_reset        => '0',
+           i_reset        => iRST,
            i_clock        => iCLK,
-           i_Data         => s_FetchOut,
-           o_out          => s_PCOut);
+           i_Data         => s_NextPC,
+           o_out          => s_NextInstAddr);
 
   Extender: signExtender_N
   port map(imm            => s_Inst(15 downto 0),
            ctrl           => s_ExtImm,
            ext_imm        => s_ExtenderOut);
 
-  RegWriteMux: mux2t1_N
+  RegWriteDataMux: mux2t1_N
   generic map(N => 32)
     port map(i_S          => s_MemtoReg,
              i_D0         => s_ALUOut,
              i_D1         => s_DMemOut,
              o_O          => s_RegWrData);
-              
+
+  RegWriteAddrMux: mux2t1_N
+  generic map(N => 5)
+    port map(i_S          => s_RegDst,
+             i_D0         => s_Inst(20 downto 16),
+             i_D1         => s_Inst(15 downto 11),
+             o_O          => s_RegWrAddr);            
 
   RegisterFile: regFile
   port map(i_data         => s_RegWrData,
