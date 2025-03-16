@@ -9,12 +9,12 @@ architecture behavior of tb_barrelShifter is
     constant cCLK_PER  : time := gCLK_HPER * 2;
 
     component BarrelShifter is
-        port(input : in  STD_LOGIC_VECTOR (31 downto 0);
-             shift_amount : in  STD_LOGIC_VECTOR (4 downto 0);
-             sllInput : in STD_LOGIC;
-             srlInput : in STD_LOGIC;
-             sraInput : in STD_LOGIC;
-             shifted_data : out  STD_LOGIC_VECTOR (31 downto 0) := x"00000000");
+        port(
+            i_shamt : in std_logic_vector(4 downto 0); --amount to shift by
+            i_nLeftRight : in std_logic; --0 => shift left, 1 => shift i_right
+            i_nLogicalArithmetic : in std_logic; -- 0 => logical, 1 => arithmetic
+            i_data : in std_logic_vector(31 downto 0); --input data
+            o_data : out std_logic_vector(31 downto 0)); --data shifted
     end component;
 
     signal s_input      : std_logic_vector(31 downto 0);
