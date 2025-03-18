@@ -19,21 +19,19 @@ architecture behavior of tb_barrelShifter is
 
     signal s_input      : std_logic_vector(31 downto 0);
     signal s_shamt      : std_logic_vector(4 downto 0);
-    signal s_sllIN        : std_logic;
-    signal s_srlIN        : std_logic;
-    signal s_sraIN        : std_logic;
+    signal s_LR         : std_logic;
+    signal s_LA         : std_logic;
     signal s_output     : std_logic_vector(31 downto 0);
     signal CLK          : std_logic := '0';
 
 begin
 
     barrelS: BarrelShifter
-    port MAP(input => s_input,
-             shift_amount => s_shamt,
-             sllInput => s_sllIN,
-             srlInput => s_srlIN,
-             sraInput => s_sraIN,
-             shifted_data => s_output);
+    port MAP(i_data => s_input,
+             i_shamt => s_shamt,
+             i_nLeftRight => s_LR,
+             i_nLogicalArithmetic => s_LA,
+             o_data => s_output);
 
     P_CLK: process
     begin
@@ -46,54 +44,47 @@ begin
     P_TB: process
     begin
 
-        s_output <= x"00000000";
-
         --Test 1
         s_input <= x"00000001";
         s_shamt <= "00001";
-        s_sllIN <= '0';
-        s_srlIN <= '0';
-        s_sraIN <= '0';
+        s_LR <= '0';
+        s_LA <= '0';
         wait for cCLK_PER;
-        assert(s_output = x"00000000")
+        assert(s_output = x"00000002")
         report "Test 1 failed" severity error;
 
         --Test 2
         s_input <= x"00000001";
         s_shamt <= "00001";
-        s_sllIN <= '0';
-        s_srlIN <= '1';
-        s_sraIN <= '0';
+        s_LR <= '0';
+        s_LA <= '1';
         wait for cCLK_PER;
-        assert(s_output = x"00000000")
+        assert(s_output = x"00000002")
         report "Test 2 failed" severity error;
 
         --Test 3
-        s_input <= x"00000001";
+        s_input <= x"00000002";
         s_shamt <= "00001";
-        s_sllIN <= '1';
-        s_srlIN <= '0';
-        s_sraIN <= '0';
+        s_LR <= '1';
+        s_LA <= '0';
         wait for cCLK_PER;
-        assert(s_output = x"00000002")
+        assert(s_output = x"00000001")
         report "Test 3 failed" severity error;
 
         --Test 4
-        s_input <= x"00000001";
+        s_input <= x"80000000";
         s_shamt <= "00001";
-        s_sllIN <= '0';
-        s_srlIN <= '0';
-        s_sraIN <= '1';
+        s_LR <= '1';
+        s_LA <= '0';
         wait for cCLK_PER;
-        assert(s_output = x"00000000")
+        assert(s_output = x"C0000000")
         report "Test 4 failed" severity error;
 
         --Test 5
         s_input <= x"00000001";
         s_shamt <= "00010";
-        s_sllIN <= '1';
-        s_srlIN <= '0';
-        s_sraIN <= '0';
+        s_LR <= '0';
+        s_LA <= '0';
         wait for cCLK_PER;
         assert(s_output = x"00000003")
         report "Test 5 failed" severity error;
@@ -101,9 +92,8 @@ begin
         --Test 6
         s_input <= x"00000001";
         s_shamt <= "00011";
-        s_sllIN <= '1';
-        s_srlIN <= '0';
-        s_sraIN <= '0';
+        s_LR <= '0';
+        s_LA <= '0';
         wait for cCLK_PER;
         assert(s_output = x"00000004")
         report "Test 6 failed" severity error;
