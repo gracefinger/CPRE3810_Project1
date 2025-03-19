@@ -12,6 +12,7 @@
 # // of the Customer's facilities without the express written permission of SISW,
 # // and may not be used in any way not expressly authorized by SISW.
 # //
+<<<<<<< HEAD
 # Loading project proj1
 # Compile of MIPS_types.vhd was successful.
 # Compile of barrelShifter.vhd was successful.
@@ -244,3 +245,72 @@ quit -sim
 # Compile of org2_N.vhd was successful.
 # Compile of tb_org2_N.vhd was successful.
 # 26 compiles, 1 failed with 1 error.
+=======
+add wave -position insertpoint  \
+vsim:/tb/MyMips/RegisterFile/i_data \
+vsim:/tb/MyMips/RegisterFile/rd \
+vsim:/tb/MyMips/RegisterFile/rs \
+vsim:/tb/MyMips/RegisterFile/rt \
+vsim:/tb/MyMips/RegisterFile/w_en \
+vsim:/tb/MyMips/RegisterFile/RST \
+vsim:/tb/MyMips/RegisterFile/CLK \
+vsim:/tb/MyMips/RegisterFile/out_1 \
+vsim:/tb/MyMips/RegisterFile/out_2 \
+vsim:/tb/MyMips/RegisterFile/s_dec \
+vsim:/tb/MyMips/RegisterFile/s_out_bus
+add wave -position insertpoint  \
+vsim1:/tb/MyMips/RegisterFile/i_data \
+vsim1:/tb/MyMips/RegisterFile/rd \
+vsim1:/tb/MyMips/RegisterFile/rs \
+vsim1:/tb/MyMips/RegisterFile/rt \
+vsim1:/tb/MyMips/RegisterFile/w_en \
+vsim1:/tb/MyMips/RegisterFile/RST \
+vsim1:/tb/MyMips/RegisterFile/CLK \
+vsim1:/tb/MyMips/RegisterFile/out_1 \
+vsim1:/tb/MyMips/RegisterFile/out_2 \
+vsim1:/tb/MyMips/RegisterFile/s_dec \
+vsim1:/tb/MyMips/RegisterFile/s_out_bus
+add wave -position insertpoint  \
+vsim1:/tb/MyMips/IMem/clk \
+vsim1:/tb/MyMips/IMem/addr \
+vsim1:/tb/MyMips/IMem/data \
+vsim1:/tb/MyMips/IMem/we \
+vsim1:/tb/MyMips/IMem/q
+dataset close vsim1
+# Dataset "vsim1" closed.
+dataset close vsim
+# Dataset "vsim" closed.
+add wave -position insertpoint  \
+vsim:/tb/MyMips/RegisterFile/i_data \
+vsim:/tb/MyMips/RegisterFile/rd \
+vsim:/tb/MyMips/RegisterFile/rs \
+vsim:/tb/MyMips/RegisterFile/rt \
+vsim:/tb/MyMips/RegisterFile/w_en \
+vsim:/tb/MyMips/RegisterFile/RST \
+vsim:/tb/MyMips/RegisterFile/CLK \
+vsim:/tb/MyMips/RegisterFile/out_1 \
+vsim:/tb/MyMips/RegisterFile/out_2 \
+vsim:/tb/MyMips/RegisterFile/s_dec \
+vsim:/tb/MyMips/RegisterFile/s_out_bus
+add wave -position insertpoint  \
+vsim:/tb/MyMips/s_RegOut1 \
+vsim:/tb/MyMips/s_RegOut2
+add wave -position insertpoint  \
+vsim:/tb/MyMips/s_RegWr \
+vsim:/tb/MyMips/s_RegWrAddr \
+vsim:/tb/MyMips/s_RegWrData
+add wave -position insertpoint  \
+vsim:/tb/MyMips/ALUnit/sumAB/i_A \
+vsim:/tb/MyMips/ALUnit/sumAB/i_B \
+vsim:/tb/MyMips/ALUnit/sumAB/C_in \
+vsim:/tb/MyMips/ALUnit/sumAB/S_out \
+vsim:/tb/MyMips/ALUnit/sumAB/C_out
+add wave -position insertpoint  \
+vsim:/tb/MyMips/iRST
+add wave -position insertpoint  \
+vsim:/tb/MyMips/PC/i_w_en \
+vsim:/tb/MyMips/PC/i_reset \
+vsim:/tb/MyMips/PC/i_clock \
+vsim:/tb/MyMips/PC/i_Data \
+vsim:/tb/MyMips/PC/o_out
+>>>>>>> origin/main
