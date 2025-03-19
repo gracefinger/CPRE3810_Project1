@@ -15,7 +15,8 @@
 
 library IEEE;
 use IEEE.std_logic_1164.all;
-use work.mux_bus.all;
+--use work.mux_bus.all;
+use work.MIPS_types.all;
 
 entity regFile is 
     port(i_data : in std_logic_vector(31 downto 0);
