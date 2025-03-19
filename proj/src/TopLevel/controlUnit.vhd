@@ -27,7 +27,7 @@ entity controlUnit is
          o_DMemRead     : out std_logic;
          o_RegWr        : out std_logic;
          o_RegDst       : out std_logic;
-         o_Ovfl         : out std_logic;
+         o_Overflow     : out std_logic;
          o_ExtImm       : out std_logic;
          o_JumpAndLink  : out std_logic;
          o_Jump         : out std_logic;
@@ -53,7 +53,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '1';    -- detects overflow
+                            o_Overflow      <= '1';    -- detects overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -71,7 +71,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -89,7 +89,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -107,7 +107,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -125,7 +125,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -143,7 +143,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -161,7 +161,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -179,7 +179,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -197,7 +197,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -215,7 +215,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -233,7 +233,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '1';    -- detects overflow
+                            o_Overflow      <= '1';    -- detects overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -251,7 +251,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -269,7 +269,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '0';    -- not writing to a register
                             o_RegDst        <= '0';    -- 0 by default
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -287,7 +287,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -305,7 +305,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -323,7 +323,7 @@ begin
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '1';    -- writing to a register
                             o_RegDst        <= '1';    -- rd is our dest
-                            o_Ovfl          <= '0';    -- does not detect overflow
+                            o_Overflow      <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
                             o_Jump          <= '0';    -- not a jump
@@ -341,7 +341,7 @@ begin
                             o_DMemRead      <= '0';   
                             o_RegWr         <= '0';   
                             o_RegDst        <= '0';   
-                            o_Ovfl          <= '0';   
+                            o_Overflow      <= '0';   
                             o_ExtImm        <= '0';   
                             o_JumpAndLink   <= '0';   
                             o_Jump          <= '0';   
@@ -359,7 +359,7 @@ begin
             o_DMemRead      <= '0';    
             o_RegWr         <= '0';    
             o_RegDst        <= '0';    
-            o_Ovfl          <= '0';    
+            o_Overflow      <= '0';    
             o_ExtImm        <= '0';    
             o_JumpAndLink   <= '0';    
             o_Jump          <= '0';    
@@ -377,7 +377,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '1';    -- detects overflow
+            o_Overflow      <= '1';    -- detects overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -395,7 +395,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -413,7 +413,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '0';    -- zero extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -431,7 +431,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '0';    -- zero extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -449,7 +449,7 @@ begin
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '1';    -- detects overflow
+            o_Overflow      <= '1';    -- detects overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -467,7 +467,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '0';    -- zero extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -485,7 +485,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '0';    -- zero extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -503,7 +503,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -521,7 +521,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
-            o_Ovfl          <= '1';    -- detects overflow
+            o_Overflow      <= '1';    -- detects overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -539,7 +539,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '0';    -- zero extended immediate (dont care)
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -557,7 +557,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '0';    -- zero extended immediate (dont care)
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -575,7 +575,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '0';    -- zero extended immediate (dont care)
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '1';    -- jump
@@ -593,7 +593,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '0';    -- don't care (zero extended default)
             o_JumpAndLink   <= '1';    -- jal
             o_Jump          <= '0';    -- not a jump
@@ -611,7 +611,7 @@ begin
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '1';    -- detects overflow
+            o_Overflow      <= '1';    -- detects overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -629,7 +629,7 @@ begin
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '1';    -- detects overflow
+            o_Overflow      <= '1';    -- detects overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -647,7 +647,7 @@ begin
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -665,7 +665,7 @@ begin
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -683,7 +683,7 @@ begin
             o_DMemRead      <= '0';   
             o_RegWr         <= '0';   
             o_RegDst        <= '0';   
-            o_Ovfl          <= '0';   
+            o_Overflow      <= '0';   
             o_ExtImm        <= '0';   
             o_JumpAndLink   <= '0';   
             o_Jump          <= '0';   
