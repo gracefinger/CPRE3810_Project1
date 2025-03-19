@@ -85,8 +85,8 @@ begin
            o_Jump        => s_o_Jump,
            o_JumpReg     => s_o_JumpReg,
            o_Branch      => s_o_Branch,
-           o_Halt        => s_o_Halt;
-           o_Shift       => s_o_Shift;
+           o_Halt        => s_o_Halt,
+           o_Shift       => s_o_Shift,
            o_ShiftVar    => s_o_ShiftVar);
 
   -- This process sets the clock value (low for gCLK_HPER, then high
@@ -640,7 +640,7 @@ begin
     report "incorrect srlv RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect srlv RegDst" severity error;
-    assert(s_o_Ovfl     = '1')
+    assert(s_o_Ovfl     = '0')
     report "incorrect srlv Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect srlv ExtImm" severity error;
@@ -815,7 +815,7 @@ begin
     report "incorrect lui ALU Control" severity error;
     assert(s_o_ALUSrc = '1')
     report "incorrect lui ALU Source" severity error;
-    assert(s_o_MemtoReg = '1')
+    assert(s_o_MemtoReg = '0')
     report "incorrect lui MemtoReg" severity error;
     assert(s_o_DMemWr    = '0')
     report "incorrect lui DMemWrite" severity error;
@@ -1047,7 +1047,7 @@ begin
     report "incorrect beq RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect beq RegDst" severity error;
-    assert(s_o_Ovfl     = '')
+    assert(s_o_Ovfl     = '0')
     report "incorrect beq Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect beq ExtImm" severity error;
@@ -1121,7 +1121,7 @@ begin
     report "incorrect jump RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect jump RegDst" severity error;
-    assert(s_o_Ovfl     = '1')
+    assert(s_o_Ovfl     = '0')
     report "incorrect jump Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect jump ExtImm" severity error;
@@ -1261,7 +1261,7 @@ begin
     report "incorrect lbu ALU Source" severity error;
     assert(s_o_MemtoReg = '1')
     report "incorrect lbu MemtoReg" severity error;
-    assert(s_o_DMemWr    = '')
+    assert(s_o_DMemWr    = '0')
     report "incorrect lbu DMemWrite" severity error;
     assert(s_o_DMemRead = '1')
     report "incorrect lbu DMemRead" severity error;
@@ -1326,7 +1326,7 @@ begin
     report "incorrect lhu ShiftVar" severity error;
 
     -- Test Case 35: halt
-    s_i_opcode <= "10100";
+    s_i_opcode <= "010100";
     s_i_funct  <= "000000";
     wait for cCLK_PER;
     assert(s_o_ALUControl = "1111")

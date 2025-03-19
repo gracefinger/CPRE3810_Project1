@@ -268,7 +268,7 @@ begin
                             o_DMemWr        <= '0';    -- not writing to dmem
                             o_DMemRead      <= '0';    -- not reading from dmem
                             o_RegWr         <= '0';    -- not writing to a register
-                            o_RegDst        <= '1';    -- rd is our dest
+                            o_RegDst        <= '0';    -- 0 by default
                             o_Ovfl          <= '0';    -- does not detect overflow
                             o_ExtImm        <= '0';    -- don't care (zero extended default)
                             o_JumpAndLink   <= '0';    -- not a jal
@@ -444,12 +444,12 @@ begin
             when "100011"  => -- lw 
             o_ALUControl    <= "0100"; -- ALU should perform add operation
             o_ALUSrc        <= '1';    -- ALU source B should be from immediate
-            o_MemtoReg      <= '0';    -- ALU result goes to regFile write port
+            o_MemtoReg      <= '1';    -- Dmem result goes to regFile write port
             o_DMemWr        <= '0';    -- not writing to dmem
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Ovfl          <= '1';    -- detects overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -521,7 +521,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Ovfl          <= '1';    -- detects overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -540,7 +540,7 @@ begin
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
             o_Ovfl          <= '0';    -- does not detect overflow
-            o_ExtImm        <= '1';    -- sign extended immediate
+            o_ExtImm        <= '0';    -- zero extended immediate (dont care)
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
@@ -558,7 +558,7 @@ begin
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
             o_Ovfl          <= '0';    -- does not detect overflow
-            o_ExtImm        <= '1';    -- sign extended immediate
+            o_ExtImm        <= '0';    -- zero extended immediate (dont care)
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
@@ -569,14 +569,14 @@ begin
 
             when "000010"  => -- jump 
             o_ALUControl    <= "1111"; -- default (do nothing)
-            o_ALUSrc        <= '1';    -- ALU source B should be from immediate
+            o_ALUSrc        <= '0';    -- default
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port (default)
             o_DMemWr        <= '0';    -- not writing to dmem
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
             o_Ovfl          <= '0';    -- does not detect overflow
-            o_ExtImm        <= '1';    -- sign extended immediate
+            o_ExtImm        <= '0';    -- zero extended immediate (dont care)
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '1';    -- jump
             o_Halt          <= '0';    -- not halt
@@ -587,7 +587,7 @@ begin
 
             when "000011"  => -- jal 
             o_ALUControl    <= "1111"; -- default (do nothing)
-            o_ALUSrc        <= '1';    -- ALU source B should be from immediate (don't care)
+            o_ALUSrc        <= '0';    -- default (don't care)
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port (default)
             o_DMemWr        <= '0';    -- not writing to dmem
             o_DMemRead      <= '0';    -- not reading from dmem
@@ -611,7 +611,7 @@ begin
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Ovfl          <= '1';    -- detects overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -629,7 +629,7 @@ begin
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Ovfl          <= '0';    -- does not detect overflow
+            o_Ovfl          <= '1';    -- detects overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
