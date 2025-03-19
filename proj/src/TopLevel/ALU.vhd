@@ -16,22 +16,22 @@ entity ALU is
     port(
         i_inputA : in std_logic_vector(31 downto 0);
         i_inputB : in std_logic_vector(31 downto 0);
-        i_and : std_logic;
-        i_or : std_logic;
-        i_nor : std_logic;
-        i_xor : std_logic;
-        i_add : std_logic;
-        i_sub : std_logic;
-        i_sll : std_logic;
-        i_srl : std_logic;
-        i_sra : std_logic;
-        i_slt : std_logic;
-        i_be : std_logic;
-        i_bne : std_logic;
-        i_lui : std_logic;
-        --i_jr : std_logic; --is this necessary? --its not
-        i_halt : std_logic;
-        i_default : std_logic;
+        i_and : in std_logic;
+        i_or : in std_logic;
+        i_nor : in std_logic;
+        i_xor : in std_logic;
+        i_add : in std_logic;
+        i_sub : in std_logic;
+        i_sll : in std_logic;
+        i_srl : in std_logic;
+        i_sra : in std_logic;
+        i_slt : in std_logic;
+        i_be : in std_logic;
+        i_bne : in std_logic;
+        i_lui : in std_logic;
+        --i_jr : in std_logic; --is this necessary? --its not
+        --i_halt : in std_logic;
+        i_default : in std_logic;
         o_zeroFlag : out std_logic;
         o_output : out std_logic_vector(31 downto 0)
     );
