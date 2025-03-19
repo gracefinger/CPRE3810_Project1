@@ -87,10 +87,10 @@ architecture structure of MIPS_Processor is
   signal s_ALUCarry       : std_logic_vector(31 downto 0);
 
   -- Mux outputs
-  signal s_Mux1Out        : std_logic_vector(31 downto 0);
+  signal s_Mux1Out        : std_logic_vector(4 downto 0);
   signal s_Mux4Out        : std_logic_vector(31 downto 0);
   signal s_Mux5Out        : std_logic_vector(31 downto 0);
-  signal s_Mux6Out        : std_logic_vector(31 downto 0);
+  signal s_Mux6Out        : std_logic_vector(4 downto 0);
   signal s_Mux7Out        : std_logic_vector(31 downto 0);
 
   component mem is
