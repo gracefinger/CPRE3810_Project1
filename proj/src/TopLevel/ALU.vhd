@@ -45,6 +45,30 @@ architecture structual of ALU is
            o_F          : out std_logic);
     
     end component;
+
+    component andg2_N is
+        port(i_D0 : in std_logic_vector(31 downto 0);
+             i_D1 : in std_logic_vector(31 downto 0);
+             o_O : out std_logic_vector(31 downto 0));
+    end component;
+
+    component org2_N is
+        port(i_D0 : in std_logic_vector(31 downto 0);
+             i_D1 : in std_logic_vector(31 downto 0);
+             o_O : out std_logic_vector(31 downto 0));
+    end component;
+
+    component xorg2_N is
+        port(i_D0 : in std_logic_vector(31 downto 0);
+             i_D1 : in std_logic_vector(31 downto 0);
+             o_O : out std_logic_vector(31 downto 0));
+    end component;
+
+    component norg2_N is
+        port(i_D0 : in std_logic_vector(31 downto 0);
+             i_D1 : in std_logic_vector(31 downto 0);
+             o_O : out std_logic_vector(31 downto 0));
+    end component;
     
     component mux2t1_N is
       generic(N : integer);
@@ -52,5 +76,6 @@ architecture structual of ALU is
            i_D0         : in std_logic_vector;
            i_D1         : in std_logic_vector;
            o_O          : out std_logic_vector);
-    
     end component;
+
+    component 
