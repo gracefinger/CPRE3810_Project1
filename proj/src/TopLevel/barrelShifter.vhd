@@ -89,15 +89,7 @@ mux0shift : mux2t1_N
 		i_D1 => temp1,
 		o_O => shift0);
 
---mux 0 r => mux shifts 2^0, if we shift
-mux0 : mux2t1_N
-	generic map(N => 32)
-	port map(
-		i_S => i_shamt(0),
-		i_D0 => i_data,
-		i_D1 => shift0,
-		o_O => DataIn0);
-
+--mux 0 r => mux shifts 
 --temp signals
 temp2 <= DataIn0(29 downto 0) & "00";
 temp3 <= extBit & extBit & DataIn0(31 downto 2);

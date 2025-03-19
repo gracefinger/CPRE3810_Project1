@@ -14,7 +14,7 @@
 # //
 # Loading project proj1
 # Compile of MIPS_types.vhd was successful.
-# Compile of barrelShifter.vhd failed with 10 errors.
+# Compile of barrelShifter.vhd was successful.
 # Compile of ALU.vhd was successful.
 # Compile of andg2.vhd was successful.
 # Compile of decoder5t32.vhd was successful with warnings.
@@ -34,13 +34,32 @@
 # Compile of tb_MyFirstMIPSDatapath.vhd was successful.
 # Compile of xorg2.vhd was successful.
 # Compile of extender_16t32.vhd was successful.
-# Compile of tb_barrelShifter.vhd failed with 2 errors.
-# 22 compiles, 3 failed with 13 errors.
-# Compile of barrelShifter.vhd failed with 10 errors.
-# Compile of barrelShifter.vhd failed with 8 errors.
-# Compile of barrelShifter.vhd failed with 6 errors.
-# Compile of barrelShifter.vhd was successful.
-# Compile of tb_barrelShifter.vhd failed with 2 errors.
+# Compile of tb_barrelShifter.vhd was successful.
+# 22 compiles, 1 failed with 1 error.
+vsim work.tb_barrelshifter
+# vsim work.tb_barrelshifter 
+# Start time: 17:06:26 on Mar 18,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_barrelshifter(behavior)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mux2t1_n(structural)#1
+add wave -position insertpoint  \
+sim:/tb_barrelshifter/s_input \
+sim:/tb_barrelshifter/s_shamt \
+sim:/tb_barrelshifter/s_LR \
+sim:/tb_barrelshifter/s_LA \
+sim:/tb_barrelshifter/s_output
+run 100
+# ** Error: Test 4 failed
+#    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
+# ** Error: Test 5 failed
+#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
+quit -sim
+# End time: 17:12:45 on Mar 18,2025, Elapsed time: 0:06:19
+# Errors: 2, Warnings: 2
 # Compile of MIPS_types.vhd was successful.
 # Compile of barrelShifter.vhd was successful.
 # Compile of ALU.vhd was successful.
@@ -66,7 +85,7 @@
 # 22 compiles, 1 failed with 1 error.
 vsim work.tb_barrelshifter
 # vsim work.tb_barrelshifter 
-# Start time: 21:15:23 on Mar 17,2025
+# Start time: 17:13:01 on Mar 18,2025
 # ** Note: (vsim-3813) Design is being optimized due to module recompilation...
 # Loading std.standard
 # Loading std.textio(body)
@@ -81,25 +100,222 @@ sim:/tb_barrelshifter/s_LR \
 sim:/tb_barrelshifter/s_LA \
 sim:/tb_barrelshifter/s_output
 run 100
-# ** Error: Test 1 failed
-#    Time: 20 ns  Iteration: 0  Instance: /tb_barrelshifter
 # ** Error: Test 2 failed
-#    Time: 40 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 3 failed
 #    Time: 60 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 4 failed
+# ** Error: Test 3 failed
 #    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 5 failed
-#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
-restart -f
-# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
-# ** Note: (vsim-8009) Loading existing optimized design _opt1
 quit -sim
-# End time: 21:16:24 on Mar 17,2025, Elapsed time: 0:01:01
-# Errors: 0, Warnings: 1
+# End time: 17:15:15 on Mar 18,2025, Elapsed time: 0:02:14
+# Errors: 2, Warnings: 2
+# Compile of MIPS_types.vhd was successful.
+# Compile of barrelShifter.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd failed with 1 errors.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of tb_barrelShifter.vhd was successful.
+# 22 compiles, 1 failed with 1 error.
+vsim work.tb_barrelshifter
+# vsim work.tb_barrelshifter 
+# Start time: 17:15:40 on Mar 18,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_barrelshifter(behavior)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mux2t1_n(structural)#1
+add wave -position insertpoint  \
+sim:/tb_barrelshifter/s_input \
+sim:/tb_barrelshifter/s_shamt \
+sim:/tb_barrelshifter/s_LR \
+sim:/tb_barrelshifter/s_LA \
+sim:/tb_barrelshifter/s_output
+run 100
+quit -sim
+# End time: 17:22:05 on Mar 18,2025, Elapsed time: 0:06:25
+# Errors: 0, Warnings: 2
+# Compile of MIPS_types.vhd was successful.
+# Compile of barrelShifter.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd failed with 1 errors.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of tb_barrelShifter.vhd was successful.
+# 22 compiles, 1 failed with 1 error.
+vsim work.tb_barrelshifter
+# vsim work.tb_barrelshifter 
+# Start time: 17:22:19 on Mar 18,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_barrelshifter(behavior)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mux2t1_n(structural)#1
+add wave -position insertpoint  \
+sim:/tb_barrelshifter/s_input \
+sim:/tb_barrelshifter/s_shamt \
+sim:/tb_barrelshifter/s_LR \
+sim:/tb_barrelshifter/s_LA \
+sim:/tb_barrelshifter/s_output
+run 100
+# ** Error: Test 4 failed
+#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
+run 100
+# ** Error: Test 5 failed
+#    Time: 120 ns  Iteration: 0  Instance: /tb_barrelshifter
+# ** Error: Test 6 failed
+#    Time: 140 ns  Iteration: 0  Instance: /tb_barrelshifter
+# ** Error: Test 7 failed
+#    Time: 160 ns  Iteration: 0  Instance: /tb_barrelshifter
+# ** Error: Test 8 failed
+#    Time: 180 ns  Iteration: 0  Instance: /tb_barrelshifter
+quit -sim
+# End time: 17:24:43 on Mar 18,2025, Elapsed time: 0:02:24
+# Errors: 5, Warnings: 2
+# Compile of MIPS_types.vhd was successful.
+# Compile of barrelShifter.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd failed with 1 errors.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of tb_barrelShifter.vhd was successful.
+# 22 compiles, 1 failed with 1 error.
+vsim work.tb_barrelshifter
+# vsim work.tb_barrelshifter 
+# Start time: 17:26:52 on Mar 18,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_barrelshifter(behavior)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mux2t1_n(structural)#1
+add wave -position insertpoint  \
+sim:/tb_barrelshifter/s_input \
+sim:/tb_barrelshifter/s_shamt \
+sim:/tb_barrelshifter/s_LR \
+sim:/tb_barrelshifter/s_LA \
+sim:/tb_barrelshifter/s_output
+run 500
+quit -sim
+# End time: 17:40:30 on Mar 18,2025, Elapsed time: 0:13:38
+# Errors: 0, Warnings: 2
+# Compile of MIPS_types.vhd was successful.
+# Compile of barrelShifter.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd failed with 1 errors.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of tb_barrelShifter.vhd was successful.
+# 22 compiles, 1 failed with 1 error.
+vsim work.tb_barrelshifter
+# vsim work.tb_barrelshifter 
+# Start time: 17:40:49 on Mar 18,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_barrelshifter(behavior)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mux2t1_n(structural)#1
+add wave -position insertpoint  \
+sim:/tb_barrelshifter/s_input \
+sim:/tb_barrelshifter/s_shamt \
+sim:/tb_barrelshifter/s_LR \
+sim:/tb_barrelshifter/s_LA \
+sim:/tb_barrelshifter/s_output
+run 1000
+quit -sim
+# End time: 19:07:50 on Mar 18,2025, Elapsed time: 1:27:01
+# Errors: 0, Warnings: 2
+# Compile of MIPS_types.vhd was successful.
+# Compile of barrelShifter.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd failed with 1 errors.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of tb_barrelShifter.vhd was successful with warnings.
+# 22 compiles, 1 failed with 1 error.
 vsim work.tb_barrelshifter -voptargs=+acc
 # vsim work.tb_barrelshifter -voptargs="+acc" 
-# Start time: 21:16:40 on Mar 17,2025
+# Start time: 19:08:07 on Mar 18,2025
 # ** Note: (vsim-3813) Design is being optimized due to module recompilation...
 # ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
 # ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
@@ -120,59 +336,14 @@ sim:/tb_barrelshifter/s_shamt \
 sim:/tb_barrelshifter/s_LR \
 sim:/tb_barrelshifter/s_LA \
 sim:/tb_barrelshifter/s_output
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/s_input \
-sim:/tb_barrelshifter/s_shamt \
-sim:/tb_barrelshifter/s_LR \
-sim:/tb_barrelshifter/s_LA \
-sim:/tb_barrelshifter/s_output
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux0/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux1/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux2/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux3/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux4/o_O
-run 100
-# ** Error: Test 1 failed
-#    Time: 20 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 2 failed
-#    Time: 40 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 3 failed
-#    Time: 60 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 4 failed
-#    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 5 failed
-#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
+run 10000
+# ** Error: Test 13 failed
+#    Time: 440 ns  Iteration: 0  Instance: /tb_barrelshifter
+# ** Error: Test 14 failed
+#    Time: 460 ns  Iteration: 0  Instance: /tb_barrelshifter
 quit -sim
-# End time: 21:27:31 on Mar 17,2025, Elapsed time: 0:10:51
-# Errors: 5, Warnings: 2
-# Compile of MIPS_types.vhd was successful.
-# Compile of barrelShifter.vhd failed with 4 errors.
-# Compile of ALU.vhd was successful.
-# Compile of andg2.vhd was successful.
-# Compile of decoder5t32.vhd was successful with warnings.
-# Compile of dffg.vhd was successful.
-# Compile of invg.vhd was successful.
-# Compile of mux2t1.vhd was successful.
-# Compile of mux2t1_N.vhd was successful.
-# Compile of mux32t1_32.vhd was successful.
-# Compile of mux_bus.vhd was successful.
-# Compile of MyFirstMIPSDatapath.vhd was successful.
-# Compile of ones_comp.vhd was successful.
-# Compile of org2.vhd was successful.
-# Compile of reg_N.vhd was successful.
-# Compile of regFile.vhd was successful.
-# Compile of ripple_carry_adder.vhd failed with 1 errors.
-# Compile of structural_full_adder.vhd was successful.
-# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
-# Compile of xorg2.vhd was successful.
-# Compile of extender_16t32.vhd was successful.
-# Compile of tb_barrelShifter.vhd was successful.
-# 22 compiles, 2 failed with 5 errors.
+# End time: 19:10:27 on Mar 18,2025, Elapsed time: 0:02:20
+# Errors: 2, Warnings: 3
 # Compile of MIPS_types.vhd was successful.
 # Compile of barrelShifter.vhd was successful.
 # Compile of ALU.vhd was successful.
@@ -194,330 +365,11 @@ quit -sim
 # Compile of tb_MyFirstMIPSDatapath.vhd was successful.
 # Compile of xorg2.vhd was successful.
 # Compile of extender_16t32.vhd was successful.
-# Compile of tb_barrelShifter.vhd was successful.
+# Compile of tb_barrelShifter.vhd was successful with warnings.
 # 22 compiles, 1 failed with 1 error.
 vsim -voptargs=+acc work.tb_barrelshifter
 # vsim -voptargs="+acc" work.tb_barrelshifter 
-# Start time: 21:29:08 on Mar 17,2025
-# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
-# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
-# Loading std.standard
-# Loading std.textio(body)
-# Loading ieee.std_logic_1164(body)
-# Loading work.tb_barrelshifter(behavior)#1
-# Loading work.barrelshifter(structual)#1
-# Loading work.andg2(dataflow)#1
-# Loading work.mux2t1_n(structural)#1
-# Loading ieee.numeric_std(body)
-# Loading work.mux2t1(structure)#1
-# Loading work.invg(dataflow)#1
-# Loading work.org2(dataflow)#1
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/s_input \
-sim:/tb_barrelshifter/s_shamt \
-sim:/tb_barrelshifter/s_LR \
-sim:/tb_barrelshifter/s_LA \
-sim:/tb_barrelshifter/s_output
-run 100
-# ** Error: Test 1 failed
-#    Time: 20 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 2 failed
-#    Time: 40 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 3 failed
-#    Time: 60 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 4 failed
-#    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 5 failed
-#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
-quit -sim
-# End time: 21:53:07 on Mar 17,2025, Elapsed time: 0:23:59
-# Errors: 5, Warnings: 4
-# Compile of MIPS_types.vhd was successful.
-# Compile of barrelShifter.vhd was successful.
-# Compile of ALU.vhd was successful.
-# Compile of andg2.vhd was successful.
-# Compile of decoder5t32.vhd was successful with warnings.
-# Compile of dffg.vhd was successful.
-# Compile of invg.vhd was successful.
-# Compile of mux2t1.vhd was successful.
-# Compile of mux2t1_N.vhd was successful.
-# Compile of mux32t1_32.vhd was successful.
-# Compile of mux_bus.vhd was successful.
-# Compile of MyFirstMIPSDatapath.vhd was successful.
-# Compile of ones_comp.vhd was successful.
-# Compile of org2.vhd was successful.
-# Compile of reg_N.vhd was successful.
-# Compile of regFile.vhd was successful.
-# Compile of ripple_carry_adder.vhd failed with 1 errors.
-# Compile of structural_full_adder.vhd was successful.
-# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
-# Compile of xorg2.vhd was successful.
-# Compile of extender_16t32.vhd was successful.
-# Compile of tb_barrelShifter.vhd was successful.
-# 22 compiles, 1 failed with 1 error.
-vsim -voptargs=+acc work.tb_barrelshifter
-# vsim -voptargs="+acc" work.tb_barrelshifter 
-# Start time: 21:53:26 on Mar 17,2025
-# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
-# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
-# Loading std.standard
-# Loading std.textio(body)
-# Loading ieee.std_logic_1164(body)
-# Loading work.tb_barrelshifter(behavior)#1
-# Loading work.barrelshifter(structual)#1
-# Loading work.andg2(dataflow)#1
-# Loading work.mux2t1_n(structural)#1
-# Loading ieee.numeric_std(body)
-# Loading work.mux2t1(structure)#1
-# Loading work.invg(dataflow)#1
-# Loading work.org2(dataflow)#1
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/s_input \
-sim:/tb_barrelshifter/s_shamt \
-sim:/tb_barrelshifter/s_LR \
-sim:/tb_barrelshifter/s_LA \
-sim:/tb_barrelshifter/s_output
-run 100
-# ** Error: Test 1 failed
-#    Time: 20 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 2 failed
-#    Time: 40 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 3 failed
-#    Time: 60 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 4 failed
-#    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 5 failed
-#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
-restart -f
-# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
-# ** Note: (vsim-8009) Loading existing optimized design _opt
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux0shift/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux0/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux1shift/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux1/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux2shift/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux2/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux3shift/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux3/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux4shift/o_O
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux4/o_O
-run 100
-# ** Error: Test 1 failed
-#    Time: 20 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 2 failed
-#    Time: 40 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 3 failed
-#    Time: 60 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 4 failed
-#    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 5 failed
-#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
-restart -f
-# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
-# ** Note: (vsim-8009) Loading existing optimized design _opt
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux4/i_S \
-sim:/tb_barrelshifter/barrelS/mux4/i_D0 \
-sim:/tb_barrelshifter/barrelS/mux4/i_D1 \
-sim:/tb_barrelshifter/barrelS/mux4/o_O
-run 100
-# ** Error: Test 1 failed
-#    Time: 20 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 2 failed
-#    Time: 40 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 3 failed
-#    Time: 60 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 4 failed
-#    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 5 failed
-#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
-quit -sim
-# End time: 22:06:33 on Mar 17,2025, Elapsed time: 0:13:07
-# Errors: 5, Warnings: 2
-# Compile of MIPS_types.vhd was successful.
-# Compile of barrelShifter.vhd failed with 1 errors.
-# Compile of ALU.vhd was successful.
-# Compile of andg2.vhd was successful.
-# Compile of decoder5t32.vhd was successful with warnings.
-# Compile of dffg.vhd was successful.
-# Compile of invg.vhd was successful.
-# Compile of mux2t1.vhd was successful.
-# Compile of mux2t1_N.vhd was successful.
-# Compile of mux32t1_32.vhd was successful.
-# Compile of mux_bus.vhd was successful.
-# Compile of MyFirstMIPSDatapath.vhd was successful.
-# Compile of ones_comp.vhd was successful.
-# Compile of org2.vhd was successful.
-# Compile of reg_N.vhd was successful.
-# Compile of regFile.vhd was successful.
-# Compile of ripple_carry_adder.vhd failed with 1 errors.
-# Compile of structural_full_adder.vhd was successful.
-# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
-# Compile of xorg2.vhd was successful.
-# Compile of extender_16t32.vhd was successful.
-# Compile of tb_barrelShifter.vhd was successful.
-# 22 compiles, 2 failed with 2 errors.
-# Compile of MIPS_types.vhd was successful.
-# Compile of barrelShifter.vhd was successful.
-# Compile of ALU.vhd was successful.
-# Compile of andg2.vhd was successful.
-# Compile of decoder5t32.vhd was successful with warnings.
-# Compile of dffg.vhd was successful.
-# Compile of invg.vhd was successful.
-# Compile of mux2t1.vhd was successful.
-# Compile of mux2t1_N.vhd was successful.
-# Compile of mux32t1_32.vhd was successful.
-# Compile of mux_bus.vhd was successful.
-# Compile of MyFirstMIPSDatapath.vhd was successful.
-# Compile of ones_comp.vhd was successful.
-# Compile of org2.vhd was successful.
-# Compile of reg_N.vhd was successful.
-# Compile of regFile.vhd was successful.
-# Compile of ripple_carry_adder.vhd failed with 1 errors.
-# Compile of structural_full_adder.vhd was successful.
-# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
-# Compile of xorg2.vhd was successful.
-# Compile of extender_16t32.vhd was successful.
-# Compile of tb_barrelShifter.vhd was successful.
-# 22 compiles, 1 failed with 1 error.
-vsim -voptargs=+acc work.tb_barrelshifter
-# vsim -voptargs="+acc" work.tb_barrelshifter 
-# Start time: 22:07:45 on Mar 17,2025
-# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
-# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
-# Loading std.standard
-# Loading std.textio(body)
-# Loading ieee.std_logic_1164(body)
-# Loading work.tb_barrelshifter(behavior)#1
-# Loading work.barrelshifter(structual)#1
-# Loading work.andg2(dataflow)#1
-# Loading work.mux2t1_n(structural)#1
-# Loading ieee.numeric_std(body)
-# Loading work.mux2t1(structure)#1
-# Loading work.invg(dataflow)#1
-# Loading work.org2(dataflow)#1
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/s_input \
-sim:/tb_barrelshifter/s_shamt \
-sim:/tb_barrelshifter/s_LR \
-sim:/tb_barrelshifter/s_LA \
-sim:/tb_barrelshifter/s_output
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/barrelS/mux4/i_S \
-sim:/tb_barrelshifter/barrelS/mux4/i_D0 \
-sim:/tb_barrelshifter/barrelS/mux4/i_D1 \
-sim:/tb_barrelshifter/barrelS/mux4/o_O
-run 100
-# ** Error: Test 1 failed
-#    Time: 20 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 2 failed
-#    Time: 40 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 3 failed
-#    Time: 60 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 4 failed
-#    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 5 failed
-#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
-quit -sim
-# End time: 22:17:45 on Mar 17,2025, Elapsed time: 0:10:00
-# Errors: 5, Warnings: 4
-# Compile of MIPS_types.vhd was successful.
-# Compile of barrelShifter.vhd was successful.
-# Compile of ALU.vhd was successful.
-# Compile of andg2.vhd was successful.
-# Compile of decoder5t32.vhd was successful with warnings.
-# Compile of dffg.vhd was successful.
-# Compile of invg.vhd was successful.
-# Compile of mux2t1.vhd was successful.
-# Compile of mux2t1_N.vhd was successful.
-# Compile of mux32t1_32.vhd was successful.
-# Compile of mux_bus.vhd was successful.
-# Compile of MyFirstMIPSDatapath.vhd was successful.
-# Compile of ones_comp.vhd was successful.
-# Compile of org2.vhd was successful.
-# Compile of reg_N.vhd was successful.
-# Compile of regFile.vhd was successful.
-# Compile of ripple_carry_adder.vhd failed with 1 errors.
-# Compile of structural_full_adder.vhd was successful.
-# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
-# Compile of xorg2.vhd was successful.
-# Compile of extender_16t32.vhd was successful.
-# Compile of tb_barrelShifter.vhd was successful.
-# 22 compiles, 1 failed with 1 error.
-vsim -voptargs=+acc work.tb_barrelshifter
-# vsim -voptargs="+acc" work.tb_barrelshifter 
-# Start time: 22:18:00 on Mar 17,2025
-# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
-# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
-# Loading std.standard
-# Loading std.textio(body)
-# Loading ieee.std_logic_1164(body)
-# Loading work.tb_barrelshifter(behavior)#1
-# Loading work.barrelshifter(structual)#1
-# Loading work.andg2(dataflow)#1
-# Loading work.mux2t1_n(structural)#1
-# Loading ieee.numeric_std(body)
-# Loading work.mux2t1(structure)#1
-# Loading work.invg(dataflow)#1
-# Loading work.org2(dataflow)#1
-add wave -position insertpoint  \
-sim:/tb_barrelshifter/s_input \
-sim:/tb_barrelshifter/s_shamt \
-sim:/tb_barrelshifter/s_LR \
-sim:/tb_barrelshifter/s_LA \
-sim:/tb_barrelshifter/s_output
-run 100
-# ** Error: Test 1 failed
-#    Time: 20 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 4 failed
-#    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 5 failed
-#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
-quit -sim
-# End time: 22:25:18 on Mar 17,2025, Elapsed time: 0:07:18
-# Errors: 3, Warnings: 3
-# Compile of MIPS_types.vhd was successful.
-# Compile of barrelShifter.vhd was successful.
-# Compile of ALU.vhd was successful.
-# Compile of andg2.vhd was successful.
-# Compile of decoder5t32.vhd was successful with warnings.
-# Compile of dffg.vhd was successful.
-# Compile of invg.vhd was successful.
-# Compile of mux2t1.vhd was successful.
-# Compile of mux2t1_N.vhd was successful.
-# Compile of mux32t1_32.vhd was successful.
-# Compile of mux_bus.vhd was successful.
-# Compile of MyFirstMIPSDatapath.vhd was successful.
-# Compile of ones_comp.vhd was successful.
-# Compile of org2.vhd was successful.
-# Compile of reg_N.vhd was successful.
-# Compile of regFile.vhd was successful.
-# Compile of ripple_carry_adder.vhd failed with 1 errors.
-# Compile of structural_full_adder.vhd was successful.
-# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
-# Compile of xorg2.vhd was successful.
-# Compile of extender_16t32.vhd was successful.
-# Compile of tb_barrelShifter.vhd was successful.
-# 22 compiles, 1 failed with 1 error.
-vsim -voptargs=+acc work.tb_barrelshifter
-# vsim -voptargs="+acc" work.tb_barrelshifter 
-# Start time: 22:25:54 on Mar 17,2025
+# Start time: 19:10:41 on Mar 18,2025
 # ** Note: (vsim-3813) Design is being optimized due to module recompilation...
 # ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
 # ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
@@ -539,11 +391,58 @@ sim:/tb_barrelshifter/s_LR \
 sim:/tb_barrelshifter/s_LA \
 sim:/tb_barrelshifter/s_output
 run 500
-# ** Error: Test 4 failed
-#    Time: 80 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 5 failed
-#    Time: 100 ns  Iteration: 0  Instance: /tb_barrelshifter
-# ** Error: Test 6 failed
-#    Time: 120 ns  Iteration: 0  Instance: /tb_barrelshifter
-# End time: 22:27:29 on Mar 17,2025, Elapsed time: 0:01:35
-# Errors: 3, Warnings: 3
+# ** Error: Test 21 failed
+#    Time: 440 ns  Iteration: 0  Instance: /tb_barrelshifter
+# ** Error: Test 22 failed
+#    Time: 460 ns  Iteration: 0  Instance: /tb_barrelshifter
+run 100
+quit -sim
+# End time: 19:12:28 on Mar 18,2025, Elapsed time: 0:01:47
+# Errors: 2, Warnings: 3
+# Compile of MIPS_types.vhd was successful.
+# Compile of barrelShifter.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd failed with 1 errors.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of tb_barrelShifter.vhd was successful.
+# 22 compiles, 1 failed with 1 error.
+vsim -voptargs=+acc work.tb_barrelshifter
+# vsim -voptargs="+acc" work.tb_barrelshifter 
+# Start time: 19:12:40 on Mar 18,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_barrelshifter(behavior)#1
+# Loading work.barrelshifter(structual)#1
+# Loading work.andg2(dataflow)#1
+# Loading work.mux2t1_n(structural)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mux2t1(structure)#1
+# Loading work.invg(dataflow)#1
+# Loading work.org2(dataflow)#1
+add wave -position insertpoint  \
+sim:/tb_barrelshifter/s_input \
+sim:/tb_barrelshifter/s_shamt \
+sim:/tb_barrelshifter/s_LR \
+sim:/tb_barrelshifter/s_LA \
+sim:/tb_barrelshifter/s_output
+run 600
