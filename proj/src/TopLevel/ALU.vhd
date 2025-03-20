@@ -16,34 +16,46 @@ entity ALU is
     port(
         i_inputA : in std_logic_vector(31 downto 0);
         i_inputB : in std_logic_vector(31 downto 0);
-        i_and : in std_logic;
-        i_or : in std_logic;
-        i_nor : in std_logic;
-        i_xor : in std_logic;
-        i_add : in std_logic;
-        i_sub : in std_logic;
-        i_sll : in std_logic;
-        i_srl : in std_logic;
-        i_sra : in std_logic;
-        i_slt : in std_logic;
-        i_be : in std_logic;
-        i_bne : in std_logic;
+        i_and : in std_logic; --second input of first mux
+        i_or : in std_logic; --second input of second mux
+        i_nor : in std_logic; --second input of fourth mux
+        i_xor : in std_logic; --second input of third mux
+        i_add : in std_logic; --first input of first mux
+        i_sub : in std_logic; --first input of first mux
+        i_sll : in std_logic; --second input of fifth mux
+        i_srl : in std_logic; --second input of fifth mux
+        i_sra : in std_logic; --second input of fifth mux
+        i_slt : in std_logic; --first input of first mux
+        i_beq : in std_logic; --first input of first mux
+        i_bne : in std_logic; --first input of first mux
         i_lui : in std_logic;
         --i_jr : in std_logic; --is this necessary? --its not
         --i_halt : in std_logic;
         i_default : in std_logic;
+        i_shamt : in std_logic_vector(4 downto 0);
         o_zeroFlag : out std_logic;
         o_output : out std_logic_vector(31 downto 0)
     );
 end ALU;
 
-architecture structual of ALU is
+architecture structural of ALU is
 
     component andg2 is
       port(i_A          : in std_logic;
            i_B          : in std_logic;
            o_F          : out std_logic);
-    
+    end component;
+
+    component org2 is 
+        port(i_A : in std_logic;
+             i_B : in std_logic;
+             o_F : in std_logic);
+    end component;
+
+    component invg is
+        port(
+            i_A : in std_logic;
+            o_F : out std_logic);
     end component;
 
     component andg2_N is
@@ -73,9 +85,142 @@ architecture structual of ALU is
     component mux2t1_N is
       generic(N : integer);
       port(i_S          : in std_logic;
-           i_D0         : in std_logic_vector;
-           i_D1         : in std_logic_vector;
-           o_O          : out std_logic_vector);
+           i_D0         : in std_logic_vector(31 downto 0);
+           i_D1         : in std_logic_vector(31 downto 0);
+           o_O          : out std_logic_vector(31 downto 0));
     end component;
 
-    component 
+    component addSubUnit is
+        port(
+            i_inputA : in std_logic_vector(31 downto 0);
+            i_inputB : in std_logic_vector(31 downto 0);
+            i_S : in std_logic; --0 for add, 1 for sub
+            o_output : out std_logic_vector(31 downto 0);
+            o_overflow : out std_logic_vector(31 downto 0));
+    end component;
+
+    component barrelShifter is
+        port(
+            i_shamt : in std_logic_vector(4 downto 0); --amount to shift by
+            i_nLeftRight : in std_logic; --0 => shift left, 1 => shift i_right
+            i_nLogicalArithmetic : in std_logic; -- 0 => logical, 1 => arithmetic
+            i_data : in std_logic_vector(31 downto 0); --input data
+            o_data : out std_logic_vector(31 downto 0) :=x"00000000"); --data shifted
+    end component;
+
+    signal s_invAdd : std_logic;
+    signal s_addSubOutput : std_logic_vector(31 downto 0);
+    signal s_addSubOverflow : std_logic_vector(31 downto 0);
+    signal s_AND : std_logic_vector(31 downto 0);
+    signal s_OR : std_logic_vector(31 downto 0);
+    signal s_XOR : std_logic_vector(31 downto 0);
+    signal s_NOR : std_logic_vector(31 downto 0);
+    signal s_mux1Out : std_logic_vector(31 downto 0);
+    signal s_mux2Out : std_logic_vector(31 downto 0);
+    signal s_mux3Out : std_logic_vector(31 downto 0);
+    signal s_mux4Out : std_logic_vector(31 downto 0);
+    signal s_mux5Out : std_logic_vector(31 downto 0);
+    signal s_shiftR : std_logic;
+    signal s_shifterOutput : std_logic_vector(31 downto 0);
+    signal s_shift : std_logic;
+begin
+
+    or1 : org2
+        port map(
+            i_A => i_srl,
+            i_B => i_sra,
+            o_O => s_shiftR);
+
+    or2 : org2
+    port map(
+            i_A => s_shiftR,
+            i_B => i_sll,
+            o_O => s_shift);    
+
+    --invert add signal so if you need to add it sends 0 signal to addSubUnit
+    notGate : invg
+        port map(
+            i_A => i_add,
+            o_F => s_invAdd);
+
+    adder : addSubUnit
+        port map(
+            i_inputA => i_inputA,
+            i_inputB => i_inputB,
+            i_S => s_invAdd,
+            o_output => s_addSubOutput,
+            o_overflow => s_addSubOverflow);
+
+    and : andg2_N
+        port map(
+            i_D0 => inputA,
+            i_D1 => inputB,
+            o_O => s_AND);
+
+    or : org2_N
+        port map(
+            i_D0 => inputA,
+            i_D1 => inputB,
+            o_O => s_OR);
+
+    xor : xorg2_N
+        port map(
+            i_D0 => inputA,
+            i_D1 => inputB,
+            o_O => s_XOR);
+
+    nor : norg2_N
+        port map(
+            i_D0 => inputA,
+            i_D1 => inputB,
+            o_O => s_NOR);
+
+    bShift : barrelShifter
+        port map(
+            i_shamt => i_shamt,
+            i_nLeftRight => s_shiftR,
+            i_nLogicalArithmetic => i_sra,
+            i_data => i_inputA,
+            o_data => s_shifterOutput);
+
+    mux1 : mux2t1_N
+        generic map(N => 32)
+        port map(
+            i_S => i_and,
+            i_D0 => s_addSubOutput,
+            i_D1 => s_AND,
+            o_O => s_mux1Out);
+
+    mux2 : mux2t1_N
+        generic map(N => 32)
+        port map(
+            i_S => i_or,
+            i_D0 => s_mux1Out,
+            i_D1 => s_OR,
+            o_O => s_mux2Out);
+
+    mux3 : mux2t1_N
+        generic map(N => 32)
+        port map(
+            i_S => i_xor,
+            i_D0 => s_mux2Out,
+            i_D1 => s_XOR,
+            o_O => s_mux3Out);
+
+    mux4 : mux2t1_N
+        generic map(N => 32)
+        port map(
+            i_S => i_nor,
+            i_D0 => s_mux3Out,
+            i_D1 => s_NOR,
+            o_O => s_mux4Out);
+    
+    mux5 : mux2t1_N
+        generic map(N => 32)
+        port map(
+            i_S => s_shift,
+            i_D0 => s_mux4Out,
+            i_D1 => s_shifterOutput,
+            o_O => s_mux5Out);
+
+    

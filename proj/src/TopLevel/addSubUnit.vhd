@@ -7,14 +7,14 @@ entity addSubUnit is
         i_inputB : in std_logic_vector(31 downto 0);
         i_S : in std_logic; --0 for add, 1 for sub
         o_output : out std_logic_vector(31 downto 0);
-        o_overflow : out std_logic);
+        o_overflow : out std_logic_vector(31 downto 0));
 end addSubUnit;
 
 architecture structural of addSubUnit is
 
     component invg_N is
-        port(i_A : in std_logic_vector(31 downto 0);
-             o_F : out std_logic_vector(31 downto 0));
+        port(i_D0 : in std_logic_vector(31 downto 0);
+             o_O : out std_logic_vector(31 downto 0));
     end component;
 
     component ripple_carry_adder is
@@ -37,22 +37,20 @@ architecture structural of addSubUnit is
 
     signal invertB : std_logic_vector(31 downto 0);
     signal twoCompB : std_logic_vector(31 downto 0);
-    signal adder1Cout : std_logic;
+    signal adder1Cout : std_logic_vector(31 downto 0);
     signal muxOut : std_logic_vector(31 downto 0);
-    signal adder2Sout : std_logic_vector(31 downto 0);
-    signal adder2Cout : std_logic_vector(31 downto 0);
 
 begin
     
     notg : invg_N
         port map(
-            i_A => i_inputB,
-            o_F => invertB);
+            i_D0 => i_inputB,
+            o_O => invertB);
 
     adder1 : ripple_carry_adder
         port map(
             i_A => invertB,
-            i_B => x"00000000",
+            i_B => x"00000001",
             C_in => '0',
             S_out => twoCompB,
             C_out => adder1Cout);
@@ -72,4 +70,4 @@ begin
             S_out => o_output,
             C_out => o_overflow);
             
-end structual;
+end structural;
