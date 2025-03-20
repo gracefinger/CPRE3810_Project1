@@ -1,0 +1,486 @@
+-------------------------------------------------------------------------
+-- Grace Finger
+-- CPR E 3810 - Spring 2025
+-- Project 1
+-------------------------------------------------------------------------
+
+-- tb_ALU.vhd
+-------------------------------------------------------------------------
+-- DESCRIPTION: This file contains a testbench for the ALU for project 1.
+--
+-- NOTES:
+-- 03/20/25 - Created
+-------------------------------------------------------------------------
+
+library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity tb_ALU is
+  generic(gCLK_HPER   : time    := 10 ns;
+          DATA_WIDTH  : integer := 32);
+end tb_ALU;
+
+architecture behavior of tb_ALU is
+  
+  -- Calculate the clock period as twice the half-period
+  constant cCLK_PER  : time := gCLK_HPER * 2;
+
+  component ALU
+    port(i_inputA    : in std_logic_vector(31 downto 0);
+         i_inputB    : in std_logic_vector(31 downto 0);
+         i_and       : in std_logic; 
+         i_or        : in std_logic; 
+         i_nor       : in std_logic; 
+         i_xor       : in std_logic; 
+         i_add       : in std_logic; 
+         i_sub       : in std_logic; 
+         i_sll       : in std_logic; 
+         i_srl       : in std_logic; 
+         i_sra       : in std_logic; 
+         i_slt       : in std_logic; 
+         i_beq       : in std_logic; 
+         i_bne       : in std_logic; 
+         i_lui       : in std_logic;
+         --i_jr      : in std_logic; --is this necessary? --its not --great point, emmett
+         --i_halt    : in std_logic;
+         i_default   : in std_logic;
+         i_shamt     : in std_logic_vector(4 downto 0);
+         i_detectOvfl: in std_logic;
+         o_Branch    : out std_logic;
+         o_output    : out std_logic_vector(31 downto 0);
+         o_overflow  : out std_logic);
+  end component;
+
+  -- signals
+  signal CLK, reset     : std_logic := '0';
+  signal s_i_inputA     : std_logic_vector(31 downto 0);
+  signal s_i_inputB     : std_logic_vector(31 downto 0);
+  signal s_i_and        : std_logic;
+  signal s_i_or         : std_logic;
+  signal s_i_nor        : std_logic;
+  signal s_i_xor        : std_logic;
+  signal s_i_add        : std_logic;
+  signal s_i_sub        : std_logic;
+  signal s_i_sll        : std_logic;
+  signal s_i_srl        : std_logic;
+  signal s_i_sra        : std_logic;
+  signal s_i_slt        : std_logic;
+  signal s_i_beq        : std_logic;
+  signal s_i_bne        : std_logic;
+  signal s_i_lui        : std_logic;
+  signal s_i_default    : std_logic;
+  signal s_i_shamt      : std_logic_vector(4 downto 0);
+  signal s_i_detectOvfl : std_logic;
+  signal s_o_Branch     : std_logic;
+  signal s_o_output     : std_logic_vector(31 downto 0);
+  signal s_o_overflow   : std_logic;
+
+begin
+
+  DUT: ALU 
+  port map(i_inputA     => s_i_inputA,
+           i_inputB     => s_i_inputB,
+           i_and        => s_i_and,
+           i_or         => s_i_or,
+           i_nor        => s_i_nor,
+           i_xor        => s_i_xor,
+           i_add        => s_i_add,
+           i_sub        => s_i_sub,
+           i_sll        => s_i_sll,
+           i_srl        => s_i_srl,
+           i_sra        => s_i_sra,
+           i_slt        => s_i_slt,
+           i_beq        => s_i_beq,
+           i_bne        => s_i_bne,
+           i_lui        => s_i_lui,
+           i_default    => s_i_default,
+           i_shamt      => s_i_shamt,
+           i_detectOvfl => s_i_detectOvfl,
+           o_Branch     => s_o_Branch,
+           o_output     => s_o_output,
+           o_overflow   => s_o_overflow);
+
+  -- This process sets the clock value (low for gCLK_HPER, then high
+  -- for gCLK_HPER). Absent a "wait" command, processes restart 
+  -- at the beginning once they have reached the final statement.
+  P_CLK: process
+  begin
+    CLK <= '0';
+    wait for gCLK_HPER;
+    CLK <= '1';
+    wait for gCLK_HPER;
+  end process;
+  
+  -- Testbench process  
+  P_TB: process
+  begin
+
+    -- Test 1: AND
+    s_i_inputA      <= x"F0F0F0F0";
+    s_i_inputB      <= x"FFFF0000";
+    s_i_and         <= '1';
+    s_i_or          <= '0';
+    s_i_nor         <= '0';
+    s_i_xor         <= '0';
+    s_i_add         <= '0';
+    s_i_sub         <= '0';
+    s_i_sll         <= '0';
+    s_i_srl         <= '0';
+    s_i_sra         <= '0';
+    s_i_slt         <= '0';
+    s_i_beq         <= '0';
+    s_i_bne         <= '0';
+    s_i_lui         <= '0';
+    s_i_default     <= '0';
+    s_i_shamt       <= "00000";
+    s_i_detectOvfl  <= '0';
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '0');
+    report "failed AND Branch Flag" severity error;
+    assert(s_o_overflow = '0');
+    report "failed AND Overflow Flag" severity error;
+    assert(s_o_output = x"F0F00000");
+    report "failed AND Output" severity error;
+    
+    -- Test 2: OR
+    s_i_inputA   <= x"FFFF0000";
+    s_i_inputB   <= x"0000FFF0";
+    s_i_and      <= '0';
+    s_i_or       <= '1';
+    s_i_nor      <= '0';
+    s_i_xor      <= '0';
+    s_i_add      <= '0';
+    s_i_sub      <= '0';
+    s_i_sll      <= '0';
+    s_i_srl      <= '0';
+    s_i_sra      <= '0';
+    s_i_slt      <= '0';
+    s_i_beq      <= '0';
+    s_i_bne      <= '0';
+    s_i_lui      <= '0';
+    s_i_default  <= '0';
+    s_i_shamt    <= '0';
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '0');
+    report "failed OR Branch Flag" severity error;
+    assert(s_o_overflow = '0');
+    report "failed OR Overflow Flag" severity error;
+    assert(s_o_output = x"FFFFFFF0");
+    report "failed OR Output" severity error;
+
+    -- Test 3: NOR
+    s_i_inputA   <= x"F0F0F0F0";
+    s_i_inputB   <= x"0F0F0000";
+    s_i_and      <= '0';
+    s_i_or       <= '0';
+    s_i_nor      <= '1';
+    s_i_xor      <= '0';
+    s_i_add      <= '0';
+    s_i_sub      <= '0';
+    s_i_sll      <= '0';
+    s_i_srl      <= '0';
+    s_i_sra      <= '0';
+    s_i_slt      <= '0';
+    s_i_beq      <= '0';
+    s_i_bne      <= '0';
+    s_i_lui      <= '0';
+    s_i_default  <= '0';
+    s_i_shamt    <= '0';
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '0');
+    report "failed NOR Branch Flag" severity error;
+    assert(s_o_overflow = '0');
+    report "failed NOR Overflow Flag" severity error;
+    assert(s_o_output = x"00000F0F");
+    report "failed NOR Output" severity error;
+
+    -- Test 4: XOR
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = );
+    report "failed _ Output" severity error;
+
+    -- Test 5: Add
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    -- Test 6: Sub
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    -- Test 7: sll
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    -- Test 8: srl
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    -- Test 9: sra
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    -- Test 10: slt
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    -- Test 11: beq
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    -- Test 12: bne
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    -- Test 13: lui
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    -- Test 14: default
+    s_i_inputA   <= ;
+    s_i_inputB   <= ;
+    s_i_and      <= ;
+    s_i_or       <= ;
+    s_i_nor      <= ;
+    s_i_xor      <= ;
+    s_i_add      <= ;
+    s_i_sub      <= ;
+    s_i_sll      <= ;
+    s_i_srl      <= ;
+    s_i_sra      <= ;
+    s_i_slt      <= ;
+    s_i_beq      <= ;
+    s_i_bne      <= ;
+    s_i_lui      <= ;
+    s_i_default  <= ;
+    s_i_shamt    <= ;
+    wait for cCLK_PER;
+    assert(s_o_Branch   = '');
+    report "failed _ Branch Flag" severity error;
+    assert(s_o_overflow = '');
+    report "failed _ Overflow Flag" severity error;
+    assert(s_o_output = '');
+    report "failed _ Output" severity error;
+
+    wait;
+  end process;
+  
+end behavior;
