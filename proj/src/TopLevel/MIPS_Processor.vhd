@@ -141,14 +141,27 @@ architecture structure of MIPS_Processor is
   end component;
 
   component ALU is
-    generic(WIDTH : integer := 32);
-    port(A          : in std_logic_vector(WIDTH-1 downto 0);
-         B          : in std_logic_vector(WIDTH-1 downto 0);
-         nAdd_Sub   : in std_logic;
-         ALUSrc     : in std_logic;
-         imm        : in std_logic_vector(WIDTH-1 downto 0);
-         o_sum      : out std_logic_vector(WIDTH-1 downto 0);
-         o_carry    : out std_logic_vector(WIDTH-1 downto 0));
+    port(i_inputA    : in std_logic_vector(31 downto 0);
+         i_inputB    : in std_logic_vector(31 downto 0);
+         i_and       : in std_logic; --second input of first mux
+         i_or        : in std_logic; --second input of second mux
+         i_nor       : in std_logic; --second input of fourth mux
+         i_xor       : in std_logic; --second input of third mux
+         i_add       : in std_logic; --first input of first mux
+         i_sub       : in std_logic; --first input of first mux
+         i_sll       : in std_logic; --second input of fifth mux
+         i_srl       : in std_logic; --second input of fifth mux
+         i_sra       : in std_logic; --second input of fifth mux
+         i_slt       : in std_logic; --first input of first mux
+         i_beq       : in std_logic; --first input of first mux
+         i_bne       : in std_logic; --first input of first mux
+         i_lui       : in std_logic;
+         --i_jr      : in std_logic; --is this necessary? --its not
+         --i_halt    : in std_logic;
+         i_default   : in std_logic;
+         i_shamt     : in std_logic_vector(4 downto 0);
+         o_zeroFlag  : out std_logic;
+         o_output    : out std_logic_vector(31 downto 0));
   end component;
 
   component reg_N is
@@ -183,6 +196,26 @@ architecture structure of MIPS_Processor is
          i_D0         : in std_logic_vector(N-1 downto 0);
          i_D1         : in std_logic_vector(N-1 downto 0);
          o_O          : out std_logic_vector(N-1 downto 0));
+  end component;
+
+  component ALUSignalDecoder is
+    port(i_ALUControl  : in std_logic_vector(3 downto 0);
+         o_AND         : out std_logic;
+         o_OR          : out std_logic;
+         o_NOR         : out std_logic;
+         o_XOR         : out std_logic;
+         o_Add         : out std_logic;
+         o_Sub         : out std_logic;
+         o_sll         : out std_logic;
+         o_srl         : out std_logic;
+         o_sra         : out std_logic;
+         o_slt         : out std_logic;
+         o_beq         : out std_logic;
+         o_bne         : out std_logic;
+         o_lui         : out std_logic;
+         o_lb          : out std_logic;
+         o_lh          : out std_logic;
+         o_default     : out std_logic);
   end component;
 
 begin
@@ -246,17 +279,35 @@ begin
            branchNE_input => '0',   -- check on this later          
            ALUZero_input  => '0',   -- check on this later                 
            pc_output      => s_NextPC,         
-           pc4_output     => s_PC4Const);      
+           pc4_output     => s_PC4Const);     
+  
+  -- TODO: Add signals for this and map to new ALU
+  SignalDecoder: ALUSignalDecoder
+  port map();
 
+  -- TODO: Finish once ALU passes tests
   ALUnit: ALU
-  generic map (WIDTH => 32)
-  port map(A              => s_RegOut1,
-           B              => s_RegOut2,
-           nAdd_Sub       => '0', -- add for now
-           ALUSrc         => s_ALUSrc,
-           imm            => s_ExtenderOut,
-           o_sum          => s_ALUOut,
-           o_carry        => s_ALUCarry);
+  port map(i_inputA      => s_RegOut1,
+           i_inputB      => s_RegOut2,
+           i_and         => ,
+           i_or          => ,
+           i_nor         => ,
+           i_xor         => ,
+           i_add         => ,
+           i_sub         => ,
+           i_sll         => ,
+           i_srl         => ,
+           i_sra         => ,
+           i_slt         => ,
+           i_beq         => ,
+           i_bne         => ,
+           i_lui         => ,
+           --i_jr        => ,
+           --i_halt      => ,
+           i_default     => ,
+           i_shamt       => ,
+           o_zeroFlag    => ,
+           o_output      => s_ALUOut);
 
   PC: reg_N
   port map(i_w_en         => '1',
