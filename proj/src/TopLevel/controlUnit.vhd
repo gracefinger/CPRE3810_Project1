@@ -521,7 +521,7 @@ begin
             o_DMemRead      <= '0';    -- not reading from dmem
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
-            o_Ovfl          <= '1';    -- detects overflow
+            o_Ovfl          <= '0';    -- does not detect overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
