@@ -82,9 +82,9 @@ architecture structure of MIPS_Processor is
   -- Extender out
   signal s_ExtenderOut    : std_logic_vector(31 downto 0);
 
-  -- ALU out -- needs to be updated
+  -- ALU out
   signal s_ALUOut         : std_logic_vector(31 downto 0);
-  signal s_ALUCarry       : std_logic_vector(31 downto 0);
+  signal s_ALUBranch      : std_logic;
 
   -- Mux outputs
   signal s_Mux1Out        : std_logic_vector(4 downto 0);
@@ -92,6 +92,24 @@ architecture structure of MIPS_Processor is
   signal s_Mux5Out        : std_logic_vector(31 downto 0);
   signal s_Mux6Out        : std_logic_vector(4 downto 0);
   signal s_Mux7Out        : std_logic_vector(31 downto 0);
+
+  -- ALU Signal Decoder outputs
+  signal s_o_AND          : std_logic;
+  signal s_o_OR           : std_logic;
+  signal s_o_NOR          : std_logic;
+  signal s_o_XOR          : std_logic;
+  signal s_o_Add          : std_logic;
+  signal s_o_Sub          : std_logic;
+  signal s_o_sll          : std_logic;
+  signal s_o_srl          : std_logic;
+  signal s_o_sra          : std_logic;
+  signal s_o_slt          : std_logic;
+  signal s_o_beq          : std_logic;
+  signal s_o_bne          : std_logic;
+  signal s_o_lui          : std_logic;
+  signal s_o_lb           : std_logic;
+  signal s_o_lh           : std_logic;
+  signal s_o_default      : std_logic;
 
   component mem is
     generic(ADDR_WIDTH : integer;
@@ -143,25 +161,24 @@ architecture structure of MIPS_Processor is
   component ALU is
     port(i_inputA    : in std_logic_vector(31 downto 0);
          i_inputB    : in std_logic_vector(31 downto 0);
-         i_and       : in std_logic; --second input of first mux
-         i_or        : in std_logic; --second input of second mux
-         i_nor       : in std_logic; --second input of fourth mux
-         i_xor       : in std_logic; --second input of third mux
-         i_add       : in std_logic; --first input of first mux
-         i_sub       : in std_logic; --first input of first mux
-         i_sll       : in std_logic; --second input of fifth mux
-         i_srl       : in std_logic; --second input of fifth mux
-         i_sra       : in std_logic; --second input of fifth mux
-         i_slt       : in std_logic; --first input of first mux
-         i_beq       : in std_logic; --first input of first mux
-         i_bne       : in std_logic; --first input of first mux
+         i_and       : in std_logic; 
+         i_or        : in std_logic; 
+         i_nor       : in std_logic; 
+         i_xor       : in std_logic; 
+         i_add       : in std_logic; 
+         i_sub       : in std_logic; 
+         i_sll       : in std_logic; 
+         i_srl       : in std_logic; 
+         i_sra       : in std_logic; 
+         i_slt       : in std_logic; 
+         i_beq       : in std_logic; 
+         i_bne       : in std_logic; 
          i_lui       : in std_logic;
-         --i_jr      : in std_logic; --is this necessary? --its not
-         --i_halt    : in std_logic;
          i_default   : in std_logic;
-         i_shamt     : in std_logic_vector(4 downto 0);
-         o_zeroFlag  : out std_logic;
-         o_output    : out std_logic_vector(31 downto 0));
+         i_detectOvfl: in std_logic;
+         o_Branch    : out std_logic;
+         o_output    : out std_logic_vector(31 downto 0);
+         o_overflow  : out std_logic);
   end component;
 
   component reg_N is
@@ -274,40 +291,54 @@ begin
            rData_input    => s_RegOut1,        
            jump_input     => s_Jump,           
            jumpR_input    => s_JumpReg,        
-           jumpAL_input   => s_JumpAndLink,    
+           jumpAL_input   => s_JumpAndLink, 
+           -- branch_input => s_ALUBranch, -- branch result from ALU
            branchEQ_input => '0',   -- check on this later           
            branchNE_input => '0',   -- check on this later          
-           ALUZero_input  => '0',   -- check on this later                 
+           ALUZero_input  => s_ALUBranch,   -- check on this later                 
            pc_output      => s_NextPC,         
            pc4_output     => s_PC4Const);     
   
-  -- TODO: Add signals for this and map to new ALU
   SignalDecoder: ALUSignalDecoder
-  port map();
+  port map(i_ALUControl  => s_ALUControl,
+           o_AND         => s_o_AND,
+           o_OR          => s_o_OR,     
+           o_NOR         => s_o_NOR,    
+           o_XOR         => s_o_XOR,    
+           o_Add         => s_o_Add,    
+           o_Sub         => s_o_Sub,    
+           o_sll         => s_o_sll,    
+           o_srl         => s_o_srl,    
+           o_sra         => s_o_sra,    
+           o_slt         => s_o_slt,    
+           o_beq         => s_o_beq,    
+           o_bne         => s_o_bne,    
+           o_lui         => s_o_lui,    
+           o_lb          => s_o_lb,     
+           o_lh          => s_o_lh,     
+           o_default     => s_o_default);
 
-  -- TODO: Finish once ALU passes tests
   ALUnit: ALU
-  port map(i_inputA      => s_RegOut1,
-           i_inputB      => s_RegOut2,
-           i_and         => ,
-           i_or          => ,
-           i_nor         => ,
-           i_xor         => ,
-           i_add         => ,
-           i_sub         => ,
-           i_sll         => ,
-           i_srl         => ,
-           i_sra         => ,
-           i_slt         => ,
-           i_beq         => ,
-           i_bne         => ,
-           i_lui         => ,
-           --i_jr        => ,
-           --i_halt      => ,
-           i_default     => ,
-           i_shamt       => ,
-           o_zeroFlag    => ,
-           o_output      => s_ALUOut);
+  port map(i_inputA      => s_Mux4Out,
+           i_inputB      => s_Mux5Out,
+           i_and         => s_o_AND,
+           i_or          => s_o_OR,
+           i_nor         => s_o_NOR,
+           i_xor         => s_o_Add,
+           i_add         => s_o_Add,
+           i_sub         => s_o_Sub,
+           i_sll         => s_o_sll,
+           i_srl         => s_o_srl,
+           i_sra         => s_o_sra,
+           i_slt         => s_o_slt,
+           i_beq         => s_o_beq,
+           i_bne         => s_o_bne,
+           i_lui         => s_o_lui,
+           i_default     => s_o_default,
+           i_shamt       => s_Mux6Out,
+           o_Branch      => s_ALUBranch,
+           o_output      => s_ALUOut,
+           o_overflow    => s_Ovfl);
 
   PC: reg_N
   port map(i_w_en         => '1',
