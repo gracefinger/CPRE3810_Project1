@@ -861,7 +861,7 @@ begin
     report "incorrect lw RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect lw RegDst" severity error;
-    assert(s_o_Overflow   '1')
+    assert(s_o_Ovfl     = '0')
     report "incorrect lw Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect lw ExtImm" severity error;
@@ -1009,7 +1009,7 @@ begin
     report "incorrect sw RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect sw RegDst" severity error;
-    assert(s_o_Overflow   '1')
+    assert(s_o_Ovfl     = '0')
     report "incorrect sw Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect sw ExtImm" severity error;
