@@ -27,7 +27,7 @@ entity MIPS_Processor is
        iInstLd         : in std_logic;
        iInstAddr       : in std_logic_vector(N-1 downto 0);
        iInstExt        : in std_logic_vector(N-1 downto 0);
-       oALUOut         : out std_logic_vector(N-1 downto 0)); -- TODO: Hook this up to the output of the ALU. It is important for synthesis that you have this output that can effectively be impacted by all other components so they are not optimized away.
+       oALUOut         : out std_logic_vector(N-1 downto 0)); -- Hook this up to the output of the ALU. It is important for synthesis that you have this output that can effectively be impacted by all other components so they are not optimized away.
 
 end  MIPS_Processor;
 
@@ -35,26 +35,81 @@ end  MIPS_Processor;
 architecture structure of MIPS_Processor is
 
   -- Required data memory signals
-  signal s_DMemWr       : std_logic; -- TODO: use this signal as the final active high data memory write enable signal
-  signal s_DMemAddr     : std_logic_vector(N-1 downto 0); -- TODO: use this signal as the final data memory address input
-  signal s_DMemData     : std_logic_vector(N-1 downto 0); -- TODO: use this signal as the final data memory data input
-  signal s_DMemOut      : std_logic_vector(N-1 downto 0); -- TODO: use this signal as the data memory output
- 
-  -- Required register file signals 
-  signal s_RegWr        : std_logic; -- TODO: use this signal as the final active high write enable input to the register file
-  signal s_RegWrAddr    : std_logic_vector(4 downto 0); -- TODO: use this signal as the final destination register address input
-  signal s_RegWrData    : std_logic_vector(N-1 downto 0); -- TODO: use this signal as the final data memory data input
-
-  -- Required instruction memory signals
-  signal s_IMemAddr     : std_logic_vector(N-1 downto 0); -- Do not assign this signal, assign to s_NextInstAddr instead
-  signal s_NextInstAddr : std_logic_vector(N-1 downto 0); -- TODO: use this signal as your intended final instruction memory address input.
-  signal s_Inst         : std_logic_vector(N-1 downto 0); -- TODO: use this signal as the instruction signal 
-
-  -- Required halt signal -- for simulation
-  signal s_Halt         : std_logic;  -- TODO: this signal indicates to the simulation that intended program execution has completed. (Opcode: 01 0100)
+  signal s_DMemWr       : std_logic;                          -- use this signal as the final active high data memory write enable signal
+  signal s_DMemAddr     : std_logic_vector(N-1 downto 0);     -- use this signal as the final data memory address input
+  signal s_DMemData     : std_logic_vector(N-1 downto 0);     -- use this signal as the final data memory data input
+  signal s_DMemOut      : std_logic_vector(N-1 downto 0);     -- use this signal as the data memory output
+    
+  -- Required register file signals     
+  signal s_RegWr        : std_logic;                          -- use this signal as the final active high write enable input to the register file
+  signal s_RegWrAddr    : std_logic_vector(4 downto 0);       -- use this signal as the final destination register address input
+  signal s_RegWrData    : std_logic_vector(N-1 downto 0);     -- use this signal as the final data memory data input
+    
+  -- Required instruction memory signals    
+  signal s_IMemAddr     : std_logic_vector(N-1 downto 0);     -- Do not assign this signal, assign to s_NextInstAddr instead
+  signal s_NextInstAddr : std_logic_vector(N-1 downto 0);     -- use this signal as your intended final instruction memory address input.
+  signal s_Inst         : std_logic_vector(N-1 downto 0);     -- use this signal as the instruction signal 
+    
+  -- Required halt signal -- for simulation    
+  signal s_Halt         : std_logic;                          -- this signal indicates to the simulation that intended program execution has completed. (Opcode: 01 0100)
 
   -- Required overflow signal -- for overflow exception detection
-  signal s_Ovfl         : std_logic;  -- TODO: this signal indicates an overflow exception would have been initiated
+  signal s_Ovfl         : std_logic;                          -- this signal indicates an overflow exception would have been initiated
+
+  -- Additional Control signals
+  signal s_ALUControl     : std_logic_vector(3 downto 0);
+  signal s_ALUSrc         : std_logic;
+  signal s_MemtoReg       : std_logic; 
+  signal s_DMemRead       : std_logic; 
+  signal s_RegDst         : std_logic; 
+  signal s_Overflow       : std_logic;                        -- this signal indicates that the instruction detects overflow
+  signal s_ExtImm         : std_logic; 
+  signal s_JumpAndLink    : std_logic; 
+  signal s_Jump           : std_logic; 
+  signal s_JumpReg        : std_logic; 
+  signal s_Branch         : std_logic; 
+  signal s_Shift          : std_logic; 
+  signal s_ShiftVar       : std_logic; 
+
+  -- Fetch out
+  signal s_NextPC       : std_logic_vector(31 downto 0);
+  signal s_PC4Const     : std_logic_vector(31 downto 0);
+
+  -- Register File out
+  signal s_RegOut1        : std_logic_vector(31 downto 0);
+  signal s_RegOut2        : std_logic_vector(31 downto 0);
+
+  -- Extender out
+  signal s_ExtenderOut    : std_logic_vector(31 downto 0);
+
+  -- ALU out
+  signal s_ALUOut         : std_logic_vector(31 downto 0);
+  signal s_ALUBranch      : std_logic;
+
+  -- Mux outputs
+  signal s_Mux1Out        : std_logic_vector(4 downto 0);
+  signal s_Mux4Out        : std_logic_vector(31 downto 0);
+  signal s_Mux5Out        : std_logic_vector(31 downto 0);
+  signal s_Mux6Out        : std_logic_vector(4 downto 0);
+  signal s_Mux7Out        : std_logic_vector(31 downto 0);
+
+  -- ALU Signal Decoder outputs
+  signal s_o_AND          : std_logic;
+  signal s_o_OR           : std_logic;
+  signal s_o_NOR          : std_logic;
+  signal s_o_XOR          : std_logic;
+  signal s_o_Add          : std_logic;
+  signal s_o_Sub          : std_logic;
+  signal s_o_sll          : std_logic;
+  signal s_o_srl          : std_logic;
+  signal s_o_sra          : std_logic;
+  signal s_o_slt          : std_logic;
+  signal s_o_beq          : std_logic;
+  signal s_o_bne          : std_logic;
+  signal s_o_lui          : std_logic;
+  signal s_o_lb           : std_logic;
+  signal s_o_lh           : std_logic;
+  signal s_o_default      : std_logic;
 
   component mem is
     generic(ADDR_WIDTH : integer;
@@ -67,26 +122,25 @@ architecture structure of MIPS_Processor is
           q            : out std_logic_vector((DATA_WIDTH -1) downto 0));
     end component;
 
-  -- TODO: You may add any additional signals or components your implementation 
-  --       requires below this comment
-
   component controlUnit is
     port(i_opcode       : in std_logic_vector(5 downto 0);
          i_funct        : in std_logic_vector(5 downto 0);
          o_ALUControl   : out std_logic_vector(3 downto 0);
          o_ALUSrc       : out std_logic;
          o_MemtoReg     : out std_logic;
-         o_DMemWrite    : out std_logic;
+         o_DMemWr       : out std_logic;
          o_DMemRead     : out std_logic;
-         o_RegWrite     : out std_logic;
+         o_RegWr        : out std_logic;
          o_RegDst       : out std_logic;
          o_Overflow     : out std_logic;
          o_ExtImm       : out std_logic;
          o_JumpAndLink  : out std_logic;
          o_Jump         : out std_logic;
          o_JumpReg      : out std_logic;
+         o_Halt         : out std_logic;
          o_Branch       : out std_logic;
-         o_Halt         : out std_logic);
+         o_ShiftVar     : out std_logic;
+         o_Shift        : out std_logic);
   end component;
 
   component fetchLogic is
@@ -105,22 +159,34 @@ architecture structure of MIPS_Processor is
   end component;
 
   component ALU is
-    generic(WIDTH : integer := 32);
-    port(A          : in std_logic_vector(WIDTH-1 downto 0);
-         B          : in std_logic_vector(WIDTH-1 downto 0);
-         nAdd_Sub   : in std_logic;
-         ALUSrc     : in std_logic;
-         imm        : in std_logic_vector(WIDTH-1 downto 0);
-         o_sum      : out std_logic_vector(WIDTH-1 downto 0);
-         o_carry    : out std_logic_vector(WIDTH-1 downto 0));
+    port(i_inputA    : in std_logic_vector(31 downto 0);
+         i_inputB    : in std_logic_vector(31 downto 0);
+         i_and       : in std_logic; 
+         i_or        : in std_logic; 
+         i_nor       : in std_logic; 
+         i_xor       : in std_logic; 
+         i_add       : in std_logic; 
+         i_sub       : in std_logic; 
+         i_sll       : in std_logic; 
+         i_srl       : in std_logic; 
+         i_sra       : in std_logic; 
+         i_slt       : in std_logic; 
+         i_beq       : in std_logic; 
+         i_bne       : in std_logic; 
+         i_lui       : in std_logic;
+         i_default   : in std_logic;
+         i_detectOvfl: in std_logic;
+         o_Branch    : out std_logic;
+         o_output    : out std_logic_vector(31 downto 0);
+         o_overflow  : out std_logic);
   end component;
 
   component reg_N is
-    port(i_w_en        : in std_logic;                        -- write enable input
-         i_reset       : in std_logic;                        -- reset input
-         i_clock       : in std_logic;                        -- clock signal
-         i_Data        : in std_logic_vector(31 downto 0);   -- data vector input
-         o_out         : out std_logic_vector(31 downto 0)); -- data vector output
+    port(i_w_en        : in std_logic;                          -- write enable input
+         i_reset       : in std_logic;                          -- reset input
+         i_clock       : in std_logic;                          -- clock signal
+         i_Data        : in std_logic_vector(31 downto 0);      -- data vector input
+         o_out         : out std_logic_vector(31 downto 0));    -- data vector output
   end component;
 
   component signExtender_N is
@@ -149,47 +215,29 @@ architecture structure of MIPS_Processor is
          o_O          : out std_logic_vector(N-1 downto 0));
   end component;
 
-  -- SIGNALS
-  -- control
-  signal s_ALUControl     : std_logic_vector(3 downto 0);
-  signal s_ALUSrc         : std_logic;
-  signal s_MemtoReg       : std_logic; 
-  --signal s_DMemWrite      : std_logic; 
-  signal s_DMemRead       : std_logic; 
-  --signal s_RegWrite       : std_logic; 
-  signal s_RegDst         : std_logic; 
-  signal s_Overflow       : std_logic; 
-  signal s_ExtImm         : std_logic; 
-  signal s_JumpAndLink    : std_logic; 
-  signal s_Jump           : std_logic; 
-  signal s_JumpReg        : std_logic; 
-  signal s_Branch         : std_logic; 
-  --signal s_Halt           : std_logic; 
-
-  -- PC out
-  --signal s_PCOut          : std_logic_vector(31 downto 0);
-
-  -- Fetch out
-  signal s_NextPC       : std_logic_vector(31 downto 0);
-  signal s_PC4Const     : std_logic_vector(31 downto 0);
-
-  -- Register File out
-  signal s_RegOut1        : std_logic_vector(31 downto 0);
-  signal s_RegOut2        : std_logic_vector(31 downto 0);
-
-  -- Extender out
-  signal s_ExtenderOut    : std_logic_vector(31 downto 0);
-
-  -- ALU out
-  signal s_ALUOut         : std_logic_vector(31 downto 0);
-  signal s_ALUCarry       : std_logic_vector(31 downto 0);
-
-  -- DMem out
-  --signal s_DMemOut        : std_logic_vector(31 downto 0);
+  component ALUSignalDecoder is
+    port(i_ALUControl  : in std_logic_vector(3 downto 0);
+         o_AND         : out std_logic;
+         o_OR          : out std_logic;
+         o_NOR         : out std_logic;
+         o_XOR         : out std_logic;
+         o_Add         : out std_logic;
+         o_Sub         : out std_logic;
+         o_sll         : out std_logic;
+         o_srl         : out std_logic;
+         o_sra         : out std_logic;
+         o_slt         : out std_logic;
+         o_beq         : out std_logic;
+         o_bne         : out std_logic;
+         o_lui         : out std_logic;
+         o_lb          : out std_logic;
+         o_lh          : out std_logic;
+         o_default     : out std_logic);
+  end component;
 
 begin
 
-  -- TODO: This is required to be your final input to your instruction memory. This provides a feasible method to externally load the memory module which means that the synthesis tool must assume it knows nothing about the values stored in the instruction memory. If this is not included, much, if not all of the design is optimized out because the synthesis tool will believe the memory to be all zeros.
+  -- This is required to be your final input to your instruction memory. This provides a feasible method to externally load the memory module which means that the synthesis tool must assume it knows nothing about the values stored in the instruction memory. If this is not included, much, if not all of the design is optimized out because the synthesis tool will believe the memory to be all zeros.
   with iInstLd select
     s_IMemAddr <= s_NextInstAddr when '0',
       iInstAddr when others;
@@ -217,17 +265,15 @@ begin
   -- TODO: Ensure that s_Halt is connected to an output control signal produced from decoding the Halt instruction (Opcode: 01 0100)
   -- TODO: Ensure that s_Ovfl is connected to the overflow output of your ALU
 
-  -- TODO: Implement the rest of your processor below this comment! 
-
   Control: controlUnit
   port map(i_opcode       => s_Inst(31 downto 26),
            i_funct        => s_Inst(5 downto 0),
            o_ALUControl   => s_ALUControl,  
            o_ALUSrc       => s_ALUSrc,      
            o_MemtoReg     => s_MemtoReg,    
-           o_DMemWrite    => s_DMemWr,   
+           o_DMemWr       => s_DMemWr,   
            o_DMemRead     => s_DMemRead,    
-           o_RegWrite     => s_RegWr,    
+           o_RegWr        => s_RegWr,    
            o_RegDst       => s_RegDst,      
            o_Overflow     => s_Overflow,    
            o_ExtImm       => s_ExtImm,      
@@ -235,30 +281,64 @@ begin
            o_Jump         => s_Jump,        
            o_JumpReg      => s_JumpReg,     
            o_Branch       => s_Branch,      
-           o_Halt         => s_Halt);
+           o_Halt         => s_Halt,
+           o_ShiftVar     => s_ShiftVar,   
+           o_Shift        => s_Shift);     
 
   Fetch: fetchLogic
-  port map(pc_input       => s_NextInstAddr,   -- INPUT: Output from current PC Register
-           imem_input     => s_Inst,   -- INPUT: Output from Imem for current PC Register
-           rData_input    => s_RegOut1,   -- INPUT: Output from register file from previous instruction
-           jump_input     => s_Jump,   -- INPUT: Control signal, 1 means its a jump instruction
-           jumpR_input    => s_JumpReg,   -- INPUT: Control signal, 1 means its a jump register instruction
-           jumpAL_input   => s_JumpAndLink,   -- INPUT: Control signal, 1 means its a jump and link instruction
-           branchEQ_input => '0',   -- INPUT: Control signal, 1 means its a branch if equal instruction
-           branchNE_input => '0',   -- INPUT: Control signal, 1 means its a branch if not equal instruction
-           ALUZero_input  => '0',   -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
-           pc_output      => s_NextPC,   -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
-           pc4_output     => s_PC4Const); -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+  port map(pc_input       => s_NextInstAddr,   
+           imem_input     => s_Inst,           
+           rData_input    => s_RegOut1,        
+           jump_input     => s_Jump,           
+           jumpR_input    => s_JumpReg,        
+           jumpAL_input   => s_JumpAndLink, 
+           -- branch_input => s_ALUBranch, -- branch result from ALU
+           branchEQ_input => '0',   -- check on this later           
+           branchNE_input => '0',   -- check on this later          
+           ALUZero_input  => s_ALUBranch,   -- check on this later                 
+           pc_output      => s_NextPC,         
+           pc4_output     => s_PC4Const);     
+  
+  SignalDecoder: ALUSignalDecoder
+  port map(i_ALUControl  => s_ALUControl,
+           o_AND         => s_o_AND,
+           o_OR          => s_o_OR,     
+           o_NOR         => s_o_NOR,    
+           o_XOR         => s_o_XOR,    
+           o_Add         => s_o_Add,    
+           o_Sub         => s_o_Sub,    
+           o_sll         => s_o_sll,    
+           o_srl         => s_o_srl,    
+           o_sra         => s_o_sra,    
+           o_slt         => s_o_slt,    
+           o_beq         => s_o_beq,    
+           o_bne         => s_o_bne,    
+           o_lui         => s_o_lui,    
+           o_lb          => s_o_lb,     
+           o_lh          => s_o_lh,     
+           o_default     => s_o_default);
 
   ALUnit: ALU
-  generic map (WIDTH => 32)
-  port map(A              => s_RegOut1,
-           B              => s_RegOut2,
-           nAdd_Sub       => '0', -- add for now
-           ALUSrc         => s_ALUSrc,
-           imm            => s_ExtenderOut,
-           o_sum          => s_ALUOut,
-           o_carry        => s_ALUCarry);
+  port map(i_inputA      => s_Mux4Out,
+           i_inputB      => s_Mux5Out,
+           i_and         => s_o_AND,
+           i_or          => s_o_OR,
+           i_nor         => s_o_NOR,
+           i_xor         => s_o_Add,
+           i_add         => s_o_Add,
+           i_sub         => s_o_Sub,
+           i_sll         => s_o_sll,
+           i_srl         => s_o_srl,
+           i_sra         => s_o_sra,
+           i_slt         => s_o_slt,
+           i_beq         => s_o_beq,
+           i_bne         => s_o_bne,
+           i_lui         => s_o_lui,
+           i_default     => s_o_default,
+           i_shamt       => s_Mux6Out,
+           o_Branch      => s_ALUBranch,
+           o_output      => s_ALUOut,
+           o_overflow    => s_Ovfl);
 
   PC: reg_N
   port map(i_w_en         => '1',
@@ -272,19 +352,54 @@ begin
            ctrl           => s_ExtImm,
            ext_imm        => s_ExtenderOut);
 
-  RegWriteDataMux: mux2t1_N
-  generic map(N => 32)
-    port map(i_S          => s_MemtoReg,
-             i_D0         => s_ALUOut,
-             i_D1         => s_DMemOut,
-             o_O          => s_RegWrData);
-
-  RegWriteAddrMux: mux2t1_N
+  Mux1: mux2t1_N
   generic map(N => 5)
     port map(i_S          => s_RegDst,
              i_D0         => s_Inst(20 downto 16),
              i_D1         => s_Inst(15 downto 11),
-             o_O          => s_RegWrAddr);            
+             o_O          => s_Mux1Out); 
+
+  Mux2: mux2t1_N
+  generic map(N => 5)
+    port map(i_S          => s_JumpAndLink,
+             i_D0         => s_Mux1Out,
+             i_D1         => "11111",
+             o_O          => s_RegWrAddr); 
+
+  Mux3: mux2t1_N
+  generic map(N => 32)
+    port map(i_S          => s_JumpAndLink,
+             i_D0         => s_Mux7Out,
+             i_D1         => s_PC4Const,
+             o_O          => s_RegWrData); 
+
+  Mux4: mux2t1_N
+  generic map(N => 32)
+    port map(i_S          => s_Shift,
+             i_D0         => s_RegOut1,
+             i_D1         => s_RegOut2,
+             o_O          => s_Mux4Out);
+
+  Mux5: mux2t1_N
+  generic map(N => 32)
+    port map(i_S          => s_ALUSrc,
+             i_D0         => s_RegOut2,
+             i_D1         => s_ExtenderOut,
+             o_O          => s_Mux5Out);
+
+  Mux6: mux2t1_N
+  generic map(N => 5)
+    port map(i_S          => s_ShiftVar,
+             i_D0         => s_Inst(10 downto 6),
+             i_D1         => s_RegOut1(4 downto 0),
+             o_O          => s_Mux6Out);
+             
+  Mux7: mux2t1_N
+  generic map(N => 32)
+    port map(i_S          => s_MemtoReg,
+             i_D0         => s_ALUOut,
+             i_D1         => s_DMemOut,
+             o_O          => s_Mux7Out);
 
   RegisterFile: regFile
   port map(i_data         => s_RegWrData,
@@ -292,7 +407,7 @@ begin
            rs             => s_Inst(25 downto 21),
            rt             => s_Inst(20 downto 16),
            w_en           => s_RegWr,
-           RST            => '0',
+           RST            => iRST,
            CLK            => iCLK,
            out_1          => s_RegOut1,
            out_2          => s_RegOut2);
