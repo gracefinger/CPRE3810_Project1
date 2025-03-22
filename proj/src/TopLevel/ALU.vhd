@@ -29,10 +29,6 @@ entity ALU is
         i_beq : in std_logic; --first input of first mux
         i_bne : in std_logic; --first input of first mux
         i_lui : in std_logic; --second input of fifth mux
-        i_lh  : in std_logic;
-        i_lb  : in std_logic;
-        --i_jr : in std_logic; --is this necessary? --its not
-        --i_halt : in std_logic;
         i_default : in std_logic; --second input of sixth mux
         i_overflow : in std_logic;
         i_shamt : in std_logic_vector(4 downto 0);

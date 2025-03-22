@@ -1,68 +1,64 @@
 [N
-28
-23
+26
+21
 8 iInstExt
-14
-3 i_A
-13
-3 i_B
 5
 10 ADDR_WIDTH
-11
-5 andg2
 6
 8 mux2t1_n
 8
 1 N
-26
+24
 5 mixed
 9
 18 ripple_carry_adder
-15
-10 fetchlogic
+18
+5 i_add
 3
 3 rtl
-21
-5 WIDTH
-19
-9 ones_comp
 12
 8 dataflow
+19
+5 i_xor
 10
 9 structure
-17
-14 branchEQ_input
-22
+20
 14 mips_processor
-16
-14 branchNE_input
 1
 63 /home/gfinger/cpre3810/project1/containers/sim_container_0/work
-28
+26
 12 OUTPUT_TRACE
-25
+23
 2 tb
 4
 10 DATA_WIDTH
-18
-13 ALUZero_input
 7
 10 structural
 2
 3 mem
-27
+25
 9 gCLK_HPER
-20
+17
 3 alu
-24
+22
 9 iInstAddr
+14
+4 i_D0
+13
+4 i_D1
+15
+4 i_D2
+16
+4 i_D3
+11
+9 mux4t1_32
 ]
 [G
 1
-25
-26
+23
+24
 1
-28
+26
 0
 0
 0
@@ -96,20 +92,6 @@
 ]
 [G
 1
-20
-10
-1
-21
-1
-0
-32
-0
-0 0
-0
-0
-]
-[G
-1
 9
 10
 1
@@ -124,10 +106,10 @@
 ]
 [G
 1
-25
-26
+23
+24
 1
-27
+25
 0
 0
 0
@@ -146,8 +128,8 @@
 ]
 [G
 1
-25
-26
+23
+24
 1
 8
 1
@@ -160,7 +142,7 @@
 ]
 [G
 1
-22
+20
 10
 1
 8
@@ -214,17 +196,23 @@
 0
 0
 ]
-[G
+[P
 1
-19
+17
 7
-1
-8
+18
+19
 1
 0
-32
 0
-0 0
+]
+[P
+1
+20
+10
+21
+22
+1
 0
 0
 ]
@@ -240,30 +228,30 @@
 ]
 [P
 1
-22
-10
-23
-24
-1
+11
+12
+13
+14
+2
 0
 0
 ]
 [P
 1
-15
-7
-18
-17
-1
-0
-0
-]
-[P
-1
-15
-7
+11
+12
 16
-17
+14
+1
+0
+0
+]
+[P
+1
+11
+12
+15
+14
 1
 0
 0

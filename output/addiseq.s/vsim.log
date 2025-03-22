@@ -3,7 +3,7 @@ Reading pref.tcl
 # 2024.2
 
 # vsim -postsimdataflow -debugdb -c -voptargs=""+acc"" tb -do "modelsim_framework.do" -gOUTPUT_TRACE=ms.trace 
-# Start time: 11:02:47 on Mar 13,2025
+# Start time: 17:55:14 on Mar 22,2025
 # ** Note: (vsim-3812) Design is being optimized...
 # ** Note: (vsim-8611) Generating debug db.
 # ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
@@ -44,19 +44,29 @@ Reading pref.tcl
 # Loading work.ripple_carry_adder(structure)#1
 # Loading work.structural_full_adder(structure)#1
 # Loading work.xorg2(dataflow)#1
-# Loading work.andg2(dataflow)#2
 # Loading work.mux2t1_n(structural)#1
 # Loading work.mux2t1(structure)#1
 # Loading work.invg(dataflow)#1
-# Loading work.alu(structure)#1
-# Loading work.ones_comp(structural)#1
+# Loading work.alusignaldecoder(dataflow)#1
+# Loading work.alu(structural)#1
+# Loading work.addsubunit(structural)#1
+# Loading work.invg_n(mixed)#1
+# Loading work.branchlogic(behavioral)#1
+# Loading work.andg2_n(mixed)#1
+# Loading work.org2_n(mixed)#1
+# Loading work.xorg2_n(mixed)#1
+# Loading work.norg2_n(mixed)#1
+# Loading work.norg2(dataflow)#1
+# Loading work.mux2t1_n(structural)#2
+# Loading work.graciebarrelshifter(structural)#1
+# Loading work.mux4t1_32(dataflow)#1
+# Loading work.mux4t1_32(dataflow)#2
+# Loading work.mux32t1_32(dataflow)#1
 # Loading work.reg_n(mixed)#1
 # Loading work.dffg(mixed)#1
 # Loading work.signextender_n(mixed)#1
-# Loading work.mux2t1_n(structural)#2
 # Loading work.regfile(structural)#1
 # Loading work.decoder5t32(dataflow)#1
-# Loading work.mux32t1_32(dataflow)#1
 # ** Note: (vsim-8900) Creating design debug database vsim.dbg.
 # do modelsim_framework.do
 # ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
@@ -64,16 +74,22 @@ Reading pref.tcl
 # ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
 #    Time: 0 ns  Iteration: 0  Instance: /tb/MyMips/RegisterFile/mux1
 # ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb/MyMips/ALUnit/bShift/megamux
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
 #    Time: 0 ns  Iteration: 0  Instance: /tb/MyMips/DMem
 # ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
 #    Time: 0 ns  Iteration: 0  Instance: /tb/MyMips/IMem
-# ** Note: Data structure takes 58532712 bytes of memory
-#          Process time 0.03 seconds
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 1  Instance: /tb/MyMips/ALUnit/bShift/megamux
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 4  Instance: /tb/MyMips/ALUnit/bShift/megamux
+# ** Note: Data structure takes 64758504 bytes of memory
+#          Process time 0.06 seconds
 #          stop
 #    Time: 240 ns  Iteration: 1  Instance: /tb
 # Break in Process P_DUMP_STATE at /home/gfinger/cpre3810/project1/internal/testpy/tb.vhd line 150
 # Stopped at /home/gfinger/cpre3810/project1/internal/testpy/tb.vhd line 150
-# End time: 11:02:48 on Mar 13,2025, Elapsed time: 0:00:01
-# Errors: 0, Warnings: 5
+# End time: 17:55:15 on Mar 22,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 8
 Support of the MGLS_LICENSE_FILE and LM_LICENSE_FILE licensing environment variables will be discontinued starting with the 2025.1 release. Please update to using the SALT_LICENSE_SERVER variable.
 Please contact Siemens EDA Customer Support (https://support.sw.siemens.com/) for assistance.

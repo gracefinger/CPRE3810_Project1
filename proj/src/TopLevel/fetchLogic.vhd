@@ -16,9 +16,8 @@ use IEEE.std_logic_1164.all;
 use IEEE.STD_LOGIC_ARITH.ALL;
 use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
-entity fetch_Logic is
-    Port(
-         pc_input : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
+entity fetchLogic is
+    Port(pc_input : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
          imem_input : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
          rData_input : in STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from register file from previous instruction
          jump_input : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
@@ -28,9 +27,9 @@ entity fetch_Logic is
          ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
          pc_output : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
          pc4_output : out STD_LOGIC_VECTOR (31 downto 0));-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
-end fetch_Logic;
+end fetchLogic;
 
-architecture structural of fetch_Logic is
+architecture structural of fetchLogic is
 
     signal s_jump : STD_LOGIC;                            -- signal out of OR of (jump_input + jumpAL_input)
     signal s_beq : STD_LOGIC;                             -- signal out of AND of (branchEQ_input * ALUZero_input)

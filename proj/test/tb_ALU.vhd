@@ -41,10 +41,6 @@ architecture behavior of tb_ALU is
          i_beq          : in std_logic; 
          i_bne          : in std_logic; 
          i_lui          : in std_logic;
-         i_lh           : in std_logic;
-         i_lb           : in std_logic;
-         --i_jr         : in std_logic; --is this necessary? --its not --great point, emmett
-         --i_halt       : in std_logic;
          i_default      : in std_logic;
          i_shamt        : in std_logic_vector(4 downto 0);
          i_overflow     : in std_logic;
@@ -70,8 +66,6 @@ architecture behavior of tb_ALU is
   signal s_i_beq           : std_logic;
   signal s_i_bne           : std_logic;
   signal s_i_lui           : std_logic;
-  signal s_i_lh            : std_logic;
-  signal s_i_lb            : std_logic;
   signal s_i_default       : std_logic;
   signal s_i_shamt         : std_logic_vector(4 downto 0);
   signal s_i_overflow      : std_logic;
@@ -97,8 +91,6 @@ begin
            i_beq        => s_i_beq,
            i_bne        => s_i_bne,
            i_lui        => s_i_lui,
-           i_lh         => s_i_lh, 
-           i_lb         => s_i_lb, 
            i_default    => s_i_default,
            i_shamt      => s_i_shamt,
            i_overflow   => s_i_overflow,

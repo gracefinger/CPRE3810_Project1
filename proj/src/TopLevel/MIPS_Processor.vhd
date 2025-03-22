@@ -107,8 +107,6 @@ architecture structure of MIPS_Processor is
   signal s_o_beq          : std_logic;
   signal s_o_bne          : std_logic;
   signal s_o_lui          : std_logic;
-  signal s_o_lb           : std_logic;
-  signal s_o_lh           : std_logic;
   signal s_o_default      : std_logic;
 
   component mem is
@@ -145,40 +143,40 @@ architecture structure of MIPS_Processor is
 
   component fetchLogic is
       Port(
-        pc_input        : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
-        imem_input      : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from Imem for current PC Register
-        rData_input     : in STD_LOGIC_VECTOR (31 downto 0);    -- INPUT: Output from register file from previous instruction
-        jump_input      : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a jump instruction
-        jumpR_input     : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a jump register instruction
-        jumpAL_input    : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a jump and link instruction
-        branchEQ_input  : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a branch if equal instruction
-        branchNE_input  : in STD_LOGIC;                         -- INPUT: Control signal, 1 means its a branch if not equal instruction
-        ALUZero_input   : in STD_LOGIC;                         -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
-        pc_output       : out STD_LOGIC_VECTOR (31 downto 0);   -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
-        pc4_output      : out STD_LOGIC_VECTOR (31 downto 0));  -- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+         pc_input      : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
+         imem_input    : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
+         rData_input   : in STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from register file from previous instruction
+         jump_input    : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
+         jumpR_input   : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
+         jumpAL_input  : in STD_LOGIC;                     -- INPUT: Control signal, 1 means its a jump and link instruction
+         branch_input  : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
+         ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
+         pc_output     : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
+         pc4_output    : out STD_LOGIC_VECTOR (31 downto 0));-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
   end component;
 
   component ALU is
-    port(i_inputA    : in std_logic_vector(31 downto 0);
-         i_inputB    : in std_logic_vector(31 downto 0);
-         i_and       : in std_logic; 
-         i_or        : in std_logic; 
-         i_nor       : in std_logic; 
-         i_xor       : in std_logic; 
-         i_add       : in std_logic; 
-         i_sub       : in std_logic; 
-         i_sll       : in std_logic; 
-         i_srl       : in std_logic; 
-         i_sra       : in std_logic; 
-         i_slt       : in std_logic; 
-         i_beq       : in std_logic; 
-         i_bne       : in std_logic; 
-         i_lui       : in std_logic;
-         i_default   : in std_logic;
-         i_detectOvfl: in std_logic;
-         o_Branch    : out std_logic;
-         o_output    : out std_logic_vector(31 downto 0);
-         o_overflow  : out std_logic);
+    port(i_inputA      : in std_logic_vector(31 downto 0);
+         i_inputB      : in std_logic_vector(31 downto 0);
+         i_and         : in std_logic; --second input of first mux
+         i_or          : in std_logic; --second input of second mux
+         i_nor         : in std_logic; --second input of fourth mux
+         i_xor         : in std_logic; --second input of third mux
+         i_add         : in std_logic; --first input of first mux
+         i_sub         : in std_logic; --first input of first mux
+         i_sll         : in std_logic; --second input of fifth mux
+         i_srl         : in std_logic; --second input of fifth mux
+         i_sra         : in std_logic; --second input of fifth mux
+         i_slt         : in std_logic; --first input of first mux
+         i_beq         : in std_logic; --first input of first mux
+         i_bne         : in std_logic; --first input of first mux
+         i_lui         : in std_logic; --second input of fifth mux
+         i_default     : in std_logic; --second input of sixth mux
+         i_overflow    : in std_logic;
+         i_shamt       : in std_logic_vector(4 downto 0);
+         o_overflowOut : out std_logic;
+         o_branch      : out std_logic;
+         o_output      : out std_logic_vector(31 downto 0));
   end component;
 
   component reg_N is
@@ -285,17 +283,15 @@ begin
            o_ShiftVar     => s_ShiftVar,   
            o_Shift        => s_Shift);     
 
-  Fetch: fetchLogic
+  FetchUnit: fetchLogic
   port map(pc_input       => s_NextInstAddr,   
            imem_input     => s_Inst,           
            rData_input    => s_RegOut1,        
            jump_input     => s_Jump,           
            jumpR_input    => s_JumpReg,        
            jumpAL_input   => s_JumpAndLink, 
-           -- branch_input => s_ALUBranch, -- branch result from ALU
-           branchEQ_input => '0',   -- check on this later           
-           branchNE_input => '0',   -- check on this later          
-           ALUZero_input  => s_ALUBranch,   -- check on this later                 
+           branch_input   => s_Branch, -- branch signal from Control         
+           ALUZero_input  => s_ALUBranch, -- branch result from ALU                  
            pc_output      => s_NextPC,         
            pc4_output     => s_PC4Const);     
   
@@ -313,12 +309,10 @@ begin
            o_slt         => s_o_slt,    
            o_beq         => s_o_beq,    
            o_bne         => s_o_bne,    
-           o_lui         => s_o_lui,    
-           o_lb          => s_o_lb,     
-           o_lh          => s_o_lh,     
+           o_lui         => s_o_lui,     
            o_default     => s_o_default);
 
-  ALUnit: ALU
+  ALUnit: ALU   
   port map(i_inputA      => s_Mux4Out,
            i_inputB      => s_Mux5Out,
            i_and         => s_o_AND,
@@ -335,10 +329,11 @@ begin
            i_bne         => s_o_bne,
            i_lui         => s_o_lui,
            i_default     => s_o_default,
+           i_overflow    => s_Overflow,
            i_shamt       => s_Mux6Out,
-           o_Branch      => s_ALUBranch,
+           o_branch      => s_ALUBranch,
            o_output      => s_ALUOut,
-           o_overflow    => s_Ovfl);
+           o_overflowOut => s_Ovfl);
 
   PC: reg_N
   port map(i_w_en         => '1',
