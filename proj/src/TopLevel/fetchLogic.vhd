@@ -24,8 +24,7 @@ entity fetch_Logic is
          jump_input : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
          jumpR_input : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
          jumpAL_input : in STD_LOGIC;                     -- INPUT: Control signal, 1 means its a jump and link instruction
-         branchEQ_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
-         branchNE_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if not equal instruction
+         branch_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
          ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
          pc_output : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
          pc4_output : out STD_LOGIC_VECTOR (31 downto 0));-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
@@ -91,18 +90,8 @@ begin
             o_F => s_jump);
 
     andGate1: andg2 port map(                     -- ANDs the BEQ signal and the ALUZero flag
-            i_A => branchEQ_input,
+            i_A => branch_input,
             i_B => ALUZero_input,
-            o_F => s_beq);
-
-    andGate2: andg2 port map(                     -- ANDs the BNE signal and the ALUZero flag
-            i_A => branchNE_input,
-            i_B => ALUZero_input,
-            o_F => s_bne);
-
-    orGate2: org2 port map(                      -- ORs the (BEQ * ALUZero) and the (BNE * ALUZero)
-            i_A => s_beq,
-            i_B => s_bne,
             o_F => s_branch);
 
     adder1: ripple_carry_adder 
