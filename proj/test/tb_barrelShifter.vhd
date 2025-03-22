@@ -279,9 +279,15 @@ begin
         assert(s_output = x"FF800000")
         report "Test 24 failed" severity error;
 
-        
+        --LUI Tests
+        s_input <= x"00001001";
+        s_shamt <= "10000";
+        s_LR <= '0';
+        s_LA <= '0';
+        wait for cCLK_PER;
+        assert(s_output = x"10010000")
+        report "Test 25 failed" severity error;
 
-        
         wait;
   end process;
   

@@ -50,10 +50,16 @@ architecture structural of ALU is
            o_F          : out std_logic);
     end component;
 
+    component norg2 is
+      port(i_A          : in std_logic;
+             i_B          : in std_logic;
+             o_F          : out std_logic);
+    end component;
+
     component org2 is 
         port(i_A : in std_logic;
              i_B : in std_logic;
-             o_F : in std_logic);
+             o_F : out std_logic);
     end component;
 
     component invg is
@@ -118,13 +124,12 @@ architecture structural of ALU is
             o_overflow : out std_logic_vector(31 downto 0));
     end component;
 
-    component barrelShifter is
-        port(
-            i_shamt : in std_logic_vector(4 downto 0); --amount to shift by
-            i_nLeftRight : in std_logic; --0 => shift left, 1 => shift i_right
-            i_nLogicalArithmetic : in std_logic; -- 0 => logical, 1 => arithmetic
-            i_data : in std_logic_vector(31 downto 0); --input data
-            o_data : out std_logic_vector(31 downto 0) :=x"00000000"); --data shifted
+    component graciebarrelShifter is
+        port(i_data   : in std_logic_vector(31 downto 0);
+             i_right  : in std_logic;
+             i_arith  : in std_logic;
+             i_shamt  : in std_logic_vector(4 downto 0);
+             o_data   : out std_logic_vector(31 downto 0));
     end component;
 
     component branchLogic is
@@ -178,7 +183,7 @@ begin
         port map(
             i_inputA => i_inputA,
             i_inputB => i_inputB,
-            i_S => s_invAdd,
+            i_S => i_sub or i_slt or i_bne or i_beq,
             o_output => s_addSubOutput,
             o_overflow => s_addSubOverflow);
 
@@ -241,13 +246,13 @@ begin
             i_D1 => i_inputB,
             o_O => s_bShiftInput);
 
-    bShift : barrelShifter
+    bShift : graciebarrelShifter
         port map(
-            i_shamt => s_shamt,
-            i_nLeftRight => s_shiftR,
-            i_nLogicalArithmetic => i_sra,
-            i_data => s_bShiftInput,
-            o_data => s_shifterOutput);
+            i_data   => s_bShiftInput,
+            i_right  => s_shiftR,
+            i_arith  => i_sra,
+            i_shamt  => s_shamt,
+            o_data   => s_shifterOutput);
 
     mux1 : mux2t1_N
         generic map(N => 32)
@@ -284,7 +289,7 @@ begin
     mux5 : mux2t1_N
         generic map(N => 32)
         port map(
-            i_S => s_shift,
+            i_S => s_shift or i_lui,
             i_D0 => s_mux4Out,
             i_D1 => s_shifterOutput,
             o_O => s_mux5Out);
@@ -295,6 +300,14 @@ begin
             i_S => i_default,
             i_D0 => s_mux5Out,
             i_D1 => x"00000000",
+            o_O => s_mux6Out);
+
+    mux7: mux2t1_N
+    generic map(N => 32)
+        port map(
+            i_S => i_slt,
+            i_D0 => s_mux6Out,
+            i_D1 => "0000000000000000000000000000000" & s_addSubOutput(31) and i_slt,
             o_O => o_output);
 
 end structural;

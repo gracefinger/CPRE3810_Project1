@@ -41,7 +41,7 @@ component mux2t1_N is
 
 end component;
 
-signal extBit : std_logic; --the extention bit for srl and sra
+signal extBit : std_logic := i_data(31) and i_nLogicalArithmetic; --the extention bit for srl and sra
 
 signal DataIn0 : std_logic_vector(31 downto 0);
 signal DataIn1 : std_logic_vector(31 downto 0);
@@ -65,16 +65,14 @@ signal temp7 : std_logic_vector(31 downto 0);
 signal temp8 : std_logic_vector(31 downto 0);
 signal temp9 : std_logic_vector(31 downto 0);
 
-
-
 begin
 
 --assign ext bit appropriate value
-and0 : andg2
-	port map(
-		i_A => i_data(31),
-		i_B => i_nLogicalArithmetic,
-		o_F => extBit);
+--and0 : andg2
+--	port map(
+--		i_A => i_data(31),
+--		i_B => i_nLogicalArithmetic,
+--		o_F => extBit);
 
 --decides what shift value is
 
