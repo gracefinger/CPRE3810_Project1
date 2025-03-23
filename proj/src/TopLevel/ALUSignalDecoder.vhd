@@ -38,7 +38,7 @@ end ALUSignalDecoder;
 architecture dataflow of ALUSignalDecoder is
     begin
       o_AND <= '1' when (i_ALUControl = "0000") else '0';
-      o_OR <= '1' when (i_ALUControl = "0001") else '0';
+      o_OR  <= '1' when (i_ALUControl = "0001") else '0';
       o_NOR <= '1' when (i_ALUControl = "0010") else '0';
       o_XOR <= '1' when (i_ALUControl = "0011") else '0';
       o_Add <= '1' when (i_ALUControl = "0100") else '0';

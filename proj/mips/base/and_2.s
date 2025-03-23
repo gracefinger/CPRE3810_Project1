@@ -49,21 +49,21 @@ main:
     and $15, $15, $16
     
     #Second half anding registers with all zeros with all ones expected registers will remain with all 0's
-    and $17, $17, $16
-    and $18, $18, $16
-    and $19, $19, $16
-    and $20, $20, $16
-    and $21, $21, $16
-    and $22, $22, $16
-    and $23, $23, $16
-    and $24, $24, $16
-    and $25, $25, $16
-    and $26, $26, $16
-    and $27, $27, $16
+    and $17, $0, $16
+    and $18, $0, $16
+    and $19, $0, $16
+    and $20, $0, $16
+    and $21, $0, $16
+    and $22, $0, $16
+    and $23, $0, $16
+    and $24, $0, $16
+    and $25, $0, $16
+    and $26, $0, $16
+    and $27, $0, $16
 
-    and $29, $29, $16
-    and $30, $30, $16
-    and $31, $31, $16
+    and $29, $0, $16
+    and $30, $0, $16
+    and $31, $0, $16
     
     halt
 

@@ -142,17 +142,16 @@ architecture structure of MIPS_Processor is
   end component;
 
   component fetchLogic is
-      Port(
-         pc_input      : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
-         imem_input    : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
-         rData_input   : in STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from register file from previous instruction
-         jump_input    : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
-         jumpR_input   : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
-         jumpAL_input  : in STD_LOGIC;                     -- INPUT: Control signal, 1 means its a jump and link instruction
-         branch_input  : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
-         ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
-         pc_output     : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
-         pc4_output    : out STD_LOGIC_VECTOR (31 downto 0));-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+      Port(pc_input      : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
+           imem_input    : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
+           rData_input   : in STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from register file from previous instruction
+           jump_input    : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
+           jumpR_input   : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
+           jumpAL_input  : in STD_LOGIC;                     -- INPUT: Control signal, 1 means its a jump and link instruction
+           branch_input  : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
+           ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
+           pc_output     : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
+           pc4_output    : out STD_LOGIC_VECTOR (31 downto 0));-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
   end component;
 
   component ALU is
@@ -318,7 +317,7 @@ begin
            i_and         => s_o_AND,
            i_or          => s_o_OR,
            i_nor         => s_o_NOR,
-           i_xor         => s_o_Add,
+           i_xor         => s_o_XOR,
            i_add         => s_o_Add,
            i_sub         => s_o_Sub,
            i_sll         => s_o_sll,
