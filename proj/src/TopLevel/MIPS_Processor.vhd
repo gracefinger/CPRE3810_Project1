@@ -77,13 +77,13 @@ architecture structure of MIPS_Processor is
 
   -- Register File out
   signal s_RegOut1        : std_logic_vector(31 downto 0);
-  signal s_RegOut2        : std_logic_vector(31 downto 0);
+  signal s_RegOut2        : std_logic_vector(31 downto 0); -- DMemData
 
   -- Extender out
   signal s_ExtenderOut    : std_logic_vector(31 downto 0);
 
   -- ALU out
-  signal s_ALUOut         : std_logic_vector(31 downto 0);
+  signal s_ALUOut         : std_logic_vector(31 downto 0); -- DMemAddr
   signal s_ALUBranch      : std_logic;
 
   -- Mux outputs
@@ -240,6 +240,8 @@ begin
       iInstAddr when others;
 
   oALUOut     <=  s_ALUOut;
+  s_DMemAddr  <=  s_ALUOut;
+  s_DMemData  <=  s_RegOut2;
 
   IMem: mem
     generic map(ADDR_WIDTH => ADDR_WIDTH,
