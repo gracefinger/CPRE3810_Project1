@@ -47,26 +47,26 @@ begin
             i_D0 => i_inputB,
             o_O => invertB);
 
-    adder1 : ripple_carry_adder
-        port map(
-            i_A => invertB,
-            i_B => x"00000001",
-            C_in => '0',
-            S_out => twoCompB,
-            C_out => adder1Cout);
+    --adder1 : ripple_carry_adder
+    --    port map(
+    --        i_A => invertB,
+    --        i_B => x"00000001",
+    --        C_in => '0',
+    --        S_out => twoCompB,
+    --        C_out => adder1Cout);
 
     mux1 : mux2t1_N
         port map(
             i_S => i_S,
             i_D0 => i_inputB,
-            i_D1 => twoCompB,
+            i_D1 => invertB,
             o_O => muxOut);
 
     adder2 : ripple_carry_adder
         port map(
             i_A => i_inputA,
             i_B => muxOut,
-            C_in => '0',
+            C_in => i_S,
             S_out => o_output,
             C_out => o_overflow);
             

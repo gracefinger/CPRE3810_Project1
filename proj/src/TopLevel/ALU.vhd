@@ -155,6 +155,8 @@ architecture structural of ALU is
     signal s_shamt : std_logic_vector(4 downto 0);
     signal s_bShiftInput : std_logic_vector(31 downto 0);
     signal s_xor1Out : std_logic;
+
+    signal s_sltMuxOut : std_logic;
 begin
 
     or1 : org2
@@ -298,12 +300,20 @@ begin
             i_D1 => x"00000000",
             o_O => s_mux6Out);
 
+    --this mux outputs the slt bit 0 output according to this truth table
+    --todo add truth table
+    slt_Mux : mux2t1
+    port map(i_S       => i_inputA(31) xor i_inputB(31),
+         i_D0      => s_addSubOutput(31),
+         i_D1      => s_addSubOutput(31) xor s_xor1Out,
+         o_O       => s_sltMuxOut);
+
     mux7: mux2t1_N
     generic map(N => 32)
         port map(
             i_S => i_slt,
             i_D0 => s_mux6Out,
-            i_D1 => "0000000000000000000000000000000" & s_addSubOutput(31) and i_slt,
+            i_D1 => "0000000000000000000000000000000" & s_sltMuxOut,
             o_O => o_output);
 
 end structural;
