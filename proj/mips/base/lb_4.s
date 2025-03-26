@@ -18,3 +18,4 @@ main:
     # the offset functionality for lb
     # making sure that it loads the correct
     # value based on a different offset
+    halt

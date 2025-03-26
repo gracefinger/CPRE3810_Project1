@@ -35,7 +35,10 @@ entity controlUnit is
          o_Halt         : out std_logic;
          o_Branch       : out std_logic;
          o_ShiftVar     : out std_logic;
-         o_Shift        : out std_logic);
+         o_Shift        : out std_logic;
+         o_Signed       : out std_logic;
+         o_lb           : out std_logic;
+         o_lh           : out std_logic);
 end controlUnit;
 
 architecture behavioral of controlUnit is
@@ -62,6 +65,9 @@ begin
                             o_Branch        <= '0';    -- not a Branch
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "100001"  =>  -- addu
                             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -80,6 +86,9 @@ begin
                             o_Branch        <= '0';    -- not a Branch
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "100100"  => -- and
                             o_ALUControl    <= "0000"; -- ALU should perform AND operation
@@ -98,6 +107,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "100111"  => -- nor
                             o_ALUControl    <= "0010"; -- ALU should perform NOR operation
@@ -116,6 +128,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "100110"  => -- xor
                             o_ALUControl    <= "0011"; -- ALU should perform XOR operation
@@ -134,6 +149,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "100101"  => -- or
                             o_ALUControl    <= "0001"; -- ALU should perform OR operation
@@ -152,6 +170,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "101010"  => -- slt
                             o_ALUControl    <= "1001"; -- ALU should perform set on less than operation
@@ -170,6 +191,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "000000"  => -- sll
                             o_ALUControl    <= "0110"; -- ALU should perform sll operation
@@ -188,6 +212,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a ShiftVar
                             o_Shift         <= '1';    -- Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "000010"  => -- srl
                             o_ALUControl    <= "0111"; -- ALU should perform srl operation
@@ -206,6 +233,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a ShiftVar
                             o_Shift         <= '1';    -- Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "000011"  => -- sra
                             o_ALUControl    <= "1000"; -- ALU should perform sra operation
@@ -224,6 +254,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a ShiftVar
                             o_Shift         <= '1';    -- Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "100010"  => -- sub
                             o_ALUControl    <= "0101"; -- ALU should perform subtract operation
@@ -242,6 +275,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "100011"  => -- subu
                             o_ALUControl    <= "0101"; -- ALU should perform subtract operation
@@ -260,6 +296,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "001000"  => -- jr 
                             o_ALUControl    <= "1111"; -- default (do nothing)
@@ -278,6 +317,9 @@ begin
                             o_JumpReg       <= '1';    -- jr
                             o_ShiftVar      <= '0';    -- not a Shift
                             o_Shift         <= '0';    -- not a Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "000100"  =>  -- sllv
                             o_ALUControl    <= "0110"; -- ALU should perform sll operation
@@ -296,6 +338,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '1';    -- ShiftVar
                             o_Shift         <= '1';    -- Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "000110"  =>  -- srlv
                             o_ALUControl    <= "0111"; -- ALU should perform srl operation
@@ -314,6 +359,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '1';    -- ShiftVar
                             o_Shift         <= '1';    -- Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when "000111"  =>  -- srav
                             o_ALUControl    <= "1000"; -- ALU should perform sra operation
@@ -332,6 +380,9 @@ begin
                             o_JumpReg       <= '0';    -- not a jr
                             o_ShiftVar      <= '1';    -- ShiftVar
                             o_Shift         <= '1';    -- Shift
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
 
                             when others => --all zeroes
                             o_ALUControl    <= "1111";
@@ -348,6 +399,9 @@ begin
                             o_Halt          <= '0';   
                             o_Branch        <= '0';   
                             o_JumpReg       <= '0'; 
+                            o_Signed        <= '0';    -- not lb or lh
+                            o_lb            <= '0';    -- not lb
+                            o_lh            <= '0';    -- not lh
                             
                         end case;
 
@@ -368,6 +422,9 @@ begin
             o_JumpReg       <= '0';   
             o_ShiftVar      <= '0';
             o_Shift         <= '0';
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
 
             when "001000"  => -- addi
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -386,6 +443,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "001001"  => -- addiu
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -404,6 +464,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "001100"  => -- andi
             o_ALUControl    <= "0000"; -- ALU should perform AND operation
@@ -422,6 +485,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "001111"  => -- lui 
             o_ALUControl    <= "1100"; -- ALU should perform lui operation
@@ -440,6 +506,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "100011"  => -- lw 
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -458,6 +527,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "001110"  => -- xori 
             o_ALUControl    <= "0011"; -- ALU should perform XOR operation
@@ -476,6 +548,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "001101"  => -- ori 
             o_ALUControl    <= "0001"; -- ALU should perform OR operation
@@ -494,6 +569,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "001010"  => -- slti 
             o_ALUControl    <= "1001"; -- ALU should perform set on less than operation
@@ -512,6 +590,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "101011"  => -- sw 
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -530,6 +611,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "000100"  => -- beq 
             o_ALUControl    <= "1010"; -- ALU should perform Branch operation
@@ -548,6 +632,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
             
             when "000101"  => -- bne 
             o_ALUControl    <= "1011"; -- ALU should perform Branch operation
@@ -566,6 +653,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
 
             when "000010"  => -- jump 
             o_ALUControl    <= "1111"; -- default (do nothing)
@@ -584,6 +674,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
 
             when "000011"  => -- jal 
             o_ALUControl    <= "1111"; -- default (do nothing)
@@ -602,6 +695,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
 
             when "100000"  => -- lb R[rt] = {24'b(MSB),M[R[rs]+SignExtImm(7:0)]}
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -611,7 +707,7 @@ begin
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Overflow      <= '1';    -- detects overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -620,6 +716,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '1';    -- signed lb
+            o_lb            <= '1';    -- lb
+            o_lh            <= '0';    -- not lh
 
             when "100001"  => -- lh R[rt] = {16'b(MSB),M[R[rs]+SignExtImm(15:0)]}
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -629,7 +728,7 @@ begin
             o_DMemRead      <= '1';    -- reading from dmem
             o_RegWr         <= '1';    -- writing to a register
             o_RegDst        <= '0';    -- rt is our dest
-            o_Overflow      <= '1';    -- detects overflow
+            o_Overflow      <= '0';    -- does not detect overflow
             o_ExtImm        <= '1';    -- sign extended immediate
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
@@ -638,6 +737,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '1';    -- signed lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '1';    -- lh
 
             when "100100"  => -- lbu R[rt] = {24'b0,M[R[rs]+SignExtImm(7:0)]}
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -656,6 +758,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- unsigned lb
+            o_lb            <= '1';    -- lb
+            o_lh            <= '0';    -- not lh
 
             when "100101"  => -- lhu R[rt] = {16'b0,M[R[rs]+SignExtImm(15:0)]}
             o_ALUControl    <= "0100"; -- ALU should perform add operation
@@ -674,6 +779,9 @@ begin
             o_JumpReg       <= '0';    -- not a jr
             o_ShiftVar      <= '0';    -- not a Shift
             o_Shift         <= '0';    -- not a Shift
+            o_Signed        <= '0';    -- unsigned lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '1';    -- lh
 
             when others => --all zeroes
             o_ALUControl    <= "1111";
@@ -692,6 +800,9 @@ begin
             o_JumpReg       <= '0';   
             o_ShiftVar      <= '0';    
             o_Shift         <= '0';   
+            o_Signed        <= '0';    -- not lb or lh
+            o_lb            <= '0';    -- not lb
+            o_lh            <= '0';    -- not lh
 
         end case;
     end process;

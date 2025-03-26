@@ -14,3 +14,4 @@ main:
     # the lb command, making sure the
     # negative byte extends the first byte
     # to the rest of the register
+    halt
