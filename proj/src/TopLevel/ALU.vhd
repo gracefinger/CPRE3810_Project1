@@ -33,7 +33,7 @@ entity ALU is
         i_overflow : in std_logic;
         i_shamt : in std_logic_vector(4 downto 0);
         o_overflowOut : out std_logic;
-        o_branch : out std_logic;
+        o_branchFlag : out std_logic;
         o_output : out std_logic_vector(31 downto 0)
     );
 end ALU;
@@ -190,7 +190,7 @@ begin
             i_adderOutput => s_addSubOutput,
             i_beq => i_beq,
             i_bne => i_bne,
-            o_branch => o_branch);
+            o_branch => o_branchFlag);
 
     xor1: xorg2
         port map(

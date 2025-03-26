@@ -12,9 +12,406 @@
 # // of the Customer's facilities without the express written permission of SISW,
 # // and may not be used in any way not expressly authorized by SISW.
 # //
+# Loading project proj1
+cd /home/ecortese/cpre381/project1/project1
+# Compile of MIPS_types.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd was successful.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of andg2_N.vhd was successful.
+# Compile of org2_N.vhd was successful.
+# Compile of xorg2_N.vhd was successful.
+# Compile of norg2_N.vhd was successful.
+# Compile of addSubUnit.vhd was successful.
+# Compile of invg_N.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of branchLogic.vhd was successful.
+# Compile of tb_fetchLogic.vhd was successful.
+# Compile of fetchLogic.vhd was successful.
+# 29 compiles, 0 failed with no errors.
+# Compile of MIPS_types.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd was successful.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of andg2_N.vhd was successful.
+# Compile of org2_N.vhd was successful.
+# Compile of xorg2_N.vhd was successful.
+# Compile of norg2_N.vhd was successful.
+# Compile of addSubUnit.vhd was successful.
+# Compile of invg_N.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of branchLogic.vhd was successful.
+# Compile of tb_fetchLogic.vhd was successful.
+# Compile of fetchLogic.vhd was successful.
+# 29 compiles, 0 failed with no errors.
+vsim work.tb_fetchlogic -voptargs=+acc
+# vsim work.tb_fetchlogic -voptargs="+acc" 
+# Start time: 16:55:39 on Mar 26,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Error (suppressible): /home/ecortese/cpre381/project1/project1/proj/test/tb_fetchLogic.vhd(57): (vopt-1270) Bad default binding for component instance "DUT: fetchLogic".
+#  (Component port "branchNE_input" is not on the entity "work.fetchLogic".)
+#  (Entity is selected because it is in the same library as the design unit that contains the component.)
+# Optimization failed
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=1, Warnings=1.
+# Error loading design
+# End time: 16:55:39 on Mar 26,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 6
+# Compile of MIPS_types.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd was successful.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of andg2_N.vhd was successful.
+# Compile of org2_N.vhd was successful.
+# Compile of xorg2_N.vhd was successful.
+# Compile of norg2_N.vhd was successful.
+# Compile of addSubUnit.vhd was successful.
+# Compile of invg_N.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of branchLogic.vhd was successful.
+# Compile of tb_fetchLogic.vhd was successful.
+# Compile of fetchLogic.vhd was successful.
+# 29 compiles, 0 failed with no errors.
+vsim -voptargs=+acc work.tb_fetchlogic
+# vsim -voptargs="+acc" work.tb_fetchlogic 
+# Start time: 16:59:27 on Mar 26,2025
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_fetchlogic(behavior)#1
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.std_logic_unsigned(body)
+# Loading work.fetchlogic(structural)#1
+# Loading work.org2(dataflow)#1
+# Loading work.andg2(dataflow)#1
+# Loading work.ripple_carry_adder(structure)#1
+# Loading work.structural_full_adder(structure)#1
+# Loading work.xorg2(dataflow)#1
+# Loading work.mux2t1_n(structural)#1
+# Loading work.mux2t1(structure)#1
+# Loading work.invg(dataflow)#1
 add wave -position insertpoint  \
-vsim:/tb/alu_out
+sim:/tb_fetchlogic/CLK \
+sim:/tb_fetchlogic/RST \
+sim:/tb_fetchlogic/s_pcIN \
+sim:/tb_fetchlogic/s_imemIN \
+sim:/tb_fetchlogic/s_rdataIN \
+sim:/tb_fetchlogic/s_jumpIN \
+sim:/tb_fetchlogic/s_jumprIN \
+sim:/tb_fetchlogic/s_jumpalIN \
+sim:/tb_fetchlogic/s_branchIN \
+sim:/tb_fetchlogic/s_aluIN \
+sim:/tb_fetchlogic/s_pcOUT \
+sim:/tb_fetchlogic/s_pc4OUT
+run 500
 add wave -position insertpoint  \
-vsim:/tb/MyMips/DMem/addr \
-vsim:/tb/MyMips/DMem/data
-add wave -position insertpoint vsim2:/tb/MyMips/DMem/*
+sim:/tb_fetchlogic/DUT/orGate/i_A \
+sim:/tb_fetchlogic/DUT/orGate/i_B \
+sim:/tb_fetchlogic/DUT/orGate/o_F
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/DUT/andGate1/i_A \
+sim:/tb_fetchlogic/DUT/andGate1/i_B \
+sim:/tb_fetchlogic/DUT/andGate1/o_F
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/DUT/adder1/N \
+sim:/tb_fetchlogic/DUT/adder1/i_A \
+sim:/tb_fetchlogic/DUT/adder1/i_B \
+sim:/tb_fetchlogic/DUT/adder1/C_in \
+sim:/tb_fetchlogic/DUT/adder1/S_out \
+sim:/tb_fetchlogic/DUT/adder1/C_out
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/DUT/adder2/N \
+sim:/tb_fetchlogic/DUT/adder2/i_A \
+sim:/tb_fetchlogic/DUT/adder2/i_B \
+sim:/tb_fetchlogic/DUT/adder2/C_in \
+sim:/tb_fetchlogic/DUT/adder2/S_out \
+sim:/tb_fetchlogic/DUT/adder2/C_out
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/DUT/mux1/N \
+sim:/tb_fetchlogic/DUT/mux1/i_S \
+sim:/tb_fetchlogic/DUT/mux1/i_D0 \
+sim:/tb_fetchlogic/DUT/mux1/i_D1 \
+sim:/tb_fetchlogic/DUT/mux1/o_O
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/DUT/mux2/N \
+sim:/tb_fetchlogic/DUT/mux2/i_S \
+sim:/tb_fetchlogic/DUT/mux2/i_D0 \
+sim:/tb_fetchlogic/DUT/mux2/i_D1 \
+sim:/tb_fetchlogic/DUT/mux2/o_O
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/DUT/mux3/N \
+sim:/tb_fetchlogic/DUT/mux3/i_S \
+sim:/tb_fetchlogic/DUT/mux3/i_D0 \
+sim:/tb_fetchlogic/DUT/mux3/i_D1 \
+sim:/tb_fetchlogic/DUT/mux3/o_O
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/DUT/mux4/N \
+sim:/tb_fetchlogic/DUT/mux4/i_S \
+sim:/tb_fetchlogic/DUT/mux4/i_D0 \
+sim:/tb_fetchlogic/DUT/mux4/i_D1 \
+sim:/tb_fetchlogic/DUT/mux4/o_O
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Note: (vsim-8009) Loading existing optimized design _opt1
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+run 500
+quit -sim
+# End time: 17:08:40 on Mar 26,2025, Elapsed time: 0:09:13
+# Errors: 0, Warnings: 2
+# Compile of MIPS_types.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd was successful.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of andg2_N.vhd was successful.
+# Compile of org2_N.vhd was successful.
+# Compile of xorg2_N.vhd was successful.
+# Compile of norg2_N.vhd was successful.
+# Compile of addSubUnit.vhd was successful.
+# Compile of invg_N.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of branchLogic.vhd was successful.
+# Compile of tb_fetchLogic.vhd was successful.
+# Compile of fetchLogic.vhd was successful.
+# 29 compiles, 0 failed with no errors.
+vsim -voptargs=+acc work.tb_fetchlogic
+# vsim -voptargs="+acc" work.tb_fetchlogic 
+# Start time: 17:08:57 on Mar 26,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_fetchlogic(behavior)#1
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.std_logic_unsigned(body)
+# Loading work.fetchlogic(structural)#1
+# Loading work.org2(dataflow)#1
+# Loading work.andg2(dataflow)#1
+# Loading work.ripple_carry_adder(structure)#1
+# Loading work.structural_full_adder(structure)#1
+# Loading work.xorg2(dataflow)#1
+# Loading work.mux2t1_n(structural)#1
+# Loading work.mux2t1(structure)#1
+# Loading work.invg(dataflow)#1
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/CLK \
+sim:/tb_fetchlogic/RST \
+sim:/tb_fetchlogic/s_pcIN \
+sim:/tb_fetchlogic/s_imemIN \
+sim:/tb_fetchlogic/s_rdataIN \
+sim:/tb_fetchlogic/s_jumpIN \
+sim:/tb_fetchlogic/s_jumprIN \
+sim:/tb_fetchlogic/s_jumpalIN \
+sim:/tb_fetchlogic/s_branchIN \
+sim:/tb_fetchlogic/s_aluIN \
+sim:/tb_fetchlogic/s_pcOUT \
+sim:/tb_fetchlogic/s_pc4OUT
+run 500
+quit -sim
+# End time: 17:09:57 on Mar 26,2025, Elapsed time: 0:01:00
+# Errors: 0, Warnings: 3
+# Compile of MIPS_types.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd was successful.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of andg2_N.vhd was successful.
+# Compile of org2_N.vhd was successful.
+# Compile of xorg2_N.vhd was successful.
+# Compile of norg2_N.vhd was successful.
+# Compile of addSubUnit.vhd was successful.
+# Compile of invg_N.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of branchLogic.vhd was successful.
+# Compile of tb_fetchLogic.vhd was successful.
+# Compile of fetchLogic.vhd was successful.
+# 29 compiles, 0 failed with no errors.
+vsim -voptargs=+acc work.tb_fetchlogic
+# vsim -voptargs="+acc" work.tb_fetchlogic 
+# Start time: 17:10:12 on Mar 26,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_fetchlogic(behavior)#1
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.std_logic_unsigned(body)
+# Loading work.fetchlogic(structural)#1
+# Loading work.org2(dataflow)#1
+# Loading work.andg2(dataflow)#1
+# Loading work.ripple_carry_adder(structure)#1
+# Loading work.structural_full_adder(structure)#1
+# Loading work.xorg2(dataflow)#1
+# Loading work.mux2t1_n(structural)#1
+# Loading work.mux2t1(structure)#1
+# Loading work.invg(dataflow)#1
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/CLK \
+sim:/tb_fetchlogic/RST \
+sim:/tb_fetchlogic/s_pcIN \
+sim:/tb_fetchlogic/s_imemIN \
+sim:/tb_fetchlogic/s_rdataIN \
+sim:/tb_fetchlogic/s_jumpIN \
+sim:/tb_fetchlogic/s_jumprIN \
+sim:/tb_fetchlogic/s_jumpalIN \
+sim:/tb_fetchlogic/s_branchIN \
+sim:/tb_fetchlogic/s_aluIN \
+sim:/tb_fetchlogic/s_pcOUT \
+sim:/tb_fetchlogic/s_pc4OUT
+run 500
+quit -sim
+# End time: 17:24:34 on Mar 26,2025, Elapsed time: 0:14:22
+# Errors: 0, Warnings: 3
+# Compile of MIPS_types.vhd was successful.
+# Compile of andg2.vhd was successful.
+# Compile of decoder5t32.vhd was successful with warnings.
+# Compile of dffg.vhd was successful.
+# Compile of invg.vhd was successful.
+# Compile of mux2t1.vhd was successful.
+# Compile of mux2t1_N.vhd was successful.
+# Compile of mux32t1_32.vhd was successful.
+# Compile of mux_bus.vhd was successful.
+# Compile of MyFirstMIPSDatapath.vhd was successful.
+# Compile of ones_comp.vhd was successful.
+# Compile of org2.vhd was successful.
+# Compile of reg_N.vhd was successful.
+# Compile of regFile.vhd was successful.
+# Compile of ripple_carry_adder.vhd was successful.
+# Compile of structural_full_adder.vhd was successful.
+# Compile of tb_MyFirstMIPSDatapath.vhd was successful.
+# Compile of xorg2.vhd was successful.
+# Compile of extender_16t32.vhd was successful.
+# Compile of andg2_N.vhd was successful.
+# Compile of org2_N.vhd was successful.
+# Compile of xorg2_N.vhd was successful.
+# Compile of norg2_N.vhd was successful.
+# Compile of addSubUnit.vhd was successful.
+# Compile of invg_N.vhd was successful.
+# Compile of ALU.vhd was successful.
+# Compile of branchLogic.vhd was successful.
+# Compile of tb_fetchLogic.vhd was successful.
+# Compile of fetchLogic.vhd was successful.
+# 29 compiles, 0 failed with no errors.
+vsim -voptargs=+acc work.tb_fetchlogic
+# vsim -voptargs="+acc" work.tb_fetchlogic 
+# Start time: 17:24:46 on Mar 26,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_fetchlogic(behavior)#1
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.std_logic_unsigned(body)
+# Loading work.fetchlogic(structural)#1
+# Loading work.org2(dataflow)#1
+# Loading work.andg2(dataflow)#1
+# Loading work.ripple_carry_adder(structure)#1
+# Loading work.structural_full_adder(structure)#1
+# Loading work.xorg2(dataflow)#1
+# Loading work.mux2t1_n(structural)#1
+# Loading work.mux2t1(structure)#1
+# Loading work.invg(dataflow)#1
+add wave -position insertpoint  \
+sim:/tb_fetchlogic/CLK \
+sim:/tb_fetchlogic/RST \
+sim:/tb_fetchlogic/s_pcIN \
+sim:/tb_fetchlogic/s_imemIN \
+sim:/tb_fetchlogic/s_rdataIN \
+sim:/tb_fetchlogic/s_jumpIN \
+sim:/tb_fetchlogic/s_jumprIN \
+sim:/tb_fetchlogic/s_jumpalIN \
+sim:/tb_fetchlogic/s_branchIN \
+sim:/tb_fetchlogic/s_aluIN \
+sim:/tb_fetchlogic/s_pcOUT \
+sim:/tb_fetchlogic/s_pc4OUT
+run 500
+# ** Error: Test 1 failed: pcOUT wrong
+#    Time: 20 ns  Iteration: 0  Instance: /tb_fetchlogic
+# End time: 18:43:35 on Mar 26,2025, Elapsed time: 1:18:49
+# Errors: 1, Warnings: 3

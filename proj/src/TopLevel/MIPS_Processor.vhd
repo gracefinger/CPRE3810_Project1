@@ -156,6 +156,7 @@ architecture structure of MIPS_Processor is
   component fetchLogic is
       Port(pc_input      : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
            imem_input    : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
+           sign_ext      : in STD_LOGIC_VECTOR (31 downto 0);
            rData_input   : in STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from register file from previous instruction
            jump_input    : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
            jumpR_input   : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
@@ -186,7 +187,7 @@ architecture structure of MIPS_Processor is
          i_overflow    : in std_logic;
          i_shamt       : in std_logic_vector(4 downto 0);
          o_overflowOut : out std_logic;
-         o_branch      : out std_logic;
+         o_branchFlag      : out std_logic;
          o_output      : out std_logic_vector(31 downto 0));
   end component;
 
@@ -323,7 +324,8 @@ begin
 
   FetchUnit: fetchLogic
   port map(pc_input       => s_NextInstAddr,   
-           imem_input     => s_Inst,           
+           imem_input     => s_Inst,
+           sign_ext       => s_ExtenderOut,           
            rData_input    => s_RegOut1,        
            jump_input     => s_Jump,           
            jumpR_input    => s_JumpReg,        
@@ -369,7 +371,7 @@ begin
            i_default     => s_o_default,
            i_overflow    => s_Overflow,
            i_shamt       => s_Mux6Out,
-           o_branch      => s_ALUBranch,
+           o_branchFlag      => s_ALUBranch,
            o_output      => s_ALUOut,
            o_overflowOut => s_Ovfl);
 
