@@ -624,7 +624,7 @@ begin
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
             o_Overflow      <= '0';    -- does not detect overflow
-            o_ExtImm        <= '0';    -- zero extended immediate (dont care)
+            o_ExtImm        <= '1';    -- zero extended immediate (dont care)
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
@@ -645,7 +645,7 @@ begin
             o_RegWr         <= '0';    -- not writing to a register
             o_RegDst        <= '0';    -- rt is our dest (default)
             o_Overflow      <= '0';    -- does not detect overflow
-            o_ExtImm        <= '0';    -- zero extended immediate (dont care)
+            o_ExtImm        <= '1';    -- zero extended immediate (dont care)
             o_JumpAndLink   <= '0';    -- not a jal
             o_Jump          <= '0';    -- not a jump
             o_Halt          <= '0';    -- not halt
