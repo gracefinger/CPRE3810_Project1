@@ -1,6 +1,6 @@
         .text
         .globl main
-        # This test stresses the instruction with a “patterned” operand to have all 4 and table cases tested.
+        # This test stresses the instruction with a ''patterned'' operand to have all 4 and table cases tested.
 main:
     # Load 0xA5A5A5A5 into $t0.
     lui    $t0, 0xA5A5        # $t0 = 0xA5A50000

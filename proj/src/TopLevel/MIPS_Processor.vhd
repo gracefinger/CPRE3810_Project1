@@ -129,6 +129,14 @@ architecture structure of MIPS_Processor is
           q            : out std_logic_vector((DATA_WIDTH -1) downto 0));
     end component;
 
+  component PC is
+      port(i_w_en        : in std_logic;                        -- write enable input
+           i_reset       : in std_logic;                        -- reset input
+           i_clock       : in std_logic;                        -- clock signal
+           i_Data        : in std_logic_vector(31 downto 0);   -- data vector input
+           o_out         : out std_logic_vector(31 downto 0)); -- data vector output
+  end component;
+
   component controlUnit is
     port(i_opcode       : in std_logic_vector(5 downto 0);
          i_funct        : in std_logic_vector(5 downto 0);
@@ -205,13 +213,13 @@ architecture structure of MIPS_Processor is
          o_output      : out std_logic_vector(31 downto 0));
   end component;
 
-  component reg_N is
-    port(i_w_en        : in std_logic;                          -- write enable input
-         i_reset       : in std_logic;                          -- reset input
-         i_clock       : in std_logic;                          -- clock signal
-         i_Data        : in std_logic_vector(31 downto 0);      -- data vector input
-         o_out         : out std_logic_vector(31 downto 0));    -- data vector output
-  end component;
+  -- component reg_N is
+  --   port(i_w_en        : in std_logic;                          -- write enable input
+  --        i_reset       : in std_logic;                          -- reset input
+  --        i_clock       : in std_logic;                          -- clock signal
+  --        i_Data        : in std_logic_vector(31 downto 0);      -- data vector input
+  --        o_out         : out std_logic_vector(31 downto 0));    -- data vector output
+  -- end component;
 
   component signExtender_N is
     port(imm      : in std_logic_vector(15 downto 0);
@@ -402,7 +410,7 @@ begin
            o_output      => s_ALUOut,
            o_overflowOut => s_Ovfl);
 
-  PC: reg_N
+  programCounter: PC
   port map(i_w_en         => '1',
            i_reset        => iRST,
            i_clock        => iCLK,

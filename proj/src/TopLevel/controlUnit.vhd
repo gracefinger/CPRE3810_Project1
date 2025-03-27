@@ -617,7 +617,7 @@ begin
             
             when "000100"  => -- beq 
             o_ALUControl    <= "1010"; -- ALU should perform Branch operation
-            o_ALUSrc        <= '1';    -- ALU source B should be from immediate
+            o_ALUSrc        <= '0';    -- ALU source B should be from rt
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port (default)
             o_DMemWr        <= '0';    -- not writing to dmem
             o_DMemRead      <= '0';    -- not reading from dmem
@@ -638,7 +638,7 @@ begin
             
             when "000101"  => -- bne 
             o_ALUControl    <= "1011"; -- ALU should perform Branch operation
-            o_ALUSrc        <= '1';    -- ALU source B should be from immediate
+            o_ALUSrc        <= '0';    -- ALU source B should be from rt
             o_MemtoReg      <= '0';    -- ALU result goes to regFile write port (default)
             o_DMemWr        <= '0';    -- not writing to dmem
             o_DMemRead      <= '0';    -- not reading from dmem
