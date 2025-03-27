@@ -80,15 +80,15 @@ architecture structural of fetchLogic is
     end component;
 begin
     
-    s_brInfo <= (imem_input(29 downto 0) & "00");
-    s_jInfo <= ((pc_input and x"F0000000") or (imem_input(29 downto 0) & "00"));
+    s_brInfo <= (sign_ext(29 downto 0) & "00");
+    s_jInfo <= s_PCplus4(31 downto 28) & imem_input(25 downto 0) & "00";
 
     orGate: org2 port map(                       -- ORs the jump signal and JAL signal
             i_A => jump_input,
             i_B => jumpAL_input,
             o_F => s_jump);
 
-    andGate1: andg2 port map(                     -- ANDs the BEQ signal and the ALUZero flag
+    andGate1: andg2 port map(                     -- ANDs the Branch signal and the ALUZero flag
             i_A => branch_input,
             i_B => ALUZero_input,
             o_F => s_branch);

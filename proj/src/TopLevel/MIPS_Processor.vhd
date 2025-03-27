@@ -371,7 +371,7 @@ begin
            i_default     => s_o_default,
            i_overflow    => s_Overflow,
            i_shamt       => s_Mux6Out,
-           o_branchFlag      => s_ALUBranch,
+           o_branchFlag  => s_ALUBranch,
            o_output      => s_ALUOut,
            o_overflowOut => s_Ovfl);
 

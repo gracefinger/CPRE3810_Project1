@@ -10,32 +10,20 @@ entity branchLogic is
 end branchLogic;
 
 architecture behavioral of branchLogic is
+
+    component zeroDetection is
+    port(i_Data        : in std_logic_vector(31 downto 0);
+         o_isZero      : out std_logic);
+    end component;
+
+    signal s_isZero  : std_logic;
+
 begin
-    process (i_beq, i_bne, i_adderOutput)
-    begin
+    
+    ZD: zeroDetection
+    port map(i_Data    => i_adderOutput,
+             o_isZero  => s_isZero);
 
-        o_branch <= '0';
+    o_branch  <= (s_isZero and (not i_bne) and i_beq) or ((not s_isZero) and i_bne and (not i_beq));
 
-        case i_beq or i_bne is
-            when '0' =>
-                o_branch <= '0';
-            when others =>
-                case i_beq is
-                    when '1' =>
-                        case i_adderOutput is
-                            when x"00000000" =>
-                                o_branch <= '1';
-                            when others =>
-                                o_branch <= '0';
-                        end case;
-                    when others =>
-                        case i_adderOutput is
-                            when x"00000000" =>
-                                o_branch <= '0';
-                            when others =>
-                                o_branch <= '1';
-                        end case;
-                end case;
-        end case; 
-    end process;
 end behavioral;
