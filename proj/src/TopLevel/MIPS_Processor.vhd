@@ -153,18 +153,32 @@ architecture structure of MIPS_Processor is
          o_lh           : out std_logic);
   end component;
 
-  component fetchLogic is
-      Port(pc_input      : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
-           imem_input    : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
-           sign_ext      : in STD_LOGIC_VECTOR (31 downto 0);
-           rData_input   : in STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from register file from previous instruction
-           jump_input    : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
-           jumpR_input   : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
-           jumpAL_input  : in STD_LOGIC;                     -- INPUT: Control signal, 1 means its a jump and link instruction
-           branch_input  : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
-           ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
-           pc_output     : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
-           pc4_output    : out STD_LOGIC_VECTOR (31 downto 0));-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+  -- component fetchLogic is
+  --     Port(pc_input      : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
+  --          imem_input    : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
+  --          sign_ext      : in STD_LOGIC_VECTOR (31 downto 0);
+  --          rData_input   : in STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from register file from previous instruction
+  --          jump_input    : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
+  --          jumpR_input   : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
+  --          jumpAL_input  : in STD_LOGIC;                     -- INPUT: Control signal, 1 means its a jump and link instruction
+  --          branch_input  : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
+  --          ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
+  --          pc_output     : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
+  --          pc4_output    : out STD_LOGIC_VECTOR (31 downto 0));-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
+  -- end component;
+
+  component gracieFetch is
+    port(i_PC        : in std_logic_vector(31 downto 0);
+         i_j         : in std_logic;
+         i_jal       : in std_logic;
+         i_jr        : in std_logic;
+         i_branch    : in std_logic;
+         i_ALUBranch : in std_logic;
+         i_rs        : in std_logic_vector(31 downto 0);
+         i_instr     : in std_logic_vector(31 downto 0);
+         i_ext_imm   : in std_logic_vector(31 downto 0);
+         o_nextPC    : out std_logic_vector(31 downto 0);
+         o_PCplus4   : out std_logic_vector(31 downto 0));
   end component;
 
   component ALU is
@@ -322,18 +336,31 @@ begin
            o_lb           => s_lb,
            o_lh           => s_lh);     
 
-  FetchUnit: fetchLogic
-  port map(pc_input       => s_NextInstAddr,   
-           imem_input     => s_Inst,
-           sign_ext       => s_ExtenderOut,           
-           rData_input    => s_RegOut1,        
-           jump_input     => s_Jump,           
-           jumpR_input    => s_JumpReg,        
-           jumpAL_input   => s_JumpAndLink, 
-           branch_input   => s_Branch, -- branch signal from Control         
-           ALUZero_input  => s_ALUBranch, -- branch result from ALU                  
-           pc_output      => s_NextPC,         
-           pc4_output     => s_PC4Const);     
+  -- FetchUnit: fetchLogic
+  -- port map(pc_input       => s_NextInstAddr,   
+  --          imem_input     => s_Inst,
+  --          sign_ext       => s_ExtenderOut,           
+  --          rData_input    => s_RegOut1,        
+  --          jump_input     => s_Jump,           
+  --          jumpR_input    => s_JumpReg,        
+  --          jumpAL_input   => s_JumpAndLink, 
+  --          branch_input   => s_Branch, -- branch signal from Control         
+  --          ALUZero_input  => s_ALUBranch, -- branch result from ALU                  
+  --          pc_output      => s_NextPC,         
+  --          pc4_output     => s_PC4Const);  
+  
+  FetchUnit: gracieFetch
+  port map(i_PC        => s_NextInstAddr,
+           i_j         => s_Jump,
+           i_jal       => s_JumpAndLink,
+           i_jr        => s_JumpReg,
+           i_branch    => s_Branch,
+           i_ALUBranch => s_ALUBranch,
+           i_rs        => s_RegOut1,
+           i_instr     => s_Inst,
+           i_ext_imm   => s_ExtenderOut,
+           o_nextPC    => s_NextPC,
+           o_PCplus4   => s_PC4Const);
   
   SignalDecoder: ALUSignalDecoder
   port map(i_ALUControl  => s_ALUControl,
