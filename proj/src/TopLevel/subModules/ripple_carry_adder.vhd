@@ -39,7 +39,11 @@ architecture structure of ripple_carry_adder is
              o_C            : out std_logic);
     end component;
 
+    signal s_C_out : std_logic_vector(N-1 downto 0);
+
 begin
+
+    C_out  <=  s_C_out;
 
     -- Instantiate one adder with C_in input.
     first_adder: structural_full_adder port map(
@@ -47,16 +51,16 @@ begin
                 i_1    => i_B(0),
                 i_C    => C_in,
                 o_S    => S_out(0),
-                o_C    => C_out(0));
+                o_C    => s_C_out(0));
 
     -- Instantiate N adder instances after initial instantiation.
     G_NBit_ADDER: for i in 1 to N-1 generate
       ADDERI: structural_full_adder port map(
                 i_0     => i_A(i),
                 i_1     => i_B(i),
-                i_C     => C_out(i-1),
+                i_C     => s_C_out(i-1),
                 o_S     => S_out(i),
-                o_C     => C_out(i));
+                o_C     => s_C_out(i));
     end generate G_NBit_ADDER;
     
   end structure;

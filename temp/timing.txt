@@ -1,0 +1,98 @@
+
+#
+# CprE 381 toolflow Timing dump
+#
+
+FMax: 21.66mhz Clk Constraint: 20.00ns Slack: -26.18ns
+
+The path is given below
+
+ ===================================================================
+ From Node    : PC:programCounter|s_Q[5]
+ To Node      : regFile:RegisterFile|reg_N:\G_32_REG:16:REGI|dffg:\G_NBit_DFF:2:DFFI|s_Q
+ Launch Clock : iCLK
+ Latch Clock  : iCLK
+ Data Arrival Path:
+ Total (ns)  Incr (ns)     Type  Element
+ ==========  ========= ==  ====  ===================================
+      0.000      0.000           launch edge time
+      3.009      3.009  R        clock network delay
+      3.241      0.232     uTco  PC:programCounter|s_Q[5]
+      3.241      0.000 FF  CELL  programCounter|s_Q[5]|q
+      3.588      0.347 FF    IC  s_IMemAddr[5]~4|datad
+      3.713      0.125 FF  CELL  s_IMemAddr[5]~4|combout
+      6.347      2.634 FF    IC  IMem|ram~35187|datab
+      6.770      0.423 FR  CELL  IMem|ram~35187|combout
+      7.007      0.237 RR    IC  IMem|ram~35188|dataa
+      7.424      0.417 RR  CELL  IMem|ram~35188|combout
+     10.765      3.341 RR    IC  IMem|ram~35191|datac
+     11.050      0.285 RR  CELL  IMem|ram~35191|combout
+     12.785      1.735 RR    IC  IMem|ram~35194|datab
+     13.203      0.418 RR  CELL  IMem|ram~35194|combout
+     14.530      1.327 RR    IC  IMem|ram~35195|dataa
+     14.869      0.339 RR  CELL  IMem|ram~35195|combout
+     15.070      0.201 RR    IC  IMem|ram~35196|datac
+     15.355      0.285 RR  CELL  IMem|ram~35196|combout
+     16.677      1.322 RR    IC  IMem|ram~35367|datad
+     16.832      0.155 RR  CELL  IMem|ram~35367|combout
+     17.032      0.200 RR    IC  IMem|ram~35538|datac
+     17.319      0.287 RR  CELL  IMem|ram~35538|combout
+     18.678      1.359 RR    IC  Control|Mux8~2|datad
+     18.833      0.155 RR  CELL  Control|Mux8~2|combout
+     20.431      1.598 RR    IC  Control|Mux16~3|datad
+     20.570      0.139 RF  CELL  Control|Mux16~3|combout
+     20.819      0.249 FF    IC  Control|Mux8~7|datad
+     20.969      0.150 FR  CELL  Control|Mux8~7|combout
+     21.646      0.677 RR    IC  SignalDecoder|Equal0~2|datab
+     22.048      0.402 RR  CELL  SignalDecoder|Equal0~2|combout
+     22.732      0.684 RR    IC  ALUnit|mux0|\G_NBit_MUX:1:MUXI|o|o_F~0|datad
+     22.887      0.155 RR  CELL  ALUnit|mux0|\G_NBit_MUX:1:MUXI|o|o_F~0|combout
+     24.472      1.585 RR    IC  ALUnit|mux0|\G_NBit_MUX:28:MUXI|o|o_F~0|datab
+     24.874      0.402 RR  CELL  ALUnit|mux0|\G_NBit_MUX:28:MUXI|o|o_F~0|combout
+     25.079      0.205 RR    IC  ALUnit|mux0|\G_NBit_MUX:28:MUXI|o|o_F~1|datad
+     25.234      0.155 RR  CELL  ALUnit|mux0|\G_NBit_MUX:28:MUXI|o|o_F~1|combout
+     25.955      0.721 RR    IC  ALUnit|bShift|megamux|Mux31~109|dataa
+     26.352      0.397 RR  CELL  ALUnit|bShift|megamux|Mux31~109|combout
+     26.612      0.260 RR    IC  ALUnit|bShift|megamux|Mux31~110|datab
+     27.030      0.418 RR  CELL  ALUnit|bShift|megamux|Mux31~110|combout
+     28.058      1.028 RR    IC  ALUnit|bShift|megamux|Mux31~111|datad
+     28.213      0.155 RR  CELL  ALUnit|bShift|megamux|Mux31~111|combout
+     28.438      0.225 RR    IC  ALUnit|mux5|\G_NBit_MUX:2:MUXI|o|o_F~7|datac
+     28.725      0.287 RR  CELL  ALUnit|mux5|\G_NBit_MUX:2:MUXI|o|o_F~7|combout
+     28.930      0.205 RR    IC  ALUnit|mux5|\G_NBit_MUX:2:MUXI|o|o_F~10|datad
+     29.085      0.155 RR  CELL  ALUnit|mux5|\G_NBit_MUX:2:MUXI|o|o_F~10|combout
+     29.288      0.203 RR    IC  ALUnit|mux5|\G_NBit_MUX:2:MUXI|o|o_F~11|datad
+     29.427      0.139 RF  CELL  ALUnit|mux5|\G_NBit_MUX:2:MUXI|o|o_F~11|combout
+     29.820      0.393 FF    IC  ALUnit|mux7|\G_NBit_MUX:2:MUXI|and1|o_F|datad
+     29.945      0.125 FF  CELL  ALUnit|mux7|\G_NBit_MUX:2:MUXI|and1|o_F|combout
+     32.313      2.368 FF    IC  DMem|ram~37790|datab
+     32.736      0.423 FR  CELL  DMem|ram~37790|combout
+     32.938      0.202 RR    IC  DMem|ram~37791|datad
+     33.093      0.155 RR  CELL  DMem|ram~37791|combout
+     35.021      1.928 RR    IC  DMem|ram~37792|datac
+     35.306      0.285 RR  CELL  DMem|ram~37792|combout
+     43.501      8.195 RR    IC  DMem|ram~37793|datad
+     43.656      0.155 RR  CELL  DMem|ram~37793|combout
+     43.888      0.232 RR    IC  DMem|ram~37921|datab
+     44.290      0.402 RR  CELL  DMem|ram~37921|combout
+     44.493      0.203 RR    IC  DMem|ram~38092|datad
+     44.648      0.155 RR  CELL  DMem|ram~38092|combout
+     44.851      0.203 RR    IC  DMem|ram~38263|datad
+     45.006      0.155 RR  CELL  DMem|ram~38263|combout
+     45.890      0.884 RR    IC  Mux3|\G_NBit_MUX:2:MUXI|o|o_F~4|datac
+     46.175      0.285 RR  CELL  Mux3|\G_NBit_MUX:2:MUXI|o|o_F~4|combout
+     46.381      0.206 RR    IC  Mux3|\G_NBit_MUX:2:MUXI|o|o_F~5|datad
+     46.536      0.155 RR  CELL  Mux3|\G_NBit_MUX:2:MUXI|o|o_F~5|combout
+     48.787      2.251 RR    IC  RegisterFile|\G_32_REG:16:REGI|\G_NBit_DFF:2:DFFI|s_Q|asdata
+     49.193      0.406 RR  CELL  regFile:RegisterFile|reg_N:\G_32_REG:16:REGI|dffg:\G_NBit_DFF:2:DFFI|s_Q
+ Data Required Path:
+ Total (ns)  Incr (ns)     Type  Element
+ ==========  ========= ==  ====  ===================================
+     20.000     20.000           latch edge time
+     23.017      3.017  R        clock network delay
+     22.997     -0.020           clock uncertainty
+     23.015      0.018     uTsu  regFile:RegisterFile|reg_N:\G_32_REG:16:REGI|dffg:\G_NBit_DFF:2:DFFI|s_Q
+ Data Arrival Time  :    49.193
+ Data Required Time :    23.015
+ Slack              :   -26.178 (VIOLATED)
+ ===================================================================
