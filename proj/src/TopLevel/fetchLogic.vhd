@@ -16,22 +16,21 @@ use IEEE.std_logic_1164.all;
 use IEEE.STD_LOGIC_ARITH.ALL;
 use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
-entity fetch_Logic is
-    Port(
-         pc_input : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
+entity fetchLogic is
+    Port(pc_input : in  STD_LOGIC_VECTOR (31 downto 0);   -- INPUT: Output from current PC Register
          imem_input : in  STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from Imem for current PC Register
+         sign_ext      : in STD_LOGIC_VECTOR (31 downto 0);
          rData_input : in STD_LOGIC_VECTOR (31 downto 0); -- INPUT: Output from register file from previous instruction
          jump_input : in STD_LOGIC;                       -- INPUT: Control signal, 1 means its a jump instruction
          jumpR_input : in STD_LOGIC;                      -- INPUT: Control signal, 1 means its a jump register instruction
          jumpAL_input : in STD_LOGIC;                     -- INPUT: Control signal, 1 means its a jump and link instruction
-         branchEQ_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
-         branchNE_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if not equal instruction
+         branch_input : in STD_LOGIC;                   -- INPUT: Control signal, 1 means its a branch if equal instruction
          ALUZero_input : in STD_LOGIC;                    -- INPUT: Output from ALU, ANDed with BEQ and BNE signals for branch instructions
          pc_output : out STD_LOGIC_VECTOR (31 downto 0);  -- OUTPUT: Whatever needs to be put into PC register next, could be PC+4 or jump destination
          pc4_output : out STD_LOGIC_VECTOR (31 downto 0));-- OUTPUT: Always outputs PC+4 regardless of instruction for JAL needs
-end fetch_Logic;
+end fetchLogic;
 
-architecture structural of fetch_Logic is
+architecture structural of fetchLogic is
 
     signal s_jump : STD_LOGIC;                            -- signal out of OR of (jump_input + jumpAL_input)
     signal s_beq : STD_LOGIC;                             -- signal out of AND of (branchEQ_input * ALUZero_input)
@@ -43,10 +42,9 @@ architecture structural of fetch_Logic is
     signal s_adderCout2 : STD_LOGIC_VECTOR(31 downto 0);
     signal s_mux1 : STD_LOGIC_VECTOR(31 downto 0);        -- signal out of first mux, either PC+4 or read Data for JR
     signal s_mux2 : STD_LOGIC_VECTOR(31 downto 0);        -- signal out of second mux, either s_mux1 or jump address for J/JAL
-    signal s_mux3 : STD_LOGIC_VECTOR(31 downto 0);        -- signal out of third mux, either s_mux2 or branch address for BEQ/BNE
-    signal s_mux4 : STD_LOGIC_VECTOR(31 downto 0);
     signal s_brInfo : STD_LOGIC_VECTOR(31 downto 0);
     signal s_jInfo : STD_LOGIC_VECTOR(31 downto 0);
+    signal s_signExt : std_logic_vector(31 downto 0);
 
     component org2 is
         port(
@@ -82,27 +80,17 @@ architecture structural of fetch_Logic is
     end component;
 begin
     
-    s_brInfo <= (("00000000000000" & imem_input(15 downto 0)) & "00");
-    s_jInfo <= ((pc_input and x"F0000000") or (imem_input(29 downto 0) & "00"));
+    s_brInfo <= (sign_ext(29 downto 0) & "00");
+    s_jInfo <= s_PCplus4(31 downto 28) & imem_input(25 downto 0) & "00";
 
     orGate: org2 port map(                       -- ORs the jump signal and JAL signal
             i_A => jump_input,
             i_B => jumpAL_input,
             o_F => s_jump);
 
-    andGate1: andg2 port map(                     -- ANDs the BEQ signal and the ALUZero flag
-            i_A => branchEQ_input,
+    andGate1: andg2 port map(                     -- ANDs the Branch signal and the ALUZero flag
+            i_A => branch_input,
             i_B => ALUZero_input,
-            o_F => s_beq);
-
-    andGate2: andg2 port map(                     -- ANDs the BNE signal and the ALUZero flag
-            i_A => branchNE_input,
-            i_B => ALUZero_input,
-            o_F => s_bne);
-
-    orGate2: org2 port map(                      -- ORs the (BEQ * ALUZero) and the (BNE * ALUZero)
-            i_A => s_beq,
-            i_B => s_bne,
             o_F => s_branch);
 
     adder1: ripple_carry_adder 
@@ -145,7 +133,7 @@ begin
             i_S => s_branch,
             i_D0 => s_mux2,
             i_D1 => s_branchOut,
-            o_O => s_mux3);
+            o_O => pc_output);
 
     mux4: mux2t1_N 
        generic MAP(N => 32)
@@ -153,8 +141,5 @@ begin
             i_S => jumpAL_input,
             i_D0 => x"00000000",
             i_D1 => s_PCplus4,
-            o_O => s_mux4);
-    
-    pc_output <= s_mux3;
-    pc4_output <= s_mux4;            -- if JAL, output PC+4, else output 0x00000000
+            o_O => pc4_output);
     end structural;

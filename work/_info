@@ -1,0 +1,872 @@
+m255
+K4
+z2
+!s12c _opt2
+Z0 !s99 nomlopt
+Z1 !s12c _opt
+R0
+!s12c _opt1
+R0
+R1
+R0
+R1
+R0
+!s11e vcom 2024.2 2024.05, May 20 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z2 d/home/ecortese/cpre381/project1/project1
+T_opt
+!s110 1741751806
+V[j]K@INT63TmX2]0Y=Q>H3
+Z3 04 16 8 work tb_barrelshifter behavior 1
+=1-0050569b0751-67d105fe-1c7a7-85b1
+R0
+Z4 !s12f OEM100
+Z5 !s12b OEM100
+Z6 !s124 OEM100
+Z7 !s135 nogc
+Z8 o-quiet -auto_acc_if_foreign -work work
+Z9 tCvgOpt 0
+n@_opt
+Z10 OL;O;2024.2;79
+R2
+T_opt1
+!s110 1741751723
+VM5l^DAhz]<LPPc3YfZG;:3
+R3
+=1-0050569b0751-67d105ab-69165-84fc
+R0
+R4
+R5
+R6
+R7
+o-quiet -auto_acc_if_foreign -work work +acc
+R9
+n@_opt1
+R10
+R2
+T_opt2
+!s110 1741806654
+VgkWD;boD:ZkKXT4QLcTJC0
+04 13 10 work barrelshifter structural 1
+=1-0050569b57b6-67d1dc3e-244d1-4cf1
+R0
+R4
+R5
+R6
+R7
+R8
+R9
+n@_opt2
+R10
+Ealu
+Z11 w1741128056
+Z12 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z13 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z14 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 17
+R2
+Z15 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ALU.vhd
+Z16 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ALU.vhd
+l0
+Z17 L21 1
+VL8YYIOXZ[hP3;b1PTC]:U2
+!s100 5T8e0^H1>FzO3U0bR=@a_3
+Z18 OL;C;2024.2;79
+32
+Z19 !s110 1741751219
+!i10b 1
+Z20 !s108 1741751219.000000
+Z21 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ALU.vhd|
+Z22 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ALU.vhd|
+!i113 0
+Z23 o-work work
+Z24 tExplicit 1 CvgOpt 0
+Astructure
+R12
+R13
+R14
+DEx4 work 3 alu 0 22 L8YYIOXZ[hP3;b1PTC]:U2
+!i122 17
+l72
+L33 73
+VLX:CJUV:fm:VeK`lzH2h=0
+!s100 mHR5Tzfc?YDafgoo?56Ei0
+R18
+32
+R19
+!i10b 1
+R20
+R21
+R22
+!i113 0
+R23
+R24
+Eandg2
+R11
+R13
+R14
+!i122 18
+R2
+Z25 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/andg2.vhd
+Z26 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/andg2.vhd
+l0
+Z27 L23 1
+VQ@<<<@nlJ=eiIl4BJDFzW2
+!s100 YT?bGzEmcFo:DlnoC^B4_0
+R18
+32
+R19
+!i10b 1
+R20
+Z28 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/andg2.vhd|
+Z29 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/andg2.vhd|
+!i113 0
+R23
+R24
+Adataflow
+R13
+R14
+DEx4 work 5 andg2 0 22 Q@<<<@nlJ=eiIl4BJDFzW2
+!i122 18
+l32
+Z30 L31 6
+VJVOzCk?IH:iJ5bCRU`CK13
+!s100 I`@Z@UBObS]<7m8bPgKUS1
+R18
+32
+R19
+!i10b 1
+R20
+R28
+R29
+!i113 0
+R23
+R24
+Ebarrelshifter
+Z31 w1741751695
+Z32 DPx4 work 7 mux_bus 0 22 ebm6^nJ>P9F19B;[VK?N13
+Z33 DPx4 ieee 18 std_logic_unsigned 0 22 ;eZjO2D4ZDz<]0>8AL<ne1
+Z34 DPx4 ieee 15 std_logic_arith 0 22 [G314=:2zXJ`VORJe1J@Z1
+R13
+R14
+!i122 38
+R2
+Z35 8/home/ecortese/cpre381/project1/project1/proj/src/TopLevel/barrelShifter.vhd
+Z36 F/home/ecortese/cpre381/project1/project1/proj/src/TopLevel/barrelShifter.vhd
+l0
+R17
+VnBmMMT=1;<X2NM]iHAH[J0
+!s100 4_c>ICj``I4>CIc]14?S62
+R18
+32
+Z37 !s110 1741751795
+!i10b 1
+Z38 !s108 1741751795.000000
+Z39 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/proj/src/TopLevel/barrelShifter.vhd|
+Z40 !s107 /home/ecortese/cpre381/project1/project1/proj/src/TopLevel/barrelShifter.vhd|
+!i113 0
+R23
+R24
+Astructural
+R32
+R33
+R34
+R13
+R14
+DEx4 work 13 barrelshifter 0 22 nBmMMT=1;<X2NM]iHAH[J0
+!i122 38
+l60
+L31 330
+V81[KHChi]<GPeZfYhJc`_1
+!s100 W72jcF=zz@<3gmfeHlS7T1
+R18
+32
+R37
+!i10b 1
+R38
+R39
+R40
+!i113 0
+R23
+R24
+Edecoder5t32
+R11
+R13
+R14
+!i122 19
+R2
+Z41 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/decoder5t32.vhd
+Z42 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/decoder5t32.vhd
+l0
+Z43 L19 1
+V_Lk[F4;^bW?54[U4^]k4Z0
+!s100 C0PE^8B;=A`T?C<<c>60V0
+R18
+32
+R19
+!i10b 1
+R20
+Z44 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/decoder5t32.vhd|
+Z45 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/decoder5t32.vhd|
+!i113 0
+R23
+R24
+Adataflow
+R13
+R14
+DEx4 work 11 decoder5t32 0 22 _Lk[F4;^bW?54[U4^]k4Z0
+!i122 19
+l26
+L25 39
+VY>AR_LniI8`EP`V9J[5>R0
+!s100 ?f1f::HKmEFRGI6iKSATT1
+R18
+32
+R19
+!i10b 1
+R20
+R44
+R45
+!i113 0
+R23
+R24
+Edffg
+R11
+R13
+R14
+!i122 20
+R2
+Z46 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/dffg.vhd
+Z47 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/dffg.vhd
+l0
+R27
+V<]b9Vm3e`GAN;Cnj:57L>2
+!s100 T4gcXQGMCgKJbn8XhBM;b0
+R18
+32
+Z48 !s110 1741751220
+!i10b 1
+R20
+Z49 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/dffg.vhd|
+Z50 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/dffg.vhd|
+!i113 0
+R23
+R24
+Amixed
+R13
+R14
+DEx4 work 4 dffg 0 22 <]b9Vm3e`GAN;Cnj:57L>2
+!i122 20
+l37
+L33 29
+V`CHXPZKVEek`3gFWL_zFm2
+!s100 iOdlTUid@@]UimFK_53^C1
+R18
+32
+R48
+!i10b 1
+R20
+R49
+R50
+!i113 0
+R23
+R24
+Einvg
+R11
+R13
+R14
+!i122 21
+R2
+Z51 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/invg.vhd
+Z52 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/invg.vhd
+l0
+R27
+VQ?6hb9ePk@>kZZ9k]hNSO3
+!s100 _XK?_^5z0Rm1<k12?;5R?2
+R18
+32
+R48
+!i10b 1
+Z53 !s108 1741751220.000000
+Z54 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/invg.vhd|
+Z55 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/invg.vhd|
+!i113 0
+R23
+R24
+Adataflow
+R13
+R14
+DEx4 work 4 invg 0 22 Q?6hb9ePk@>kZZ9k]hNSO3
+!i122 21
+l31
+L30 6
+Vch>li:oKYZkCO5]GamViK1
+!s100 bk7I76o8e1LURdoZEQb8H0
+R18
+32
+R48
+!i10b 1
+R53
+R54
+R55
+!i113 0
+R23
+R24
+Emux2t1
+R11
+R12
+R13
+R14
+!i122 22
+R2
+Z56 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux2t1.vhd
+Z57 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux2t1.vhd
+l0
+R27
+V2OLJjRWN@N0bNQ4mbP7ZF3
+!s100 zT=e<N5oPndcjIQzlN0aU3
+R18
+32
+R48
+!i10b 1
+R53
+Z58 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux2t1.vhd|
+Z59 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux2t1.vhd|
+!i113 0
+R23
+R24
+Astructure
+R12
+R13
+R14
+DEx4 work 6 mux2t1 0 22 2OLJjRWN@N0bNQ4mbP7ZF3
+!i122 22
+l62
+L33 52
+VQJK>FT[0:DgNmDkQ:c]DC1
+!s100 >W4^:n12BfQ0Y]ND7enPR1
+R18
+32
+R48
+!i10b 1
+R53
+R58
+R59
+!i113 0
+R23
+R24
+Emux2t1_n
+R11
+R13
+R14
+!i122 23
+R2
+Z60 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux2t1_N.vhd
+Z61 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux2t1_N.vhd
+l0
+R17
+VFY=Tc@WO1TP4Z42>dBMei3
+!s100 BKZeKCAB2i6lge3>7TA3d3
+R18
+32
+R48
+!i10b 1
+R53
+Z62 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux2t1_N.vhd|
+Z63 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux2t1_N.vhd|
+!i113 0
+R23
+R24
+Astructural
+R13
+R14
+DEx4 work 8 mux2t1_n 0 22 FY=Tc@WO1TP4Z42>dBMei3
+!i122 23
+l39
+L30 21
+V42CUQBzm6g@LDm29Dc=NM3
+!s100 W>5MMWO2LBg`K8[P>h>Ye1
+R18
+32
+R48
+!i10b 1
+R53
+R62
+R63
+!i113 0
+R23
+R24
+Emux32t1_32
+R11
+R32
+R12
+R13
+R14
+!i122 24
+R2
+Z64 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux32t1_32.vhd
+Z65 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux32t1_32.vhd
+l0
+R27
+Vj?bKBOJ`FK]6cZb;jdQZ30
+!s100 HThA[n^ha=]hN]cOOIO[S3
+R18
+32
+R48
+!i10b 1
+R53
+Z66 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux32t1_32.vhd|
+Z67 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux32t1_32.vhd|
+!i113 0
+R23
+R24
+Adataflow
+R32
+R12
+R13
+R14
+DEx4 work 10 mux32t1_32 0 22 j?bKBOJ`FK]6cZb;jdQZ30
+!i122 24
+l30
+L29 6
+VfO;LWWlmCOT`XI:JZ?_gN2
+!s100 Okf?2[^1nS3[zZjYjSK[53
+R18
+32
+R48
+!i10b 1
+R53
+R66
+R67
+!i113 0
+R23
+R24
+Pmux_bus
+R13
+R14
+!i122 25
+R11
+R2
+8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux_bus.vhd
+F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux_bus.vhd
+l0
+L4 3
+Vebm6^nJ>P9F19B;[VK?N13
+!s100 KgcG5FOc9AG65GEUJ71Cf0
+R18
+32
+R48
+!i10b 1
+R53
+!s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux_bus.vhd|
+!s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/mux_bus.vhd|
+!i113 0
+R23
+R24
+Emyfirstmipsdatapath
+R11
+R32
+R13
+R14
+!i122 26
+R2
+Z68 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/MyFirstMIPSDatapath.vhd
+Z69 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/MyFirstMIPSDatapath.vhd
+l0
+R17
+V2eD9f0HU3]iQ:[0]8TZ9l2
+!s100 ON6aNz@f6XI0`3aehOFg[0
+R18
+32
+R48
+!i10b 1
+R53
+Z70 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/MyFirstMIPSDatapath.vhd|
+Z71 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/MyFirstMIPSDatapath.vhd|
+!i113 0
+R23
+R24
+Amixed
+R32
+R13
+R14
+DEx4 work 19 myfirstmipsdatapath 0 22 2eD9f0HU3]iQ:[0]8TZ9l2
+!i122 26
+l73
+L33 64
+VP0UaOAnKX6RA7z=NLUXE?1
+!s100 fKYf1L[I_Eg06@LaBm4622
+R18
+32
+R48
+!i10b 1
+R53
+R70
+R71
+!i113 0
+R23
+R24
+Eones_comp
+R11
+R13
+R14
+!i122 27
+R2
+Z72 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ones_comp.vhd
+Z73 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ones_comp.vhd
+l0
+R43
+V`K5eCN?0alK8k5Q[ag>[70
+!s100 [j_@?HF;ehe99JRm][2SK2
+R18
+32
+R48
+!i10b 1
+R53
+Z74 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ones_comp.vhd|
+Z75 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ones_comp.vhd|
+!i113 0
+R23
+R24
+Astructural
+R13
+R14
+DEx4 work 9 ones_comp 0 22 `K5eCN?0alK8k5Q[ag>[70
+!i122 27
+l32
+L25 17
+VHoEYm[A`P@nIa4ZR>3;Dz1
+!s100 ;U1Dl:PQ:_d2[PPMF`zE^3
+R18
+32
+R48
+!i10b 1
+R53
+R74
+R75
+!i113 0
+R23
+R24
+Eorg2
+R11
+R13
+R14
+!i122 28
+R2
+Z76 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/org2.vhd
+Z77 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/org2.vhd
+l0
+R27
+V[C`FCj=kL0CTBYLlbjJzD3
+!s100 bGQ1F9eW^Q17OoL9h4g7z2
+R18
+32
+R48
+!i10b 1
+R53
+Z78 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/org2.vhd|
+Z79 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/org2.vhd|
+!i113 0
+R23
+R24
+Adataflow
+R13
+R14
+DEx4 work 4 org2 0 22 [C`FCj=kL0CTBYLlbjJzD3
+!i122 28
+l32
+R30
+VNHGn>Kh:]BEh4o]ImiG<d3
+!s100 h5_AzR3TdRA0a_K=dQ>mI2
+R18
+32
+R48
+!i10b 1
+R53
+R78
+R79
+!i113 0
+R23
+R24
+Ereg_n
+R11
+R13
+R14
+!i122 29
+R2
+Z80 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/reg_N.vhd
+Z81 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/reg_N.vhd
+l0
+Z82 L20 1
+V8dk3z48EoGU@J8AJ`lDkW2
+!s100 ;3]aF93QcG@ff7X8_e`eK1
+R18
+32
+R48
+!i10b 1
+R53
+Z83 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/reg_N.vhd|
+Z84 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/reg_N.vhd|
+!i113 0
+R23
+R24
+Amixed
+R13
+R14
+DEx4 work 5 reg_n 0 22 8dk3z48EoGU@J8AJ`lDkW2
+!i122 29
+l40
+L29 24
+V^Q@DiO3_^IhmNAGo`gUmH2
+!s100 7QAjRERI<CPdTNCU>h1Fz1
+R18
+32
+R48
+!i10b 1
+R53
+R83
+R84
+!i113 0
+R23
+R24
+Eregfile
+R11
+R32
+R13
+R14
+!i122 30
+R2
+Z85 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/regFile.vhd
+Z86 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/regFile.vhd
+l0
+R82
+VE86R2CWO];:U2m0Q1ZnA91
+!s100 L:DAJNYf0POm<D;BPL5oM2
+R18
+32
+R48
+!i10b 1
+R53
+Z87 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/regFile.vhd|
+Z88 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/regFile.vhd|
+!i113 0
+R23
+R24
+Astructural
+R32
+R13
+R14
+DEx4 work 7 regfile 0 22 E86R2CWO];:U2m0Q1ZnA91
+!i122 30
+l64
+L32 71
+V@8M1K=>VXNeUbbizSR8Qz2
+!s100 ZgeD92JF:@k[]hjnYn9jG2
+R18
+32
+R48
+!i10b 1
+R53
+R87
+R88
+!i113 0
+R23
+R24
+Eripple_carry_adder
+R11
+R12
+R13
+R14
+!i122 31
+R2
+8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ripple_carry_adder.vhd
+F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ripple_carry_adder.vhd
+l0
+R17
+VR;deG:XB2B=U>Shb4UYa]0
+!s100 zjiD8Sgh2d^d9C;YQn3bN0
+R18
+32
+Z89 !s110 1741751221
+!i10b 1
+R53
+!s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ripple_carry_adder.vhd|
+!s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/ripple_carry_adder.vhd|
+!i113 0
+R23
+R24
+Estructural_full_adder
+R11
+R12
+R13
+R14
+!i122 32
+R2
+Z90 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/structural_full_adder.vhd
+Z91 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/structural_full_adder.vhd
+l0
+R17
+V54jAg[YPdPJmhO]a=XMbi3
+!s100 K?__X=:HY`nTN6K64`in?0
+R18
+32
+R89
+!i10b 1
+Z92 !s108 1741751221.000000
+Z93 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/structural_full_adder.vhd|
+Z94 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/structural_full_adder.vhd|
+!i113 0
+R23
+R24
+Astructure
+R12
+R13
+R14
+DEx4 work 21 structural_full_adder 0 22 54jAg[YPdPJmhO]a=XMbi3
+!i122 32
+l64
+L30 79
+VWN5S]FH:AZK01]AzXCeGG2
+!s100 XaCEgI=PJ4[5oUo7oCfkD2
+R18
+32
+R89
+!i10b 1
+R92
+R93
+R94
+!i113 0
+R23
+R24
+Etb_barrelshifter
+Z95 w1741751783
+R13
+R14
+!i122 39
+R2
+Z96 8/home/ecortese/cpre381/project1/project1/proj/src/TopLevel/tb_barrelShifter.vhd
+Z97 F/home/ecortese/cpre381/project1/project1/proj/src/TopLevel/tb_barrelShifter.vhd
+l0
+L4 1
+V<6m?niHR3ZVE5`KP1X61D0
+!s100 P^dM]L^J]DQ]:R2E?HScf0
+R18
+32
+Z98 !s110 1741751798
+!i10b 1
+Z99 !s108 1741751798.000000
+Z100 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/proj/src/TopLevel/tb_barrelShifter.vhd|
+Z101 !s107 /home/ecortese/cpre381/project1/project1/proj/src/TopLevel/tb_barrelShifter.vhd|
+!i113 0
+R23
+R24
+Abehavior
+R13
+R14
+DEx4 work 16 tb_barrelshifter 0 22 <6m?niHR3ZVE5`KP1X61D0
+!i122 39
+l28
+L8 57
+Vl[2<8FC6[Lj0<A5Dj7U362
+!s100 9T3TgJ_c0X963o1E2LS5G3
+R18
+32
+R98
+!i10b 1
+R99
+R100
+R101
+!i113 0
+R23
+R24
+Etb_myfirstmipsdatapath
+R11
+R32
+R12
+R13
+R14
+!i122 33
+R2
+Z102 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/tb_MyFirstMIPSDatapath.vhd
+Z103 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/tb_MyFirstMIPSDatapath.vhd
+l0
+R82
+VUD[oD_URB9j9gbbNzLC[I3
+!s100 z5hQBFT1WE=USlJ:5:@YS3
+R18
+32
+R89
+!i10b 1
+R92
+Z104 !s90 -reportprogress|300|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/tb_MyFirstMIPSDatapath.vhd|
+Z105 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/tb_MyFirstMIPSDatapath.vhd|
+!i113 0
+R23
+R24
+Abehavior
+R32
+R12
+R13
+R14
+DEx4 work 22 tb_myfirstmipsdatapath 0 22 UD[oD_URB9j9gbbNzLC[I3
+!i122 33
+l51
+L25 312
+VaJ^61^mS1Kg7UBK;W38l=2
+!s100 enK@Zd1[W3Oz>R?34Uf=A2
+R18
+32
+R89
+!i10b 1
+R92
+R104
+R105
+!i113 0
+R23
+R24
+Exorg2
+R11
+R13
+R14
+!i122 34
+R2
+Z106 8/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/xorg2.vhd
+Z107 F/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/xorg2.vhd
+l0
+R27
+V;hb`C0MKik;h36`3`SzM60
+!s100 [hI[mXFH4_j16U;>U1Lfn2
+R18
+32
+R89
+!i10b 1
+R92
+Z108 !s90 -reportprogress|30|-work|work|/home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/xorg2.vhd|
+Z109 !s107 /home/ecortese/cpre381/project1/project1/Gracie_Lab2/Lab2_submit/MyFirstMIPSDatapath/xorg2.vhd|
+!i113 0
+R23
+R24
+Adataflow
+R13
+R14
+DEx4 work 5 xorg2 0 22 ;hb`C0MKik;h36`3`SzM60
+!i122 34
+l32
+R30
+VbmLohbkYjJQ`?EHUY>LoL1
+!s100 Z6[FAPS4fBLB`F?OO<AY72
+R18
+32
+R89
+!i10b 1
+R92
+R108
+R109
+!i113 0
+R23
+R24
