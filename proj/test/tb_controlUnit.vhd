@@ -43,7 +43,10 @@ architecture behavior of tb_controlUnit is
          o_Branch       : out std_logic;
          o_Halt         : out std_logic;
          o_ShiftVar     : out std_logic;
-         o_Shift        : out std_logic);
+         o_Shift        : out std_logic;
+         o_Signed       : out std_logic;
+         o_lb           : out std_logic;
+         o_lh           : out std_logic);
   end component;
 
   -- signals
@@ -66,6 +69,9 @@ architecture behavior of tb_controlUnit is
   signal s_o_Halt         : std_logic;
   signal s_o_ShiftVar     : std_logic;
   signal s_o_Shift        : std_logic;
+  signal s_o_Signed       : std_logic;
+  signal s_o_lb           : std_logic;
+  signal s_o_lh           : std_logic;
 
 begin
 
@@ -87,7 +93,10 @@ begin
            o_Branch      => s_o_Branch,
            o_Halt        => s_o_Halt,
            o_Shift       => s_o_Shift,
-           o_ShiftVar    => s_o_ShiftVar);
+           o_ShiftVar    => s_o_ShiftVar,
+           o_Signed      => s_o_Signed,
+           o_lb          => s_o_lb,
+           o_lh          => s_o_lh);
 
   -- This process sets the clock value (low for gCLK_HPER, then high
   -- for gCLK_HPER). Absent a "wait" command, processes restart 
@@ -122,7 +131,7 @@ begin
     report "incorrect add RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect add RegDst" severity error;
-    assert(s_o_Overflow   '1')
+    assert(s_o_Overflow = '1')
     report "incorrect add Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect add ExtImm" severity error;
@@ -140,6 +149,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 2: addu
     s_i_opcode <= "000000";
@@ -159,7 +174,7 @@ begin
     report "incorrect addu RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect addu RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow = '0')
     report "incorrect addu Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect addu ExtImm" severity error;
@@ -177,6 +192,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 3: and
     s_i_opcode <= "000000";
@@ -196,7 +217,7 @@ begin
     report "incorrect and RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect and RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect and Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect and ExtImm" severity error;
@@ -214,6 +235,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 4: nor
     s_i_opcode <= "000000";
@@ -233,7 +260,7 @@ begin
     report "incorrect nor RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect nor RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect nor Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect nor ExtImm" severity error;
@@ -251,6 +278,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 5: xor
     s_i_opcode <= "000000";
@@ -270,7 +303,7 @@ begin
     report "incorrect xor RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect xor RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect xor Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect xor ExtImm" severity error;
@@ -288,6 +321,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 6: or
     s_i_opcode <= "000000";
@@ -307,7 +346,7 @@ begin
     report "incorrect or RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect or RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect or Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect or ExtImm" severity error;
@@ -325,6 +364,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 7: slt
     s_i_opcode <= "000000";
@@ -344,7 +389,7 @@ begin
     report "incorrect slt RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect slt RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect slt Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect slt ExtImm" severity error;
@@ -362,6 +407,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 8: sll
     s_i_opcode <= "000000";
@@ -381,7 +432,7 @@ begin
     report "incorrect sll RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect sll RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect sll Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect sll ExtImm" severity error;
@@ -399,6 +450,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 9: srl
     s_i_opcode <= "000000";
@@ -418,7 +475,7 @@ begin
     report "incorrect srl RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect srl RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect srl Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect srl ExtImm" severity error;
@@ -436,6 +493,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 10: sra
     s_i_opcode <= "000000";
@@ -455,7 +518,7 @@ begin
     report "incorrect sra RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect sra RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect sra Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect sra ExtImm" severity error;
@@ -473,6 +536,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 12: sub
     s_i_opcode <= "000000";
@@ -492,7 +561,7 @@ begin
     report "incorrect sub RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect sub RegDst" severity error;
-    assert(s_o_Overflow   '1')
+    assert(s_o_Overflow =  '1')
     report "incorrect sub Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect sub ExtImm" severity error;
@@ -510,6 +579,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 13: subu
     s_i_opcode <= "000000";
@@ -529,7 +604,7 @@ begin
     report "incorrect subu RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect subu RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect subu Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect subu ExtImm" severity error;
@@ -547,6 +622,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 14: jr
     s_i_opcode <= "000000";
@@ -566,7 +647,7 @@ begin
     report "incorrect jr RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect jr RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect jr Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect jr ExtImm" severity error;
@@ -584,6 +665,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 15: sllv
     s_i_opcode <= "000000";
@@ -603,7 +690,7 @@ begin
     report "incorrect sllv RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect sllv RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect sllv Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect sllv ExtImm" severity error;
@@ -621,6 +708,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '1')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 16: srlv
     s_i_opcode <= "000000";
@@ -640,7 +733,7 @@ begin
     report "incorrect srlv RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect srlv RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect srlv Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect srlv ExtImm" severity error;
@@ -658,6 +751,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '1')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 17: srav
     s_i_opcode <= "000000";
@@ -677,7 +776,7 @@ begin
     report "incorrect srav RegWrite" severity error;
     assert(s_o_RegDst = '1')
     report "incorrect srav RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect srav Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect srav ExtImm" severity error;
@@ -695,6 +794,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '1')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 18: addi
     s_i_opcode <= "001000";
@@ -714,7 +819,7 @@ begin
     report "incorrect addi RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect addi RegDst" severity error;
-    assert(s_o_Overflow   '1')
+    assert(s_o_Overflow =  '1')
     report "incorrect addi Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect addi ExtImm" severity error;
@@ -732,6 +837,12 @@ begin
     report "incorrect add Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect add ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 19: addiu
     s_i_opcode <= "001001";
@@ -751,7 +862,7 @@ begin
     report "incorrect addiu RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect addiu RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect addiu Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect addiu ExtImm" severity error;
@@ -769,6 +880,12 @@ begin
     report "incorrect addiu Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect addiu ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 20: andi
     s_i_opcode <= "001100";
@@ -788,7 +905,7 @@ begin
     report "incorrect andi RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect andi RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect andi Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect andi ExtImm" severity error;
@@ -806,6 +923,12 @@ begin
     report "incorrect andi Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect andi ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 21: lui
     s_i_opcode <= "001111";
@@ -825,7 +948,7 @@ begin
     report "incorrect lui RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect lui RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect lui Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect lui ExtImm" severity error;
@@ -843,6 +966,12 @@ begin
     report "incorrect lui Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect lui ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 22: lw
     s_i_opcode <= "100011";
@@ -862,7 +991,7 @@ begin
     report "incorrect lw RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect lw RegDst" severity error;
-    assert(s_o_Ovfl     = '0')
+    assert(s_o_Overflow    = '0')
     report "incorrect lw Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect lw ExtImm" severity error;
@@ -880,6 +1009,12 @@ begin
     report "incorrect lw Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect lw ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 23: xori
     s_i_opcode <= "001110";
@@ -899,7 +1034,7 @@ begin
     report "incorrect xori RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect xori RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect xori Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect xori ExtImm" severity error;
@@ -917,6 +1052,12 @@ begin
     report "incorrect xori Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect xori ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 24: ori
     s_i_opcode <= "001101";
@@ -936,7 +1077,7 @@ begin
     report "incorrect ori RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect ori RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect ori Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect ori ExtImm" severity error;
@@ -954,6 +1095,12 @@ begin
     report "incorrect ori Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect ori ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 25: slti
     s_i_opcode <= "001010";
@@ -973,7 +1120,7 @@ begin
     report "incorrect slti RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect slti RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect slti Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect slti ExtImm" severity error;
@@ -991,6 +1138,12 @@ begin
     report "incorrect slti Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect slti ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 26: sw
     s_i_opcode <= "101011";
@@ -1010,7 +1163,7 @@ begin
     report "incorrect sw RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect sw RegDst" severity error;
-    assert(s_o_Ovfl     = '0')
+    assert(s_o_Overflow   = '0')
     report "incorrect sw Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect sw ExtImm" severity error;
@@ -1028,6 +1181,12 @@ begin
     report "incorrect sw Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect sw ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 27: beq
     s_i_opcode <= "000100";
@@ -1035,7 +1194,7 @@ begin
     wait for cCLK_PER;
     assert(s_o_ALUControl = "1010")
     report "incorrect beq ALU Control" severity error;
-    assert(s_o_ALUSrc = '1')
+    assert(s_o_ALUSrc = '0')
     report "incorrect beq ALU Source" severity error;
     assert(s_o_MemtoReg = '0')
     report "incorrect beq MemtoReg" severity error;
@@ -1047,9 +1206,9 @@ begin
     report "incorrect beq RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect beq RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect beq Overflow" severity error;
-    assert(s_o_ExtImm = '0')
+    assert(s_o_ExtImm = '1')
     report "incorrect beq ExtImm" severity error;
     assert(s_o_JumpAndLink = '0')
     report "incorrect beq JumpAndLink" severity error;
@@ -1065,6 +1224,12 @@ begin
     report "incorrect beq Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect beq ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 28: bne
     s_i_opcode <= "000101";
@@ -1072,7 +1237,7 @@ begin
     wait for cCLK_PER;
     assert(s_o_ALUControl = "1011")
     report "incorrect bne ALU Control" severity error;
-    assert(s_o_ALUSrc = '1')
+    assert(s_o_ALUSrc = '0')
     report "incorrect bne ALU Source" severity error;
     assert(s_o_MemtoReg = '0')
     report "incorrect bne MemtoReg" severity error;
@@ -1084,9 +1249,9 @@ begin
     report "incorrect bne RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect bne RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect bne Overflow" severity error;
-    assert(s_o_ExtImm = '0')
+    assert(s_o_ExtImm = '1')
     report "incorrect bne ExtImm" severity error;
     assert(s_o_JumpAndLink = '0')
     report "incorrect bne JumpAndLink" severity error;
@@ -1102,6 +1267,12 @@ begin
     report "incorrect bne Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect bne ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 29: jump
     s_i_opcode <= "000010";
@@ -1121,7 +1292,7 @@ begin
     report "incorrect jump RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect jump RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect jump Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect jump ExtImm" severity error;
@@ -1139,6 +1310,12 @@ begin
     report "incorrect jump Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect jump ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 30: jal
     s_i_opcode <= "000011";
@@ -1158,7 +1335,7 @@ begin
     report "incorrect jal RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect jal RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect jal Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect jal ExtImm" severity error;
@@ -1176,6 +1353,12 @@ begin
     report "incorrect jal Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect jal ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 31: lb
     s_i_opcode <= "100000";
@@ -1195,7 +1378,7 @@ begin
     report "incorrect lb RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect lb RegDst" severity error;
-    assert(s_o_Overflow   '1')
+    assert(s_o_Overflow =  '0')
     report "incorrect lb Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect lb ExtImm" severity error;
@@ -1213,6 +1396,12 @@ begin
     report "incorrect lb Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect lb ShiftVar" severity error;
+    assert(s_o_Signed = '1')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '1')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 32: lh
     s_i_opcode <= "100001";
@@ -1232,7 +1421,7 @@ begin
     report "incorrect lh RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect lh RegDst" severity error;
-    assert(s_o_Overflow   '1')
+    assert(s_o_Overflow  = '0')
     report "incorrect lh Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect lh ExtImm" severity error;
@@ -1250,6 +1439,12 @@ begin
     report "incorrect lh Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect lh ShiftVar" severity error;
+    assert(s_o_Signed = '1')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '1')
+    report "incorrect add lh" severity error;
 
     -- Test Case 33: lbu
     s_i_opcode <= "100100";
@@ -1269,7 +1464,7 @@ begin
     report "incorrect lbu RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect lbu RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow =  '0')
     report "incorrect lbu Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect lbu ExtImm" severity error;
@@ -1287,6 +1482,12 @@ begin
     report "incorrect lbu Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect lbu ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '1')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
 
     -- Test Case 34: lhu
     s_i_opcode <= "100101";
@@ -1306,7 +1507,7 @@ begin
     report "incorrect lhu RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect lhu RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect lhu Overflow" severity error;
     assert(s_o_ExtImm = '1')
     report "incorrect lhu ExtImm" severity error;
@@ -1324,6 +1525,12 @@ begin
     report "incorrect lhu Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect lhu ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '1')
+    report "incorrect add lh" severity error;
 
     -- Test Case 35: halt
     s_i_opcode <= "010100";
@@ -1343,7 +1550,7 @@ begin
     report "incorrect halt RegWrite" severity error;
     assert(s_o_RegDst = '0')
     report "incorrect halt RegDst" severity error;
-    assert(s_o_Overflow   '0')
+    assert(s_o_Overflow  = '0')
     report "incorrect halt Overflow" severity error;
     assert(s_o_ExtImm = '0')
     report "incorrect halt ExtImm" severity error;
@@ -1361,6 +1568,12 @@ begin
     report "incorrect halt Shift" severity error;
     assert(s_o_ShiftVar = '0')
     report "incorrect halt ShiftVar" severity error;
+    assert(s_o_Signed = '0')
+    report "incorrect add Signed" severity error;
+    assert(s_o_lb = '0')
+    report "incorrect add lb" severity error;
+    assert(s_o_lh = '0')
+    report "incorrect add lh" severity error;
     
     wait;
   end process;
