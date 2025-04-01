@@ -1,1 +1,0 @@
-/usr/local/mentor/questasim/linux_x86_64/VisualizerRls/bin/viscom -nolock -quiet -jmem_size 20398368 work.tb_barrelshifter -quiet -auto_acc_if_foreign -work work +acc -allow_unnamed -o _opt1 -id 1-0050569b0751-67d105ab-69165-84fc +__design_bin_path+/home/ecortese/cpre381/project1/project1 +__betafsm

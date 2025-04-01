@@ -1,5 +1,0 @@
-COMMAND:
-    mem load -infile dmem.hex -format hex /tb_mysecondmipsdatapath/DUT/dmem/ram    
-    
-    
-    
