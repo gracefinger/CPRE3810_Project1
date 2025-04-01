@@ -36,8 +36,9 @@ innerCond:
 subu $s3, $s2, $t0 # s3 = size - 1 - i
 slt $t3, $t1, $s3 # t3 = j < size - 1 - i
 bne $t3, $0, loopBody
-# else, increment i and go to outerCond
+# else, increment i, reset j, and go to outerCond
 addiu $t0, $t0, 1 # i++
+addiu $t1, $0, 0 # j = 0
 
 outerCond:
 # if i < size - 1, jump to innerCond
