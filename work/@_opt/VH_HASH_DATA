@@ -1,0 +1,49 @@
+[N
+5
+1
+36 /home/gfinger/cpre3810/project1/work
+3
+8 behavior
+5
+10 DATA_WIDTH
+2
+19 tb_alusignaldecoder
+4
+9 gCLK_HPER
+]
+[G
+1
+2
+3
+1
+5
+0
+0
+32
+0
+0 0
+0
+0
+]
+[G
+1
+2
+3
+1
+4
+0
+0
+0
+0
+8 8
+-128
+-106
+-104
+0
+0
+0
+0
+0
+0
+0
+]
