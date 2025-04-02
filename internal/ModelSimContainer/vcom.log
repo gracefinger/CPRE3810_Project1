@@ -1,6 +1,6 @@
 QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
-Start time: 10:37:21 on Mar 27,2025
-vcom -2008 -work internal/ModelSimContainer/work proj/src/MIPS_types.vhd internal/testpy/tb.vhd proj/src/MIPS_types.vhd proj/src/TopLevel/PC.vhd proj/src/TopLevel/reg_N.vhd proj/src/TopLevel/ALUSignalDecoder.vhd proj/src/TopLevel/graciebarrelShifter.vhd proj/src/TopLevel/regFile.vhd proj/src/TopLevel/gracieFetch.vhd proj/src/TopLevel/controlUnit.vhd proj/src/TopLevel/branchLogic.vhd proj/src/TopLevel/MIPS_Processor.vhd proj/src/TopLevel/mem.vhd proj/src/TopLevel/fetchLogic.vhd proj/src/TopLevel/signExtender_N.vhd proj/src/TopLevel/ALU.vhd proj/src/TopLevel/mux2t1_N.vhd proj/src/TopLevel/subModules/invg_N.vhd proj/src/TopLevel/subModules/andg2.vhd proj/src/TopLevel/subModules/mux8t1_32.vhd proj/src/TopLevel/subModules/xorg2_N.vhd proj/src/TopLevel/subModules/norg2.vhd proj/src/TopLevel/subModules/mux32t1_32.vhd proj/src/TopLevel/subModules/zeroDetection.vhd proj/src/TopLevel/subModules/invg.vhd proj/src/TopLevel/subModules/addSubUnit.vhd proj/src/TopLevel/subModules/mux2t1.vhd proj/src/TopLevel/subModules/andg2_N.vhd proj/src/TopLevel/subModules/structural_full_adder.vhd proj/src/TopLevel/subModules/norg2_N.vhd proj/src/TopLevel/subModules/decoder5t32.vhd proj/src/TopLevel/subModules/dffg.vhd proj/src/TopLevel/subModules/org2.vhd proj/src/TopLevel/subModules/ones_comp.vhd proj/src/TopLevel/subModules/mux4t1_32.vhd proj/src/TopLevel/subModules/ripple_carry_adder.vhd proj/src/TopLevel/subModules/xorg2.vhd proj/src/TopLevel/subModules/org2_N.vhd 
+Start time: 13:33:01 on Apr 02,2025
+vcom -2008 -work internal/ModelSimContainer/work proj/src/MIPS_types.vhd internal/testpy/tb.vhd proj/src/MIPS_types.vhd proj/src/TopLevel/regFile.vhd proj/src/TopLevel/PC.vhd proj/src/TopLevel/mux2t1_N.vhd proj/src/TopLevel/fetchLogic.vhd proj/src/TopLevel/gracieFetch.vhd proj/src/TopLevel/MIPS_Processor.vhd proj/src/TopLevel/signExtender_N.vhd proj/src/TopLevel/graciebarrelShifter.vhd proj/src/TopLevel/controlUnit.vhd proj/src/TopLevel/ALU.vhd proj/src/TopLevel/branchLogic.vhd proj/src/TopLevel/mem.vhd proj/src/TopLevel/reg_N.vhd proj/src/TopLevel/ALUSignalDecoder.vhd proj/src/TopLevel/subModules/xorg2.vhd proj/src/TopLevel/subModules/addSubUnit.vhd proj/src/TopLevel/subModules/decoder5t32.vhd proj/src/TopLevel/subModules/mux2t1.vhd proj/src/TopLevel/subModules/ripple_carry_adder.vhd proj/src/TopLevel/subModules/xorg2_N.vhd proj/src/TopLevel/subModules/zeroDetection.vhd proj/src/TopLevel/subModules/mux8t1_32.vhd proj/src/TopLevel/subModules/invg_N.vhd proj/src/TopLevel/subModules/invg.vhd proj/src/TopLevel/subModules/mux32t1_32.vhd proj/src/TopLevel/subModules/andg2_N.vhd proj/src/TopLevel/subModules/norg2_N.vhd proj/src/TopLevel/subModules/dffg.vhd proj/src/TopLevel/subModules/org2.vhd proj/src/TopLevel/subModules/mux4t1_32.vhd proj/src/TopLevel/subModules/ones_comp.vhd proj/src/TopLevel/subModules/org2_N.vhd proj/src/TopLevel/subModules/norg2.vhd proj/src/TopLevel/subModules/andg2.vhd proj/src/TopLevel/subModules/structural_full_adder.vhd 
 -- Loading package STANDARD
 -- Loading package TEXTIO
 -- Loading package std_logic_1164
@@ -16,79 +16,79 @@ vcom -2008 -work internal/ModelSimContainer/work proj/src/MIPS_types.vhd interna
 ** Warning: proj/src/MIPS_types.vhd(32): (vcom-1615) Existing package body 'MIPS_types(body)' at line 32 will be overwritten.
 -- Compiling package body MIPS_types
 -- Loading package MIPS_types
+-- Loading package MIPS_types
+-- Compiling entity regFile
+-- Compiling architecture structural of regFile
 -- Compiling entity PC
 -- Compiling architecture mixed of PC
+-- Compiling entity mux2t1_N
+-- Compiling architecture structural of mux2t1_N
+-- Loading package std_logic_arith
+-- Loading package STD_LOGIC_UNSIGNED
+-- Compiling entity fetchLogic
+-- Compiling architecture structural of fetchLogic
+-- Compiling entity gracieFetch
+-- Compiling architecture structural of gracieFetch
+-- Compiling entity MIPS_Processor
+-- Compiling architecture structure of MIPS_Processor
+-- Compiling entity signExtender_N
+-- Compiling architecture mixed of signExtender_N
+-- Compiling entity graciebarrelShifter
+-- Compiling architecture structural of graciebarrelShifter
+-- Compiling entity controlUnit
+-- Compiling architecture behavioral of controlUnit
+-- Compiling entity ALU
+-- Compiling architecture structural of ALU
+-- Compiling entity branchLogic
+-- Compiling architecture behavioral of branchLogic
+-- Loading package NUMERIC_STD
+-- Compiling entity mem
+-- Compiling architecture rtl of mem
 -- Compiling entity reg_N
 -- Compiling architecture mixed of reg_N
 -- Compiling entity ALUSignalDecoder
 -- Compiling architecture dataflow of ALUSignalDecoder
--- Loading package MIPS_types
--- Compiling entity graciebarrelShifter
--- Compiling architecture structural of graciebarrelShifter
--- Compiling entity regFile
--- Compiling architecture structural of regFile
--- Loading package std_logic_arith
--- Loading package STD_LOGIC_UNSIGNED
--- Compiling entity gracieFetch
--- Compiling architecture structural of gracieFetch
--- Compiling entity controlUnit
--- Compiling architecture behavioral of controlUnit
--- Compiling entity branchLogic
--- Compiling architecture behavioral of branchLogic
--- Compiling entity MIPS_Processor
--- Compiling architecture structure of MIPS_Processor
--- Loading package NUMERIC_STD
--- Compiling entity mem
--- Compiling architecture rtl of mem
--- Compiling entity fetchLogic
--- Compiling architecture structural of fetchLogic
--- Compiling entity signExtender_N
--- Compiling architecture mixed of signExtender_N
--- Compiling entity ALU
--- Compiling architecture structural of ALU
--- Compiling entity mux2t1_N
--- Compiling architecture structural of mux2t1_N
--- Compiling entity invg_N
--- Compiling architecture mixed of invg_N
--- Compiling entity andg2
--- Compiling architecture dataflow of andg2
--- Compiling entity mux8t1_32
--- Compiling architecture dataflow of mux8t1_32
--- Compiling entity xorg2_N
--- Compiling architecture mixed of xorg2_N
--- Compiling entity norg2
--- Compiling architecture dataflow of norg2
--- Compiling entity mux32t1_32
--- Compiling architecture dataflow of mux32t1_32
--- Compiling entity zeroDetection
--- Compiling architecture structural of zeroDetection
--- Compiling entity invg
--- Compiling architecture dataflow of invg
+-- Compiling entity xorg2
+-- Compiling architecture dataflow of xorg2
 -- Compiling entity addSubUnit
 -- Compiling architecture structural of addSubUnit
--- Compiling entity mux2t1
--- Compiling architecture structure of mux2t1
--- Compiling entity andg2_N
--- Compiling architecture mixed of andg2_N
--- Compiling entity structural_full_adder
--- Compiling architecture structure of structural_full_adder
--- Compiling entity norg2_N
--- Compiling architecture mixed of norg2_N
 -- Compiling entity decoder5t32
 -- Compiling architecture dataflow of decoder5t32
+-- Compiling entity mux2t1
+-- Compiling architecture structure of mux2t1
+-- Compiling entity ripple_carry_adder
+-- Compiling architecture structure of ripple_carry_adder
+-- Compiling entity xorg2_N
+-- Compiling architecture mixed of xorg2_N
+-- Compiling entity zeroDetection
+-- Compiling architecture structural of zeroDetection
+-- Compiling entity mux8t1_32
+-- Compiling architecture dataflow of mux8t1_32
+-- Compiling entity invg_N
+-- Compiling architecture mixed of invg_N
+-- Compiling entity invg
+-- Compiling architecture dataflow of invg
+-- Compiling entity mux32t1_32
+-- Compiling architecture dataflow of mux32t1_32
+-- Compiling entity andg2_N
+-- Compiling architecture mixed of andg2_N
+-- Compiling entity norg2_N
+-- Compiling architecture mixed of norg2_N
 -- Compiling entity dffg
 -- Compiling architecture mixed of dffg
 -- Compiling entity org2
 -- Compiling architecture dataflow of org2
--- Compiling entity ones_comp
--- Compiling architecture structural of ones_comp
 -- Compiling entity mux4t1_32
 -- Compiling architecture dataflow of mux4t1_32
--- Compiling entity ripple_carry_adder
--- Compiling architecture structure of ripple_carry_adder
--- Compiling entity xorg2
--- Compiling architecture dataflow of xorg2
+-- Compiling entity ones_comp
+-- Compiling architecture structural of ones_comp
 -- Compiling entity org2_N
 -- Compiling architecture mixed of org2_N
-End time: 10:37:21 on Mar 27,2025, Elapsed time: 0:00:00
+-- Compiling entity norg2
+-- Compiling architecture dataflow of norg2
+-- Compiling entity andg2
+-- Compiling architecture dataflow of andg2
+-- Compiling entity structural_full_adder
+-- Compiling architecture structure of structural_full_adder
+End time: 13:33:02 on Apr 02,2025, Elapsed time: 0:00:01
 Errors: 0, Warnings: 2
