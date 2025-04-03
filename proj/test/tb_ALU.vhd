@@ -44,7 +44,7 @@ architecture behavior of tb_ALU is
          i_default      : in std_logic;
          i_shamt        : in std_logic_vector(4 downto 0);
          i_overflow     : in std_logic;
-         o_branch       : out std_logic;
+         o_branchFlag       : out std_logic;
          o_output       : out std_logic_vector(31 downto 0);
          o_overflowOut  : out std_logic);
   end component;
@@ -75,7 +75,7 @@ architecture behavior of tb_ALU is
 
 begin
 
-  DUT: ALU 
+  Test: ALU
   port map(i_inputA     => s_i_inputA,
            i_inputB     => s_i_inputB,
            i_and        => s_i_and,
@@ -94,7 +94,7 @@ begin
            i_default    => s_i_default,
            i_shamt      => s_i_shamt,
            i_overflow   => s_i_overflow,
-           o_branch     => s_o_branch,
+           o_branchFlag     => s_o_branch,
            o_output     => s_o_output,
            o_overflowOut=> s_o_overflowOut);
 

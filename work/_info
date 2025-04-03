@@ -1,0 +1,1985 @@
+m255
+K4
+z2
+!s12c _opt2
+Z0 !s99 nomlopt
+!s12c _opt1
+R0
+!s12c _opt
+R0
+!s11e vcom 2024.2 2024.05, May 20 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z1 d/home/gfinger/cpre3810/project1
+T_opt
+!s110 1743611332
+VJWcT?C@FT]eHeRbiTR=Kg3
+04 19 8 work tb_alusignaldecoder behavior 1
+=1-7486e2289dba-67ed65c4-13819-2124
+R0
+Z2 !s12f OEM100
+Z3 !s12b OEM100
+Z4 !s124 OEM100
+Z5 !s135 nogc
+Z6 o-quiet -auto_acc_if_foreign -work work +acc
+Z7 tCvgOpt 0
+n@_opt
+Z8 OL;O;2024.2;79
+R1
+T_opt1
+!s110 1743612845
+V^kk[XPd;KAfL^0gh_4KVG3
+04 14 8 work tb_branchlogic behavior 1
+=1-7486e2289dba-67ed6bad-25edc-2539
+R0
+R2
+R3
+R4
+R5
+R6
+R7
+n@_opt1
+R8
+R1
+T_opt2
+!s110 1743615166
+VG9gX9U4S8UibH5Uzhz[A_2
+04 6 8 work tb_alu behavior 1
+=1-7486e2289dba-67ed74bd-d64a4-332b
+R0
+R2
+R3
+R4
+R5
+R6
+R7
+n@_opt2
+R8
+Eaddsubunit
+Z9 w1743089732
+Z10 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z11 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 39
+R1
+Z12 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/addSubUnit.vhd
+Z13 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/addSubUnit.vhd
+l0
+L4 1
+Vhi><4mdOQME68NCmZN<;S3
+!s100 :hJ4:a0FdiJ5o^zk6CY@f2
+Z14 OL;C;2024.2;79
+33
+Z15 !s110 1743615028
+!i10b 1
+Z16 !s108 1743615028.000000
+Z17 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/addSubUnit.vhd|
+Z18 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/addSubUnit.vhd|
+!i113 0
+Z19 o-work work
+Z20 tExplicit 1 NoCoverage 1 CvgOpt 0
+Astructural
+R10
+R11
+DEx4 work 10 addsubunit 0 22 hi><4mdOQME68NCmZN<;S3
+!i122 39
+l43
+L13 61
+VhhdeAKDLJf3Q6kn9?jC_A1
+!s100 hB57jM?Z7lUYlU>3ZCVS<3
+R14
+33
+R15
+!i10b 1
+R16
+R17
+R18
+!i113 0
+R19
+R20
+Ealu
+R9
+R10
+R11
+!i122 73
+R1
+Z21 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd
+Z22 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd
+l0
+L15 1
+V@OTYfcJ093b4RC1@H2iD@3
+!s100 Jfd0SSnXU[a:O4_nUhZ1n0
+R14
+33
+Z23 !s110 1743615153
+!i10b 1
+Z24 !s108 1743615153.000000
+Z25 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd|
+Z26 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALU.vhd|
+!i113 0
+R19
+R20
+Astructural
+R10
+R11
+DEx4 work 3 alu 0 22 @OTYfcJ093b4RC1@H2iD@3
+!i122 73
+l160
+L41 279
+Vk[AbZZ`Nee=O9hB3ZW^:I0
+!s100 Xb<OLIGmi<VWkeROEW[cL1
+R14
+33
+R23
+!i10b 1
+R24
+R25
+R26
+!i113 0
+R19
+R20
+Ealusignaldecoder
+R9
+R10
+R11
+!i122 9
+R1
+Z27 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/ALUSignalDecoder.vhd
+Z28 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/ALUSignalDecoder.vhd
+l0
+Z29 L18 1
+V0M<goAOBI:JGk0debPZVk3
+!s100 Mko@zR`hnbYT@RZT^cmRF0
+R14
+33
+Z30 !s110 1743615016
+!i10b 1
+Z31 !s108 1743615016.000000
+Z32 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/ALUSignalDecoder.vhd|
+Z33 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/ALUSignalDecoder.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R10
+R11
+DEx4 work 16 alusignaldecoder 0 22 0M<goAOBI:JGk0debPZVk3
+!i122 9
+l39
+L38 19
+VS^R235Lk]RE;kC4MI5Pi^0
+!s100 JTA`ZXo3:nG6oR?HS4f=H0
+R14
+33
+R30
+!i10b 1
+R31
+R32
+R33
+!i113 0
+R19
+R20
+Eandg2
+Z34 w1742402716
+R10
+R11
+!i122 40
+R1
+Z35 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/andg2.vhd
+Z36 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/andg2.vhd
+l0
+Z37 L23 1
+VzJ2OoPJ=<ja2?Y;OcjQk;3
+!s100 YT?bGzEmcFo:DlnoC^B4_0
+R14
+33
+R15
+!i10b 1
+R16
+Z38 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/andg2.vhd|
+Z39 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/andg2.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R10
+R11
+DEx4 work 5 andg2 0 22 zJ2OoPJ=<ja2?Y;OcjQk;3
+!i122 40
+l32
+Z40 L31 6
+V3oa1[>iDZj;2zVo:oz1>e2
+!s100 I`@Z@UBObS]<7m8bPgKUS1
+R14
+33
+R15
+!i10b 1
+R16
+R38
+R39
+!i113 0
+R19
+R20
+Eandg2_n
+R9
+R10
+R11
+!i122 41
+R1
+Z41 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/andg2_N.vhd
+Z42 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/andg2_N.vhd
+l0
+L4 1
+VXRk23>3j86RaXNi=NCzZz0
+!s100 Z1Hm>NZJj`3jlA5VmRIj70
+R14
+33
+R15
+!i10b 1
+R16
+Z43 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/andg2_N.vhd|
+Z44 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/andg2_N.vhd|
+!i113 0
+R19
+R20
+Amixed
+R10
+R11
+DEx4 work 7 andg2_n 0 22 XRk23>3j86RaXNi=NCzZz0
+!i122 41
+l19
+Z45 L12 16
+V:]cIReDVHQGBFLjQ[]Ke`0
+!s100 aJh@LTd`E4feN<nc[a3eE1
+R14
+33
+R15
+!i10b 1
+R16
+R43
+R44
+!i113 0
+R19
+R20
+Ebranchlogic
+R9
+R10
+R11
+!i122 10
+R1
+Z46 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/branchLogic.vhd
+Z47 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/branchLogic.vhd
+l0
+L4 1
+VY3Vl5RHXL8colX[o05<613
+!s100 3UHYmfO1YgD@<;0HBQT>[1
+R14
+33
+R30
+!i10b 1
+R31
+Z48 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/branchLogic.vhd|
+Z49 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/branchLogic.vhd|
+!i113 0
+R19
+R20
+Abehavioral
+R10
+R11
+DEx4 work 11 branchlogic 0 22 Y3Vl5RHXL8colX[o05<613
+!i122 10
+l21
+L12 18
+VGZlO[Yfg0OeA]:j?``2UZ3
+!s100 chVj]ab>o;WPb<cL22z4I0
+R14
+33
+R30
+!i10b 1
+R31
+R48
+R49
+!i113 0
+R19
+R20
+Econtrolunit
+Z50 w1743561593
+R10
+R11
+!i122 11
+R1
+Z51 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd
+Z52 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd
+l0
+Z53 L20 1
+VAG72D]Fi0jm1<>4KTaQUe0
+!s100 A5Whd[U1ENzblhIJnjcUZ2
+R14
+33
+R30
+!i10b 1
+R31
+Z54 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd|
+Z55 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/controlUnit.vhd|
+!i113 0
+R19
+R20
+Abehavioral
+R10
+R11
+DEx4 work 11 controlunit 0 22 AG72D]Fi0jm1<>4KTaQUe0
+!i122 11
+l46
+L44 767
+VocZzYBOP0;_gR]kVH^E7Q0
+!s100 A;_HTFaB=f`icbD0h;4m60
+R14
+33
+R30
+!i10b 1
+R31
+R54
+R55
+!i113 0
+R19
+R20
+Edecoder5t32
+R34
+R10
+R11
+!i122 42
+R1
+Z56 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/decoder5t32.vhd
+Z57 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/decoder5t32.vhd
+l0
+Z58 L19 1
+Vf^Gl9^PL=@iS9nG1aWQgb0
+!s100 C0PE^8B;=A`T?C<<c>60V0
+R14
+33
+R15
+!i10b 1
+R16
+Z59 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/decoder5t32.vhd|
+Z60 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/decoder5t32.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R10
+R11
+DEx4 work 11 decoder5t32 0 22 f^Gl9^PL=@iS9nG1aWQgb0
+!i122 42
+l26
+L25 39
+VB@@@U[zYj]_GiC4XOO_i[0
+!s100 ?f1f::HKmEFRGI6iKSATT1
+R14
+33
+R15
+!i10b 1
+R16
+R59
+R60
+!i113 0
+R19
+R20
+Edffg
+R34
+R10
+R11
+!i122 43
+R1
+Z61 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/dffg.vhd
+Z62 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/dffg.vhd
+l0
+R37
+VH7[7fQclb0RF5ljXe<KKY0
+!s100 T4gcXQGMCgKJbn8XhBM;b0
+R14
+33
+R15
+!i10b 1
+R16
+Z63 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/dffg.vhd|
+Z64 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/dffg.vhd|
+!i113 0
+R19
+R20
+Amixed
+R10
+R11
+DEx4 work 4 dffg 0 22 H7[7fQclb0RF5ljXe<KKY0
+!i122 43
+l37
+L33 29
+VM>A>L<U`E78`0<h>bR]Yh3
+!s100 iOdlTUid@@]UimFK_53^C1
+R14
+33
+R15
+!i10b 1
+R16
+R63
+R64
+!i113 0
+R19
+R20
+Efetchlogic
+R9
+Z65 DPx4 ieee 18 std_logic_unsigned 0 22 ;eZjO2D4ZDz<]0>8AL<ne1
+Z66 DPx4 ieee 15 std_logic_arith 0 22 [G314=:2zXJ`VORJe1J@Z1
+R10
+R11
+!i122 12
+R1
+Z67 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd
+Z68 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd
+l0
+R58
+V^ziX8Z;N4QKaTP?hGdZj:3
+!s100 `QhZi6l_eAWWnz;F8QQDf0
+R14
+33
+R30
+!i10b 1
+R31
+Z69 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd|
+Z70 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/fetchLogic.vhd|
+!i113 0
+R19
+R20
+Astructural
+R65
+R66
+R10
+R11
+DEx4 work 10 fetchlogic 0 22 ^ziX8Z;N4QKaTP?hGdZj:3
+!i122 12
+l81
+L33 113
+VdA7dAL6FC:IP;=k6S=XY81
+!s100 D3j8CQ[QQOEFi^3X9h4OD1
+R14
+33
+R30
+!i10b 1
+R31
+R69
+R70
+!i113 0
+R19
+R20
+Egraciebarrelshifter
+R9
+Z71 DPx4 work 10 mips_types 0 22 25dOWUEXf0=GY0o:gG^hU0
+R10
+R11
+!i122 13
+R1
+Z72 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/graciebarrelShifter.vhd
+Z73 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/graciebarrelShifter.vhd
+l0
+R58
+VkCTWagEKiAjd6]d_OQX:Q2
+!s100 N^oJcD]anaX@>]3b@kAZg1
+R14
+33
+R30
+!i10b 1
+R31
+Z74 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/graciebarrelShifter.vhd|
+Z75 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/graciebarrelShifter.vhd|
+!i113 0
+R19
+R20
+Astructural
+R71
+R10
+R11
+DEx4 work 19 graciebarrelshifter 0 22 kCTWagEKiAjd6]d_OQX:Q2
+!i122 13
+l46
+L27 283
+Vkd][F2L1a6R;__FoWLn7F2
+!s100 C5N?BNKl`[lEde?5zHC;W3
+R14
+33
+R30
+!i10b 1
+R31
+R74
+R75
+!i113 0
+R19
+R20
+Egraciefetch
+R9
+R65
+R66
+R10
+R11
+!i122 20
+R1
+Z76 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/gracieFetch.vhd
+Z77 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/gracieFetch.vhd
+l0
+R53
+VhB>TBOR^7F[MC78mSICEC3
+!s100 7<<fhzSTQiAOlVnBDfbJc3
+R14
+33
+R30
+!i10b 1
+R31
+Z78 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/gracieFetch.vhd|
+Z79 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/gracieFetch.vhd|
+!i113 0
+R19
+R20
+Astructural
+R65
+R66
+R10
+R11
+DEx4 work 11 graciefetch 0 22 hB>TBOR^7F[MC78mSICEC3
+!i122 20
+l63
+L34 76
+VCD6PzfDb_L=801=PWGOmh3
+!s100 a[hb_Gc=Nja`6YXNMdgEd3
+R14
+33
+R30
+!i10b 1
+R31
+R78
+R79
+!i113 0
+R19
+R20
+Einvg
+R34
+R10
+R11
+!i122 54
+R1
+Z80 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/invg.vhd
+Z81 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/invg.vhd
+l0
+R37
+VzJhOLc0g_4RfSF]IXa;:73
+!s100 _XK?_^5z0Rm1<k12?;5R?2
+R14
+33
+R15
+!i10b 1
+R16
+Z82 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/invg.vhd|
+Z83 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/invg.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R10
+R11
+DEx4 work 4 invg 0 22 zJhOLc0g_4RfSF]IXa;:73
+!i122 54
+l31
+L30 6
+VT@AA60h>IXVJ?D^`RRiZk1
+!s100 bk7I76o8e1LURdoZEQb8H0
+R14
+33
+R15
+!i10b 1
+R16
+R82
+R83
+!i113 0
+R19
+R20
+Einvg_n
+R9
+R10
+R11
+!i122 55
+R1
+Z84 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/invg_N.vhd
+Z85 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/invg_N.vhd
+l0
+L4 1
+VE1_Tfe7VZIXdNJSMI4KFZ1
+!s100 XGV`=6dIBAP[5aMLm_g=U3
+R14
+33
+R15
+!i10b 1
+R16
+Z86 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/invg_N.vhd|
+Z87 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/invg_N.vhd|
+!i113 0
+R19
+R20
+Amixed
+R10
+R11
+DEx4 work 6 invg_n 0 22 E1_Tfe7VZIXdNJSMI4KFZ1
+!i122 55
+l17
+L11 14
+VAWz;Dii5PkN`c]fYL8^G@2
+!s100 :gD`Tfo?hAjF6Ql9Czm_o1
+R14
+33
+R15
+!i10b 1
+R16
+R86
+R87
+!i113 0
+R19
+R20
+Emem
+Z88 w1740676200
+Z89 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+R10
+R11
+!i122 21
+R1
+Z90 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd
+Z91 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd
+l0
+L8 1
+VQ_Y953^@mg4h;HoXAPe2d2
+!s100 fRlcaiTJZJ1H;nZh;8=LI3
+R14
+33
+R30
+!i10b 1
+R31
+Z92 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd|
+Z93 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/mem.vhd|
+!i113 0
+R19
+R20
+Artl
+R89
+R10
+R11
+DEx4 work 3 mem 0 22 Q_Y953^@mg4h;HoXAPe2d2
+!i122 21
+l37
+L27 24
+VcdMDH_i8fEBbejOT7K`iC2
+!s100 OI8_3><BhDkT3l3n8`OXd3
+R14
+33
+R30
+!i10b 1
+R31
+R92
+R93
+!i113 0
+R19
+R20
+Emips_processor
+R9
+R71
+R10
+R11
+!i122 14
+R1
+Z94 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd
+Z95 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd
+l0
+R37
+VcOjB4z7<ChQMXeaJ=c@Jh2
+!s100 H[0875z5OZm2QnkRY7o5_2
+R14
+33
+R30
+!i10b 1
+R31
+Z96 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd|
+Z97 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/MIPS_Processor.vhd|
+!i113 0
+R19
+R20
+Astructure
+R71
+R10
+R11
+DEx4 work 14 mips_processor 0 22 cOjB4z7<ChQMXeaJ=c@Jh2
+!i122 14
+l292
+L35 485
+VOMdh1MD6n2KCY?S@[WW]=1
+!s100 >2`l<TBIfE0^YlPHT8U9k3
+R14
+33
+R30
+!i10b 1
+R31
+R96
+R97
+!i113 0
+R19
+R20
+Pmips_types
+R10
+R11
+!i122 0
+R34
+R1
+Z98 8/home/gfinger/cpre3810/project1/proj/src/MIPS_types.vhd
+Z99 F/home/gfinger/cpre3810/project1/proj/src/MIPS_types.vhd
+l0
+L15 16
+V25dOWUEXf0=GY0o:gG^hU0
+!s100 0R_cfKP_U4Vi8N5TCD9091
+R14
+32
+Z100 !s110 1743611314
+!i10b 1
+Z101 !s108 1743611314.000000
+Z102 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/MIPS_types.vhd|
+Z103 !s107 /home/gfinger/cpre3810/project1/proj/src/MIPS_types.vhd|
+!i113 0
+R19
+Z104 tExplicit 1 CvgOpt 0
+Bbody
+R71
+R10
+R11
+!i122 0
+l0
+L32 3
+V0^6U3YVRXJfmU6A8Qi^LL3
+!s100 AE1LgfEig5MET0``5CNRC2
+R14
+32
+R100
+!i10b 1
+R101
+R102
+R103
+!i113 0
+R19
+R104
+Emux2t1
+R34
+R89
+R10
+R11
+!i122 59
+R1
+Z105 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux2t1.vhd
+Z106 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux2t1.vhd
+l0
+R37
+VMGdYlo3KHIlOBzPiA11?g1
+!s100 zT=e<N5oPndcjIQzlN0aU3
+R14
+33
+R15
+!i10b 1
+R16
+Z107 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux2t1.vhd|
+Z108 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux2t1.vhd|
+!i113 0
+R19
+R20
+Astructure
+R89
+R10
+R11
+DEx4 work 6 mux2t1 0 22 MGdYlo3KHIlOBzPiA11?g1
+!i122 59
+l62
+L33 52
+VindhnN=^M7ii3MdT^7zAV1
+!s100 >W4^:n12BfQ0Y]ND7enPR1
+R14
+33
+R15
+!i10b 1
+R16
+R107
+R108
+!i113 0
+R19
+R20
+Emux2t1_n
+R34
+R10
+R11
+!i122 15
+R1
+Z109 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/mux2t1_N.vhd
+Z110 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/mux2t1_N.vhd
+l0
+Z111 L21 1
+VDk6W_YlM7aaW[_dI]K4K>1
+!s100 BKZeKCAB2i6lge3>7TA3d3
+R14
+33
+R30
+!i10b 1
+R31
+Z112 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/mux2t1_N.vhd|
+Z113 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/mux2t1_N.vhd|
+!i113 0
+R19
+R20
+Astructural
+R10
+R11
+DEx4 work 8 mux2t1_n 0 22 Dk6W_YlM7aaW[_dI]K4K>1
+!i122 15
+l39
+L30 21
+VS;7^3=hDiT7zH78Vm1Xhk1
+!s100 W>5MMWO2LBg`K8[P>h>Ye1
+R14
+33
+R30
+!i10b 1
+R31
+R112
+R113
+!i113 0
+R19
+R20
+Emux32t1_32
+R34
+R71
+R89
+R10
+R11
+!i122 46
+R1
+Z114 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux32t1_32.vhd
+Z115 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux32t1_32.vhd
+l0
+L25 1
+VDH`G^FOLnTT`k3GWdb2Fd1
+!s100 _OMWJ?=h9:2WiG7g3n4QY1
+R14
+33
+R15
+!i10b 1
+R16
+Z116 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux32t1_32.vhd|
+Z117 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux32t1_32.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R71
+R89
+R10
+R11
+DEx4 work 10 mux32t1_32 0 22 DH`G^FOLnTT`k3GWdb2Fd1
+!i122 46
+l32
+R40
+VGO@Cne<XKDBA^fcAnacbJ0
+!s100 l35n><5=;nMfaCo=@DVc@0
+R14
+33
+R15
+!i10b 1
+R16
+R116
+R117
+!i113 0
+R19
+R20
+Emux4t1_32
+R9
+R89
+R10
+R11
+!i122 44
+R1
+Z118 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux4t1_32.vhd
+Z119 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux4t1_32.vhd
+l0
+R37
+V_MFE_eD2h[51RRZBFEV3c3
+!s100 5:8V]e5B_WTgbo8W2bBD>2
+R14
+33
+R15
+!i10b 1
+R16
+Z120 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux4t1_32.vhd|
+Z121 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux4t1_32.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R89
+R10
+R11
+DEx4 work 9 mux4t1_32 0 22 _MFE_eD2h[51RRZBFEV3c3
+!i122 44
+l33
+L32 11
+V_0W>W4R^U]zl2aNJd57fA2
+!s100 TAO01W8e8;d5nPc37mCmH3
+R14
+33
+R15
+!i10b 1
+R16
+R120
+R121
+!i113 0
+R19
+R20
+Emux8t1_32
+R9
+R89
+R10
+R11
+!i122 45
+R1
+Z122 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux8t1_32.vhd
+Z123 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux8t1_32.vhd
+l0
+R37
+Vd;D[c`B;@8]R^Bc];BQoA1
+!s100 :oge5gTJVXz`5cdY8akcc0
+R14
+33
+R15
+!i10b 1
+R16
+Z124 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux8t1_32.vhd|
+Z125 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/mux8t1_32.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R89
+R10
+R11
+DEx4 work 9 mux8t1_32 0 22 d;D[c`B;@8]R^Bc];BQoA1
+!i122 45
+l37
+L36 15
+VfT>a@8YLi8@24>@8O9YzY3
+!s100 FHFVc>WRYl@A4A5AkX@jX3
+R14
+33
+R15
+!i10b 1
+R16
+R124
+R125
+!i113 0
+R19
+R20
+Enorg2
+R9
+R10
+R11
+!i122 47
+R1
+Z126 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/norg2.vhd
+Z127 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/norg2.vhd
+l0
+R58
+V85@N`AIbdn^TZn_8C0jl]0
+!s100 OofH303<fQzgZd>icBQah2
+R14
+33
+R15
+!i10b 1
+R16
+Z128 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/norg2.vhd|
+Z129 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/norg2.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R10
+R11
+DEx4 work 5 norg2 0 22 85@N`AIbdn^TZn_8C0jl]0
+!i122 47
+l28
+L27 6
+V:i;ChDD4G_;:GA5BEn=UW0
+!s100 O:mR4o]ei08PiNP^hzS?a2
+R14
+33
+R15
+!i10b 1
+R16
+R128
+R129
+!i113 0
+R19
+R20
+Enorg2_n
+R9
+R10
+R11
+!i122 48
+R1
+Z130 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/norg2_N.vhd
+Z131 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/norg2_N.vhd
+l0
+L4 1
+VR1]:c3GXm_=>Y=hbCDkhg1
+!s100 d;GFIkmWj_I<7zXV2[jD63
+R14
+33
+R15
+!i10b 1
+R16
+Z132 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/norg2_N.vhd|
+Z133 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/norg2_N.vhd|
+!i113 0
+R19
+R20
+Amixed
+R10
+R11
+DEx4 work 7 norg2_n 0 22 R1]:c3GXm_=>Y=hbCDkhg1
+!i122 48
+l19
+R45
+VDDz78:Dni6M[9Hoza39;21
+!s100 H5dKf84^oGi;f;>^fi5iI1
+R14
+33
+R15
+!i10b 1
+R16
+R132
+R133
+!i113 0
+R19
+R20
+Eones_comp
+R34
+R10
+R11
+!i122 56
+R1
+Z134 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/ones_comp.vhd
+Z135 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/ones_comp.vhd
+l0
+R58
+VPQ3H^jaVJ?JIRBYBZUk<62
+!s100 [j_@?HF;ehe99JRm][2SK2
+R14
+33
+R15
+!i10b 1
+R16
+Z136 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/ones_comp.vhd|
+Z137 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/ones_comp.vhd|
+!i113 0
+R19
+R20
+Astructural
+R10
+R11
+DEx4 work 9 ones_comp 0 22 PQ3H^jaVJ?JIRBYBZUk<62
+!i122 56
+l32
+L25 17
+VKL_[OgXI5S]z7_KHC1S`G1
+!s100 ;U1Dl:PQ:_d2[PPMF`zE^3
+R14
+33
+R15
+!i10b 1
+R16
+R136
+R137
+!i113 0
+R19
+R20
+Eorg2
+R34
+R10
+R11
+!i122 57
+R1
+Z138 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/org2.vhd
+Z139 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/org2.vhd
+l0
+R37
+V0FzB9ATDX9TV=M:n@=VB83
+!s100 bGQ1F9eW^Q17OoL9h4g7z2
+R14
+33
+R15
+!i10b 1
+R16
+Z140 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/org2.vhd|
+Z141 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/org2.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R10
+R11
+DEx4 work 4 org2 0 22 0FzB9ATDX9TV=M:n@=VB83
+!i122 57
+l32
+R40
+V0JC>N7cRXc=9bni@>dg7o3
+!s100 h5_AzR3TdRA0a_K=dQ>mI2
+R14
+33
+R15
+!i10b 1
+R16
+R140
+R141
+!i113 0
+R19
+R20
+Eorg2_n
+R9
+R10
+R11
+!i122 58
+R1
+Z142 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/org2_N.vhd
+Z143 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/org2_N.vhd
+l0
+L4 1
+V4OTfL3_]QHV8lJBSSU<a61
+!s100 ^]jk2>`d;5gE6FgI_:@9Q1
+R14
+33
+R15
+!i10b 1
+R16
+Z144 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/org2_N.vhd|
+Z145 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/org2_N.vhd|
+!i113 0
+R19
+R20
+Amixed
+R10
+R11
+DEx4 work 6 org2_n 0 22 4OTfL3_]QHV8lJBSSU<a61
+!i122 58
+l19
+R45
+VU1gb:Afl2RF?356_QLIjg3
+!s100 `I<z:I2OYC`L9z9<BM`IG2
+R14
+33
+R15
+!i10b 1
+R16
+R144
+R145
+!i113 0
+R19
+R20
+Epc
+R50
+R10
+R11
+!i122 16
+R1
+Z146 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/PC.vhd
+Z147 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/PC.vhd
+l0
+R53
+V];=XB5AgQ5NMD@dX3Q@4N3
+!s100 BOz9@:nb;WzI2mMb:8`<70
+R14
+33
+R30
+!i10b 1
+R31
+Z148 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/PC.vhd|
+Z149 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/PC.vhd|
+!i113 0
+R19
+R20
+Amixed
+R10
+R11
+DEx4 work 2 pc 0 22 ];=XB5AgQ5NMD@dX3Q@4N3
+!i122 16
+l32
+L28 28
+Vz;jYc5381C<DB@:=8j?XA0
+!s100 BoHcK8KGHbfEI]5XEO4SZ0
+R14
+33
+R30
+!i10b 1
+R31
+R148
+R149
+!i113 0
+R19
+R20
+Ereg_n
+R34
+R10
+R11
+!i122 17
+R1
+Z150 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd
+Z151 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd
+l0
+R53
+V?5RQYNXSgJR7Q20>N[9Hj1
+!s100 ;3]aF93QcG@ff7X8_e`eK1
+R14
+33
+R30
+!i10b 1
+R31
+Z152 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd|
+Z153 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/reg_N.vhd|
+!i113 0
+R19
+R20
+Amixed
+R10
+R11
+DEx4 work 5 reg_n 0 22 ?5RQYNXSgJR7Q20>N[9Hj1
+!i122 17
+l40
+L29 24
+VhP<jC9S^B]O@173ahVBZe3
+!s100 7QAjRERI<CPdTNCU>h1Fz1
+R14
+33
+R30
+!i10b 1
+R31
+R152
+R153
+!i113 0
+R19
+R20
+Eregfile
+R34
+R71
+R10
+R11
+!i122 18
+R1
+Z154 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd
+Z155 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd
+l0
+R111
+VHhN4jH2Hla_J?1A^zQ:QY1
+!s100 3MccHcXTF`?2:6oOFdB183
+R14
+33
+R30
+!i10b 1
+R31
+Z156 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd|
+Z157 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/regFile.vhd|
+!i113 0
+R19
+R20
+Astructural
+R71
+R10
+R11
+DEx4 work 7 regfile 0 22 HhN4jH2Hla_J?1A^zQ:QY1
+!i122 18
+l65
+L33 71
+VhWofMc7i^iKH099:S]UYi1
+!s100 BaaO44RSECGX8DJ^:TUM_1
+R14
+33
+R30
+!i10b 1
+R31
+R156
+R157
+!i113 0
+R19
+R20
+Eripple_carry_adder
+R50
+R89
+R10
+R11
+!i122 49
+R1
+Z158 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/ripple_carry_adder.vhd
+Z159 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/ripple_carry_adder.vhd
+l0
+R111
+Vo84K;`^S07;=JRS77iU5>3
+!s100 zjiD8Sgh2d^d9C;YQn3bN0
+R14
+33
+R15
+!i10b 1
+R16
+Z160 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/ripple_carry_adder.vhd|
+Z161 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/ripple_carry_adder.vhd|
+!i113 0
+R19
+R20
+Astructure
+R89
+R10
+R11
+DEx4 work 18 ripple_carry_adder 0 22 o84K;`^S07;=JRS77iU5>3
+!i122 49
+l44
+L31 36
+VDd;dARPP_?PPgl1B@T=nY2
+!s100 H6k4A2=K1zB6X7h7@91?f0
+R14
+33
+R15
+!i10b 1
+R16
+R160
+R161
+!i113 0
+R19
+R20
+Esignextender_n
+R34
+R10
+R11
+!i122 19
+R1
+Z162 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd
+Z163 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd
+l0
+R53
+VJilEWXl[mI0a3lcUILVjJ2
+!s100 D;QGacMoE[Di]WDUiJ>5z1
+R14
+33
+R30
+!i10b 1
+R31
+Z164 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd|
+Z165 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/signExtender_N.vhd|
+!i113 0
+R19
+R20
+Amixed
+R10
+R11
+DEx4 work 14 signextender_n 0 22 JilEWXl[mI0a3lcUILVjJ2
+!i122 19
+l33
+L27 19
+V7SFCak:BaOSJj0Ne<`d9T0
+!s100 cz=kcU@_PdO4[EOGB>FfZ3
+R14
+33
+R30
+!i10b 1
+R31
+R164
+R165
+!i113 0
+R19
+R20
+Estructural_full_adder
+R34
+R89
+R10
+R11
+!i122 50
+R1
+Z166 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/structural_full_adder.vhd
+Z167 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/structural_full_adder.vhd
+l0
+R111
+VT_niz?DeGCI?WFMYJF^jn0
+!s100 K?__X=:HY`nTN6K64`in?0
+R14
+33
+R15
+!i10b 1
+R16
+Z168 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/structural_full_adder.vhd|
+Z169 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/structural_full_adder.vhd|
+!i113 0
+R19
+R20
+Astructure
+R89
+R10
+R11
+DEx4 work 21 structural_full_adder 0 22 T_niz?DeGCI?WFMYJF^jn0
+!i122 50
+l64
+L30 79
+VXQbRjLo9VMD3Yej;5m@cS0
+!s100 XaCEgI=PJ4[5oUo7oCfkD2
+R14
+33
+R15
+!i10b 1
+R16
+R168
+R169
+!i113 0
+R19
+R20
+Etb_addsubunit
+R9
+R10
+R11
+!i122 60
+R1
+Z170 8/home/gfinger/cpre3810/project1/proj/test/tb_addSubUnit.vhd
+Z171 F/home/gfinger/cpre3810/project1/proj/test/tb_addSubUnit.vhd
+l0
+L4 1
+ViFmRnkzW4cV:lFccJTdam0
+!s100 _=;`ZAzP`5YG2GIzmVN520
+R14
+33
+Z172 !s110 1743615037
+!i10b 1
+Z173 !s108 1743615037.000000
+Z174 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_addSubUnit.vhd|
+Z175 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_addSubUnit.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R10
+R11
+DEx4 work 13 tb_addsubunit 0 22 iFmRnkzW4cV:lFccJTdam0
+!i122 60
+l27
+L8 71
+VnJPC`=<?1<4IoJjIiOWLU1
+!s100 AlVjRVbO`L9Z4KhX=K0OL3
+R14
+33
+R172
+!i10b 1
+R173
+R174
+R175
+!i113 0
+R19
+R20
+Etb_alu
+Z176 w1743615141
+R10
+R11
+!i122 72
+R1
+Z177 8/home/gfinger/cpre3810/project1/proj/test/tb_ALU.vhd
+Z178 F/home/gfinger/cpre3810/project1/proj/test/tb_ALU.vhd
+l0
+R29
+VHkU@HCb:fVW_Q:F170>>S2
+!s100 MRP]^ec4m8@B_]VXZlOV22
+R14
+33
+Z179 !s110 1743615146
+!i10b 1
+Z180 !s108 1743615146.000000
+Z181 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_ALU.vhd|
+Z182 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_ALU.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R10
+R11
+DEx4 work 6 tb_alu 0 22 HkU@HCb:fVW_Q:F170>>S2
+!i122 72
+l76
+L23 691
+V@jZ8b0J8hiXYG?Oo>NfD72
+!s100 d1_6gW@l9ji^_WE[FPjP00
+R14
+33
+R179
+!i10b 1
+R180
+R181
+R182
+!i113 0
+R19
+R20
+Etb_alusignaldecoder
+Z183 w1742407723
+R10
+R11
+!i122 62
+R1
+Z184 8/home/gfinger/cpre3810/project1/proj/test/tb_ALUSignalDecoder.vhd
+Z185 F/home/gfinger/cpre3810/project1/proj/test/tb_ALUSignalDecoder.vhd
+l0
+R29
+Vi;fRdz`DgecjZ80[<VTBQ2
+!s100 ]CW?hOn5=UKk^1Q3z6F1>1
+R14
+33
+R172
+!i10b 1
+R173
+Z186 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_ALUSignalDecoder.vhd|
+Z187 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_ALUSignalDecoder.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R10
+R11
+DEx4 work 19 tb_alusignaldecoder 0 22 i;fRdz`DgecjZ80[<VTBQ2
+!i122 62
+l68
+L23 181
+VZQdFjjz0CNcChW:9HGehY3
+!s100 `:Sf:QlmE:RQ]KQ<lG6B[2
+R14
+33
+R172
+!i10b 1
+R173
+R186
+R187
+!i113 0
+R19
+R20
+Etb_andg2_n
+R9
+R10
+R11
+!i122 63
+R1
+Z188 8/home/gfinger/cpre3810/project1/proj/test/tb_andg2_N.vhd
+Z189 F/home/gfinger/cpre3810/project1/proj/test/tb_andg2_N.vhd
+l0
+L4 1
+VZ9:G<MzWLAEhSdki:BjNC3
+!s100 fNDH4zzYno2NIT^8:CbJG0
+R14
+33
+R172
+!i10b 1
+R173
+Z190 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_andg2_N.vhd|
+Z191 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_andg2_N.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R10
+R11
+DEx4 work 10 tb_andg2_n 0 22 Z9:G<MzWLAEhSdki:BjNC3
+!i122 63
+l23
+Z192 L8 58
+VQCehV^Z?a1i1h>a:f_]J13
+!s100 n5;4JWL:XEoNOI_fFb:di1
+R14
+33
+R172
+!i10b 1
+R173
+R190
+R191
+!i113 0
+R19
+R20
+Etb_branchlogic
+R9
+R10
+R11
+!i122 64
+R1
+Z193 8/home/gfinger/cpre3810/project1/proj/test/tb_branchLogic.vhd
+Z194 F/home/gfinger/cpre3810/project1/proj/test/tb_branchLogic.vhd
+l0
+L4 1
+V18iCMAED1WOiWC]^W;f@43
+!s100 A8`lK`z@Pgfg<`KW52e_C3
+R14
+33
+R172
+!i10b 1
+R173
+Z195 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_branchLogic.vhd|
+Z196 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_branchLogic.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R10
+R11
+DEx4 work 14 tb_branchlogic 0 22 18iCMAED1WOiWC]^W;f@43
+!i122 64
+l25
+L8 73
+VCBM96UUI?c5_32TJH[LE=1
+!s100 lMb[]916PU8]4=_ookWE@2
+R14
+33
+R172
+!i10b 1
+R173
+R195
+R196
+!i113 0
+R19
+R20
+Etb_controlunit
+R50
+R89
+R10
+R11
+!i122 65
+R1
+Z197 8/home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd
+Z198 F/home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd
+l0
+R58
+VcQF<4i;4^YUbU@emDMP7>3
+!s100 DngGK2z_^?@if>1Qd35<`1
+R14
+33
+R172
+!i10b 1
+R173
+Z199 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd|
+Z200 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_controlUnit.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R89
+R10
+R11
+DEx4 work 14 tb_controlunit 0 22 cQF<4i;4^YUbU@emDMP7>3
+!i122 65
+l76
+L24 1558
+V>FYkjj6eYTMeI:oF^e7Jz3
+!s100 JHVLlW5ZXQc5NS^4Wdn0m3
+R14
+33
+R172
+!i10b 1
+R173
+R199
+R200
+!i113 0
+R19
+R20
+Etb_fetchlogic
+R50
+R89
+R10
+R11
+!i122 66
+R1
+Z201 8/home/gfinger/cpre3810/project1/proj/test/tb_fetchLogic.vhd
+Z202 F/home/gfinger/cpre3810/project1/proj/test/tb_fetchLogic.vhd
+l0
+R58
+Vz;81eTFK_MHSPIZboDJjK0
+!s100 zXR1JDDfoI;M0;T>[X10T2
+R14
+33
+Z203 !s110 1743615038
+!i10b 1
+R173
+Z204 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_fetchLogic.vhd|
+Z205 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_fetchLogic.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R89
+R10
+R11
+DEx4 work 13 tb_fetchlogic 0 22 z;81eTFK_MHSPIZboDJjK0
+!i122 66
+l53
+L24 194
+VYQi>?`iaA[cDk8QRGOk>d2
+!s100 AhBKSghSN:O`T9C5OaS`j0
+R14
+33
+R203
+!i10b 1
+R173
+R204
+R205
+!i113 0
+R19
+R20
+Etb_graciebarrelshifter
+R9
+R10
+R11
+!i122 67
+R1
+Z206 8/home/gfinger/cpre3810/project1/proj/test/tb_graciebarrelShifter.vhd
+Z207 F/home/gfinger/cpre3810/project1/proj/test/tb_graciebarrelShifter.vhd
+l0
+L4 1
+V=_nM0PJ3bZMPAC<4z:z>>3
+!s100 9lTccO]aA`Mlgn=8f0?OG1
+R14
+33
+R203
+!i10b 1
+Z208 !s108 1743615038.000000
+Z209 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_graciebarrelShifter.vhd|
+Z210 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_graciebarrelShifter.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R10
+R11
+DEx4 work 22 tb_graciebarrelshifter 0 22 =_nM0PJ3bZMPAC<4z:z>>3
+!i122 67
+l26
+L8 286
+V8Bkbo4<WJ[787>9g0VPF=2
+!s100 VDaMWU@BLTe9T0c2bHJH<1
+R14
+33
+R203
+!i10b 1
+R208
+R209
+R210
+!i113 0
+R19
+R20
+Etb_mux4t1_32
+R9
+R89
+R10
+R11
+!i122 68
+R1
+Z211 8/home/gfinger/cpre3810/project1/proj/test/tb_mux4t1_32.vhd
+Z212 F/home/gfinger/cpre3810/project1/proj/test/tb_mux4t1_32.vhd
+l0
+R58
+Vl5V=T76F@^3lz7;1UI5i52
+!s100 TDKEC=hEVa8=^RajLmW5D0
+R14
+33
+R203
+!i10b 1
+R208
+Z213 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_mux4t1_32.vhd|
+Z214 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_mux4t1_32.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R89
+R10
+R11
+DEx4 work 12 tb_mux4t1_32 0 22 l5V=T76F@^3lz7;1UI5i52
+!i122 68
+l47
+L24 92
+VXf2LgNlfFeHVn7n9h7:9;1
+!s100 :TTn]Z:Z?bO13O5@4MEiA0
+R14
+33
+R203
+!i10b 1
+R208
+R213
+R214
+!i113 0
+R19
+R20
+Etb_org2_n
+R9
+R10
+R11
+!i122 69
+R1
+Z215 8/home/gfinger/cpre3810/project1/proj/test/tb_org2_N.vhd
+Z216 F/home/gfinger/cpre3810/project1/proj/test/tb_org2_N.vhd
+l0
+L4 1
+VC^K8=;66V0496LR^<iLbJ0
+!s100 i>>SSiEb]82=b2][UG5hn3
+R14
+33
+R203
+!i10b 1
+R208
+Z217 !s90 -reportprogress|30|-work|work|/home/gfinger/cpre3810/project1/proj/test/tb_org2_N.vhd|
+Z218 !s107 /home/gfinger/cpre3810/project1/proj/test/tb_org2_N.vhd|
+!i113 0
+R19
+R20
+Abehavior
+R10
+R11
+DEx4 work 9 tb_org2_n 0 22 C^K8=;66V0496LR^<iLbJ0
+!i122 69
+l23
+R192
+V@e0UdWlaQUJYO37VDWVJg0
+!s100 _J;RM<8LMJm>LcC9375272
+R14
+33
+R203
+!i10b 1
+R208
+R217
+R218
+!i113 0
+R19
+R20
+Exorg2
+R34
+R10
+R11
+!i122 51
+R1
+Z219 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/xorg2.vhd
+Z220 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/xorg2.vhd
+l0
+R37
+VV6C:miP5l_oAXXFV_WP4`3
+!s100 [hI[mXFH4_j16U;>U1Lfn2
+R14
+33
+R15
+!i10b 1
+R16
+Z221 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/xorg2.vhd|
+Z222 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/xorg2.vhd|
+!i113 0
+R19
+R20
+Adataflow
+R10
+R11
+DEx4 work 5 xorg2 0 22 V6C:miP5l_oAXXFV_WP4`3
+!i122 51
+l32
+R40
+V0<8Ik`hGa2ooIj9K`Y3Wc0
+!s100 Z6[FAPS4fBLB`F?OO<AY72
+R14
+33
+R15
+!i10b 1
+R16
+R221
+R222
+!i113 0
+R19
+R20
+Exorg2_n
+R9
+R10
+R11
+!i122 52
+R1
+Z223 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/xorg2_N.vhd
+Z224 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/xorg2_N.vhd
+l0
+L4 1
+VoY4<SM;N>LaX7ST__BMeQ0
+!s100 ;X;GKE;a0gHnTeFT185ET3
+R14
+33
+R15
+!i10b 1
+R16
+Z225 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/xorg2_N.vhd|
+Z226 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/xorg2_N.vhd|
+!i113 0
+R19
+R20
+Amixed
+R10
+R11
+DEx4 work 7 xorg2_n 0 22 oY4<SM;N>LaX7ST__BMeQ0
+!i122 52
+l19
+R45
+Vm0JogKCMG26DS^LVTAlK12
+!s100 =CT8GhJ?H:00371_LQJC43
+R14
+33
+R15
+!i10b 1
+R16
+R225
+R226
+!i113 0
+R19
+R20
+Ezerodetection
+R9
+R89
+R10
+R11
+!i122 53
+R1
+Z227 8/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/zeroDetection.vhd
+Z228 F/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/zeroDetection.vhd
+l0
+L22 1
+VbmgS6gl]EZYkVI=?O3NGI3
+!s100 7M7EfTlVoRo?MdLRgI4Z63
+R14
+33
+R15
+!i10b 1
+R16
+Z229 !s90 -reportprogress|300|-work|work|/home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/zeroDetection.vhd|
+Z230 !s107 /home/gfinger/cpre3810/project1/proj/src/TopLevel/subModules/zeroDetection.vhd|
+!i113 0
+R19
+R20
+Astructural
+R89
+R10
+R11
+DEx4 work 13 zerodetection 0 22 bmgS6gl]EZYkVI=?O3NGI3
+!i122 53
+l62
+L27 74
+VMSd]`R8IJed]>B^UfBBi33
+!s100 ;]CdOK^:EYRAZokl2HA;T2
+R14
+33
+R15
+!i10b 1
+R16
+R229
+R230
+!i113 0
+R19
+R20
