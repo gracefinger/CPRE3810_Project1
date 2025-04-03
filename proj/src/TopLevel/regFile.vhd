@@ -48,6 +48,15 @@ architecture structural of regFile is
              o_out         : out std_logic_vector(31 downto 0)); 
     end component;
 
+    -- stack pointer reg
+    component stackPointer is 
+        port(i_w_en        : in std_logic;                        -- write enable input
+             i_reset       : in std_logic;                        -- reset input
+             i_clock       : in std_logic;                        -- clock signal
+             i_Data        : in std_logic_vector(31 downto 0);   -- data vector input
+             o_out         : out std_logic_vector(31 downto 0)); -- data vector output
+    end component;
+
     -- mux
     component mux32t1_32 is
         port(i_D      : in t_bus_32x32;
@@ -79,7 +88,7 @@ begin
              o_out    => s_out_bus(0));
 
     -- instantiate remaining 31 registers
-    G_32_REG: for i in 1 to 31 generate
+    G_32_REG: for i in 1 to 28 generate
         REGI: reg_N port map(
             i_w_en   => s_dec(i),
             i_reset  => RST,
@@ -87,6 +96,24 @@ begin
             i_Data   => i_data,
             o_out    => s_out_bus(i));
     end generate G_32_REG;
+
+    -- set $sp (29)
+    spReg: stackPointer
+    port MAP(i_w_en   => s_dec(29),
+             i_reset  => RST,
+             i_clock  => CLK,
+             i_Data   => i_data,
+             o_out    => s_out_bus(29));
+
+    -- instantiate remaining 31 registers
+    G_32_REGLAST: for i in 30 to 31 generate
+        REGI: reg_N port map(
+            i_w_en   => s_dec(i),
+            i_reset  => RST,
+            i_clock  => CLK,
+            i_Data   => i_data,
+            o_out    => s_out_bus(i));
+    end generate G_32_REGLAST;
 
     -- mux 1 for out_1 (rs)
     mux1: mux32t1_32
